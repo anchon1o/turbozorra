@@ -156,7 +156,7 @@ let ult = 0;
 function paso(ts) {
   requestAnimationFrame(paso);
   let dt = Math.min(.05, (ts - ult) / 1000 || 0); ult = ts;
-  if (!S) { tempoPortada += dt; debuxaPortada(dt); return; }
+  if (!S) { tempoPortada += dt; if (INTRO) debuxaIntro(dt); else debuxaPortada(dt); return; }
   if (S.xogando && !S.fin && !dedo && soltouEn && performance.now() - soltouEn > 1300 && !BOT) { pausa(); }
   if (S.xogando && !S.fin && !BOT && performance.now() - ultMov > 6000) pausa();
   for (let k = 0; k < ACEL; k++) actualiza(dt);
@@ -178,7 +178,7 @@ function actualiza(dt) {
   Son.ritmo(120 + 34 * (1 - Math.exp(-t / 240)) * (S.lento > 0 ? .7 : 1), Math.min(1, t / 180));
   // mundo (barrio) cada 150 s
   const mi = Math.floor(t / (PROBA ? 12 : 150)) % MUNDOS.length;
-  if (mi !== S.mundo) { S.mundo = mi; aviso('<small>' + (L === "eu" ? "Auzoa" : L === "ca" ? "Barri" : "Barrio") + '</small>' + T("mundos." + MUNDOS[mi].id), 2600, "grande"); Son.fx.aviso(); }
+  if (mi !== S.mundo) { S.mundo = mi; aviso('<small>' + (L === "eu" ? "Auzoa" : L === "ca" ? "Barri" : "Barrio") + '</small>' + T("mundos." + MUNDOS[mi].id), 2600, "grande"); Son.fx.aviso(); const fr = T("frases." + MUNDOS[mi].id); setTimeout(() => di(fr), 2400); ultDita = S.t; }
   // movemento do xogador (suavizado independente dos fps)
   S.ty = Math.max(H * .1, Math.min(H * .7, S.ty));
   S.y += (S.ty - S.y) * (1 - Math.exp(-14 * dt));
@@ -239,8 +239,8 @@ function actualiza(dt) {
     if (k.t >= 1 && !k.feito) {
       k.feito = true; k.c.entregada = true; S.entregas++;
       const p = 300 * S.mult; S.pts += p;
-      if (k.rico) { k.c.fume = "#2a2630"; estoupa(b.x, b.y, ["#1a1a22", "#3a3a48", "#555"], 16); texto(b.x, b.y - s, T("ev.carbon", { p }), "#c9c9e0"); Son.fx.carbon(); }
-      else { estoupa(b.x, b.y, ["#ffd34a", "#ff5a6e", "#6ee7ff", "#3fb46b"], 22); texto(b.x, b.y - s, T("ev.xustiza", { p }), "#ffd34a"); Son.fx.entrega(); }
+      if (k.rico) { k.c.fume = "#2a2630"; estoupa(b.x, b.y, ["#1a1a22", "#3a3a48", "#555"], 16); texto(b.x, b.y - s, T("ev.carbon", { p }), "#c9c9e0"); Son.fx.carbon(); dita("carbon"); }
+      else { estoupa(b.x, b.y, ["#ffd34a", "#ff5a6e", "#6ee7ff", "#3fb46b"], 22); texto(b.x, b.y - s, T("ev.xustiza", { p }), "#ffd34a"); Son.fx.entrega(); dita("agasallo"); }
     }
   }
   S.caidas = S.caidas.filter(k => !k.feito);
@@ -285,7 +285,7 @@ function golpe(o) {
   if (S.renos > 0) {
     const p = eq.pares[eq.pares.length - 1];
     S.renos--; S.invuln = 2; S.fugidos.push({ x: p.x, y: p.y, vx: 120 + Math.random() * 80, vy: -160, r: 0 });
-    setTimeout(() => Son.fx.renoFoxe(), 120);
+    setTimeout(() => Son.fx.renoFoxe(), 120); dita("reno", .6);
     aviso(S.renos ? T("ev.renoFoxe") : T("ev.sinRenos"), 1800, S.renos ? "" : "perigo");
   } else {
     const p = Math.round(Math.min(S.pts * .02, 1500) / 10) * 10; S.pts = Math.max(0, S.pts - p); S.invuln = 2;
@@ -353,6 +353,7 @@ function debuxa(dt) {
   if (S.turbo > 0) { cx.strokeStyle = "rgba(255,240,200,.35)"; cx.lineWidth = 2; for (let i = 0; i < 14; i++) { const y = (i * 97 + t * 900) % H, x = (i * 173 + t * 2400) % (W * 1.5) - W * .25; cx.beginPath(); cx.moveTo(W - x, y); cx.lineTo(W - x - 80, y); cx.stroke(); } }
   // lento: viñeta violeta
   if (S.lento > 0) { cx.fillStyle = rgrad(cx, W / 2, H / 2, Math.min(W, H) * .3, Math.max(W, H) * .75, [[0, "rgba(120,60,200,0)"], [1, "rgba(120,60,200,.35)"]]); cx.fillRect(0, 0, W, H); }
+  bocadillo(t, s);
   cx.restore();
   hud(t, s);
 }
@@ -434,15 +435,83 @@ async function comezar() {
   Son.init(); Son.fx.clic();
   const n = $("iNome").value.trim() || "Anónimo"; LS.set("tz-nome", n);
   $("cPortada").classList.remove("on"); $("lingua").style.display = "none"; $("bMudo").style.display = "none";
-  S = novo(); soltouEn = 0; ultMov = performance.now(); o_combo = 0;
-  Son.musica(true);
-  setTimeout(() => aviso(T("ev.inicio"), 2600, "grande"), 400);
-  setTimeout(() => aviso(T("axuda"), 3200), 3400);
   // alta: unha fila nova por cada ligazón distinta pola que se entra
   if (!MEU || !CHAVE || (DE && DE !== LS.get("tz-de") && DE !== MEU)) {
-    const r = await rpc("tz_alta", { p_nome: n, p_de: DE === MEU ? null : DE, p_lingua: L });
-    if (r && r.id) { MEU = r.id; CHAVE = r.chave; LS.set("tz-id", MEU); LS.set("tz-chave", CHAVE); LS.set("tz-de", String(DE)); }
+    rpc("tz_alta", { p_nome: n, p_de: DE === MEU ? null : DE, p_lingua: L }).then(r => { if (r && r.id) { MEU = r.id; CHAVE = r.chave; LS.set("tz-id", MEU); LS.set("tz-chave", CHAVE); LS.set("tz-de", String(DE)); } });
   } else rpc("tz_nome", { p_id: MEU, p_chave: CHAVE, p_nome: n });
+  if (LS.get("tz-intro") === "1" || BOT) arranca(); else intro();
+}
+// ---------- intro en catro viñetas ----------
+let INTRO = null;
+const nomePN = () => PERSONAXE_NOMES[L][PN];
+function intro() {
+  INTRO = { i: 0, t: 0 }; $("cIntro").classList.add("on"); Son.musica(true); Son.ritmo(96, 0); pintaIntro();
+}
+function pintaIntro() {
+  const tx = T("intro")[INTRO.i].replace("{p}", nomePN());
+  $("introTxt").innerHTML = tx; $("introTxt").classList.remove("entra"); void $("introTxt").offsetWidth; $("introTxt").classList.add("entra");
+  $("bIntroSeg").textContent = INTRO.i === 3 ? T("arrancar") : T("seguinte") + " ›";
+  $("introPuntos").innerHTML = [0, 1, 2, 3].map(k => `<i class="${k === INTRO.i ? "on" : ""}"></i>`).join("");
+  INTRO.t = 0; Son.fx.clic();
+}
+function avanzaIntro() { if (!INTRO) return; if (INTRO.i < 3) { INTRO.i++; pintaIntro(); } else fimIntro(); }
+function fimIntro() { INTRO = null; LS.set("tz-intro", "1"); $("cIntro").classList.remove("on"); arranca(); }
+function debuxaIntro(dt) {
+  INTRO.t += dt; const t = tempoPortada, s = U(), i = INTRO.i, m = MUNDOS[i === 2 ? 2 : 0];
+  cx.save();
+  ceo(cx, W, H, t, m); lua(cx, W * .8, H * .1 + SAT, Math.min(W, H) * .06);
+  const ent = Math.min(1, INTRO.t / .6), ease = 1 - Math.pow(1 - ent, 3);
+  if (i === 0) {
+    planoLonxe(cx, W, H, 200, m); neve(cx, W, H, t, .2);
+    buzon(cx, W * .5, H * .4 + (1 - ease) * 40, s * 3, t, T("rotulo"));
+  } else if (i === 1) {
+    cx.fillStyle = "rgba(120,20,40,.35)"; cx.fillRect(0, 0, W, H);
+    for (let k = 0; k < 16; k++) carta(cx, (k * 97 + t * 40 * (k % 3 + 1)) % (W + 80) - 40, (k * 131) % (H * .6) + H * .05, s * .9, t * (k % 2 ? 1 : -1) + k);
+    ARTE.xesto = "enfado";
+    cx.save(); cx.translate(W * .5, H * .52); const k = (5.2 + ease * .6) * s; personaxe(cx, -k * .05, 0, k, t, PN, .4); cx.restore();
+  } else if (i === 2) {
+    const e = Math.min(W / 330, H / 640), base = H * .58, rico = { w: 165, h: 150, rico: true, chX: .3, seed: 5 }, pobre = { w: 115, h: 85, rico: false, chX: .6, seed: 9, entregada: false };
+    planoMedio(cx, W, H * .74, 300, m);
+    const x0 = W / 2 - (165 + 115 + 8) * e / 2;
+    casa(cx, rico, x0, base, e, m, t); casa(cx, pobre, x0 + 173 * e, base, e, m, t);
+    cx.fillStyle = "#0b0c2a"; cx.fillRect(0, base, W, H);
+    // amorea de agasallos diante da rica
+    for (let k = 0; k < 12; k++) agasallo(cx, x0 + 20 * e + (k % 6) * 24 * e + Math.floor(k / 6) * 12 * e, base - 10 * e - Math.floor(k / 6) * 20 * e, 22 * e, ["#3fb46b", "#4a8cf0", "#e0313d", "#f2c14e"][k % 4], "#fff");
+    // e un calcetín baleiro na porta da humilde
+    cx.fillStyle = "#c94f5a"; cx.beginPath(); cx.roundRect(x0 + 173 * e + 50 * e, base - 40 * e, 12 * e, 22 * e, 3); cx.fill(); cx.fillRect(x0 + 173 * e + 50 * e, base - 22 * e, 20 * e, 8 * e);
+  } else {
+    planoLonxe(cx, W, H, 400 + t * 30, m); planoMedio(cx, W, H, 600 + t * 60, m); neve(cx, W, H, t, 1);
+    ARTE.xesto = "picaro";
+    equipo(cx, W * .2 - (1 - ease) * 60, H * .42, s * 1.1, t, { cor: COR, tipo: PN, inclin: -.06 });
+  }
+  cx.restore();
+}
+function arranca() {
+  ARTE.xesto = "picaro";
+  S = novo(); soltouEn = 0; ultMov = performance.now(); o_combo = 0;
+  Son.musica(true);
+  setTimeout(() => aviso(T("ev.inicio"), 2600, "grande"), 300);
+  setTimeout(() => di(T("frases.centro")), 1800);
+  setTimeout(() => aviso(T("axuda"), 3400), 4200);
+}
+// bocadillo de Papá Noel
+let ultDita = -99;
+function di(txt) { if (S) S.bocadillo = { txt, v: 0 }; }
+function dita(tipo, p = .35) { if (!S || S.t - ultDita < 9 || Math.random() > p) return; ultDita = S.t; const a = T("dita." + tipo); di(a[Math.floor(Math.random() * a.length)]); }
+function bocadillo(t, s) {
+  const b = S.bocadillo; if (!b) return; b.v += 1 / 60; if (b.v > 3.6) { S.bocadillo = null; return; }
+  const al = Math.min(1, b.v / .2, (3.6 - b.v) / .3), eq = posEquipo();
+  cx.save(); cx.globalAlpha = al; cx.font = "800 13px Brico";
+  const maxW = Math.min(230, W * .6), pal = b.txt.split(" "), lin = [""]; for (const p of pal) { const prova = (lin[lin.length - 1] + " " + p).trim(); if (cx.measureText(prova).width > maxW) lin.push(p); else lin[lin.length - 1] = prova; }
+  const w = Math.max(...lin.map(l => cx.measureText(l).width)) + 22, h = lin.length * 17 + 14;
+  let x = Math.max(8, Math.min(W - w - 8, eq.x - s * .2)), y = eq.y - s * 1.55 - h; if (y < SAT + 120) y = eq.y + s * 1.1;
+  const sc = .85 + .15 * Math.min(1, b.v / .15);
+  cx.translate(x + w / 2, y + h / 2); cx.scale(sc, sc); cx.translate(-(x + w / 2), -(y + h / 2));
+  cx.fillStyle = "rgba(255,250,240,.96)"; cx.beginPath(); cx.roundRect(x, y, w, h, 12); cx.fill();
+  const cola = y > eq.y ? -1 : 1, bx = Math.max(x + 14, Math.min(x + w - 14, eq.x + 2)), by = cola > 0 ? y + h : y;
+  cx.beginPath(); cx.moveTo(bx - 7, by); cx.lineTo(bx + 2, by + cola * 10); cx.lineTo(bx + 8, by); cx.fill();
+  cx.fillStyle = "#231c3a"; cx.textAlign = "left"; cx.textBaseline = "top"; lin.forEach((l, k) => cx.fillText(l, x + 11, y + 8 + k * 17));
+  cx.restore();
 }
 function recordFinal() {
   Son.fx.fanfarria(); S.trauma = .3;
@@ -457,7 +526,7 @@ function gardarRecord() {
   const m = Math.floor(S.t / 60), sg = Math.floor(S.t % 60);
   $("iTempo").textContent = `${m} min ${String(sg).padStart(2, "0")} s`;
   $("iAxuda").innerHTML = T("axudamos", { n: S.axudas });
-  $("iPeg").innerHTML = T("pegoucho", { n: esc(NOME_DE || "ancho") });
+  $("iPeg").innerHTML = T("pegoucho", { n: esc(NOME_DE || "ancho") }); $("iFinal").textContent = T("final").replace("{p}", nomePN());
   $("cIno").classList.add("on");
 }
 const ligazon = () => location.origin + "/?de=" + (MEU || "") + "&l=" + L;
@@ -491,6 +560,8 @@ function iniciaPortada() {
     $(id).onclick = e => { const b = e.target.closest("button"); if (!b) return; [...b.parentNode.children].forEach(x => x.setAttribute("aria-pressed", x === b)); fn(b.dataset.v); Son.init(); Son.fx.clic(); };
   $("iNome").value = LS.get("tz-nome") || "";
   $("bXogar").onclick = comezar;
+  $("cIntro").addEventListener("pointerdown", e => { if (e.target.id === "bSaltar") return; e.preventDefault(); avanzaIntro(); });
+  $("bSaltar").onclick = e => { e.stopPropagation(); fimIntro(); };
   $("bGardar").onclick = gardarRecord;
   $("bVinganza").onclick = () => vinganza(false);
   $("bWA").onclick = () => open("https://wa.me/?text=" + encodeURIComponent(mensaxe() + ligazon()), "_blank");

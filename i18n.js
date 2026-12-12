@@ -1,6 +1,11 @@
 // Textos en galego (por defecto), castelán, catalán e euskera
 const TXT = {
   gl: {
+    intro: ["<em>28 de decembro.</em> Tres días despois do Nadal, {p} abriu o buzón.", "<em>4.312 queixas.</em> «O móbil non era o último modelo». «O meu primo ten máis». Nin unha soa carta de grazas.", "E mentres uns se fartaban de agasallos, noutros barrios a chemenea nin fumou.", "Así que esta noite non hai bondade. <em>Hai revancha:</em> carbón para os mimados e os agasallos confiscados para quen non tivo nada."],
+    rotulo: "RECLAMACIÓNS", saltar: "Saltar", seguinte: "Seguir", arrancar: "ARRANCAR",
+    final: "Era o 28. Ata {p} fai inocentadas.",
+    frases: { centro: "Empezamos suave. Ou non.", luxo: "Tres patinetes eléctricos por neno. Hoxe toca carbón de importación.", obreiro: "Aquí a chemenea levaba anos apagada. Esta noite non.", porto: "Gaivotas. Odio as gaivotas.", colinas: "Chalés con piscina climatizada… e cartas de queixas de tres follas.", poligono: "Drons de reparto. Competencia desleal.", neve: "Nevarada. Os renos protestan. Que protesten.", treboada: "Raios e centellas. Literalmente.", aurora: "Bonito, si. Non te despistes.", magnates: "Aquí viven os que pediron un iate. Saco grande." },
+    dita: { carbon: ["Toma, campión.", "Para que aprendas.", "Bo proveito.", "Iso, por queixarte."], agasallo: ["Este é para ti.", "Xa tocaba, eh?", "Sen tícket, que é de balde.", "Para ti, que non pediches nada."], reno: ["Traidor!", "Volve aquí, desertor!", "Xa me vingarei de ti tamén."] },
     nome: "TURBOZORRA", lema: "A revancha de Nadal",
     historia: "28 de decembro. Papá Noel leu as cartas… e farto de nenos mimados volve saír: <b>carbón para quen tivo de máis, agasallos para quen non tivo nada</b>.",
     escolle: "Quen conduce?", cor: "Cor da zorra", nomePh: "O teu nome para o ranking", xogar: "SAÍR ESTA NOITE",
@@ -25,7 +30,12 @@ const TXT = {
     },
   },
   es: {
-    nome: "TURBOTRINEO", lema: "La revancha de Navidad",
+    intro: ["<em>28 de diciembre.</em> Tres días después de Navidad, {p} abrió el buzón.", "<em>4.312 quejas.</em> «El móvil no era el último modelo». «Mi primo tiene más». Ni una sola carta de gracias.", "Y mientras unos se atiborraban de regalos, en otros barrios la chimenea ni humeó.", "Así que esta noche no hay bondad. <em>Hay revancha:</em> carbón para los mimados y los regalos confiscados para quien no tuvo nada."],
+    rotulo: "RECLAMACIONES", saltar: "Saltar", seguinte: "Seguir", arrancar: "ARRANCAR",
+    final: "Era el 28. Hasta {p} gasta inocentadas.",
+    frases: { centro: "Empezamos suave. O no.", luxo: "Tres patinetes eléctricos por niño. Hoy toca carbón de importación.", obreiro: "Aquí la chimenea llevaba años apagada. Esta noche no.", porto: "Gaviotas. Odio las gaviotas.", colinas: "Chalés con piscina climatizada… y cartas de quejas de tres folios.", poligono: "Drones de reparto. Competencia desleal.", neve: "Nevada. Los renos protestan. Que protesten.", treboada: "Rayos y centellas. Literalmente.", aurora: "Bonito, sí. No te despistes.", magnates: "Aquí viven los que pidieron un yate. Saco grande." },
+    dita: { carbon: ["Toma, campeón.", "Para que aprendas.", "Que aproveche.", "Eso, por quejarte."], agasallo: ["Este es para ti.", "Ya tocaba, ¿eh?", "Sin tique, que es gratis.", "Para ti, que no pediste nada."], reno: ["¡Traidor!", "¡Vuelve aquí, desertor!", "Ya me vengaré de ti también."] },
+    nome: "TURBOZORRA", lema: "La revancha de Navidad",
     historia: "28 de diciembre. Papá Noel leyó las cartas… y harto de niños mimados vuelve a salir: <b>carbón para quien tuvo de más, regalos para quien no tuvo nada</b>.",
     escolle: "¿Quién conduce?", cor: "Color del trineo", nomePh: "Tu nombre para el ranking", xogar: "SALIR ESTA NOCHE",
     axuda: "Arrastra el dedo para volar. Baja junto a las chimeneas para repartir.",
@@ -38,7 +48,7 @@ const TXT = {
     wa: "Enviar por WhatsApp", compartir: "Compartir…", copiar: "Copiar enlace", copiada: "¡Copiado!", calado: "No lo cuentes. Deja que piquen.",
     rankTit: "Tiempo robado", rankPicados: "pillados", rankCadea: "en la cadena", teuPosto: "Tu puesto", total: "{p} personas pilladas · {h} horas perdidas",
     xaPicaches: "Ya caíste en la trampa. Ahora véngate.", outraVez: "Jugar otra vez",
-    msx: ["Llevo un buen rato con esto y no hay manera de batir el récord mundial 😤 A ver si tú llegas más lejos 🛷", "Esto engancha más de lo que parece. Apuesto a que no llegas a 100.000 🎅🔥", "Atrápame si puedes en el récord mundial del Turbotrineo 🛷⚡"],
+    msx: ["Llevo un buen rato con esto y no hay manera de batir el récord mundial 😤 A ver si tú llegas más lejos 🛷", "Esto engancha más de lo que parece. Apuesto a que no llegas a 100.000 🎅🔥", "Atrápame si puedes en el récord mundial del Turbozorra 🛷⚡"],
     mundos: { centro: "El centro", luxo: "Urbanización de lujo", obreiro: "Barrio obrero", porto: "El puerto", colinas: "Las colinas", poligono: "El polígono", neve: "Nevada", treboada: "Tormenta", aurora: "Aurora boreal", magnates: "La torre de los magnates" },
     ev: {
       inicio: "Esta noche no se reparte. Se ajustan cuentas.", xustiza: "¡JUSTICIA! +{p}", carbon: "¡CARBÓN! +{p}", porUnPelo: ["¡POR UN PELO!", "¡UF!", "¡CASI!", "¡ZAS!"],
@@ -49,7 +59,12 @@ const TXT = {
     },
   },
   ca: {
-    nome: "TURBOTRINEU", lema: "La revenja de Nadal",
+    intro: ["<em>28 de desembre.</em> Tres dies després de Nadal, {p} va obrir la bústia.", "<em>4.312 queixes.</em> «El mòbil no era l'últim model». «El meu cosí en té més». Ni una sola carta de gràcies.", "I mentre uns s'atipaven de regals, en altres barris la xemeneia ni va fumejar.", "Així que aquesta nit no hi ha bondat. <em>Hi ha revenja:</em> carbó per als consentits i els regals confiscats per a qui no va tenir res."],
+    rotulo: "RECLAMACIONS", saltar: "Saltar", seguinte: "Seguir", arrancar: "ENDAVANT",
+    final: "Era el 28. Fins i tot {p} penja llufes.",
+    frases: { centro: "Comencem suau. O no.", luxo: "Tres patinets elèctrics per nen. Avui toca carbó d'importació.", obreiro: "Aquí la xemeneia feia anys que era apagada. Aquesta nit, no.", porto: "Gavines. Odio les gavines.", colinas: "Xalets amb piscina climatitzada… i cartes de queixes de tres fulls.", poligono: "Drons de repartiment. Competència deslleial.", neve: "Nevada. Els rens protesten. Que protestin.", treboada: "Llamps i trons. Literalment.", aurora: "Bonic, sí. No et despistis.", magnates: "Aquí hi viuen els que van demanar un iot. Sac gran." },
+    dita: { carbon: ["Té, campió.", "Perquè aprenguis.", "Bon profit.", "Això, per queixar-te."], agasallo: ["Aquest és per a tu.", "Ja tocava, eh?", "Sense tiquet, que és gratis.", "Per a tu, que no vas demanar res."], reno: ["Traïdor!", "Torna aquí, desertor!", "Ja em venjaré de tu també."] },
+    nome: "TURBOZORRA", lema: "La revenja de Nadal",
     historia: "28 de desembre. El Pare Noel va llegir les cartes… i fart de nens consentits torna a sortir: <b>carbó per a qui va tenir de més, regals per a qui no va tenir res</b>.",
     escolle: "Qui condueix?", cor: "Color del trineu", nomePh: "El teu nom per al rànquing", xogar: "SORTIR AQUESTA NIT",
     axuda: "Arrossega el dit per volar. Baixa a prop de les xemeneies per repartir.",
@@ -62,7 +77,7 @@ const TXT = {
     wa: "Enviar per WhatsApp", compartir: "Compartir…", copiar: "Copiar l'enllaç", copiada: "Copiat!", calado: "No ho expliquis. Deixa que hi caiguin.",
     rankTit: "Temps robat", rankPicados: "enganyats", rankCadea: "a la cadena", teuPosto: "La teva posició", total: "{p} persones enganyades · {h} hores perdudes",
     xaPicaches: "Ja hi has caigut. Ara venja't.", outraVez: "Tornar a jugar",
-    msx: ["Fa estona que hi jugo i no hi ha manera de batre el rècord mundial 😤 A veure si tu arribes més lluny 🛷", "Això enganxa més del que sembla. Aposto que no arribes a 100.000 🎅🔥", "Atrapa'm si pots al rècord mundial del Turbotrineu 🛷⚡"],
+    msx: ["Fa estona que hi jugo i no hi ha manera de batre el rècord mundial 😤 A veure si tu arribes més lluny 🛷", "Això enganxa més del que sembla. Aposto que no arribes a 100.000 🎅🔥", "Atrapa'm si pots al rècord mundial del Turbozorra 🛷⚡"],
     mundos: { centro: "El centre", luxo: "Urbanització de luxe", obreiro: "Barri obrer", porto: "El port", colinas: "Els turons", poligono: "El polígon", neve: "Nevada", treboada: "Tempesta", aurora: "Aurora boreal", magnates: "La torre dels magnats" },
     ev: {
       inicio: "Aquesta nit no es reparteix. Es passen comptes.", xustiza: "JUSTÍCIA! +{p}", carbon: "CARBÓ! +{p}", porUnPelo: ["PER UN PÈL!", "UF!", "GAIREBÉ!", "ZAS!"],
@@ -73,7 +88,12 @@ const TXT = {
     },
   },
   eu: {
-    nome: "TURBOLERA", lema: "Gabonetako mendekua",
+    intro: ["<em>Abenduaren 28a.</em> Gabonak eta hiru egunera, {p}(e)k postontzia ireki zuen.", "<em>4.312 kexa.</em> «Mugikorra ez zen azken eredua». «Nire lehengusuak gehiago ditu». Esker oneko gutun bakar bat ere ez.", "Batzuk opariz lepo zeuden bitartean, beste auzo batzuetan tximiniak ez zuen kerik bota.", "Beraz, gaur gauean ez dago ontasunik. <em>Mendekua dago:</em> ikatza mimatuentzat, eta konfiskatutako opariak ezer jaso ez zutenentzat."],
+    rotulo: "ERREKLAMAZIOAK", saltar: "Saltatu", seguinte: "Jarraitu", arrancar: "AURRERA",
+    final: "28a zen. {p}(e)k ere egiten ditu ziriak.",
+    frases: { centro: "Leun hasiko gara. Edo ez.", luxo: "Hiru patinete elektriko haur bakoitzeko. Gaur inportazioko ikatza.", obreiro: "Hemen tximinia urteak zeramatzan itzalita. Gaur ez.", porto: "Kaioak. Gorroto ditut kaioak.", colinas: "Igerileku klimatizatudun txaletak… eta hiru orriko kexa-gutunak.", poligono: "Banaketa-droneak. Lehia desleiala.", neve: "Elurtea. Elur-oreinek protesta egiten dute. Egin dezatela.", treboada: "Tximistak eta trumoiak. Literalki.", aurora: "Polita, bai. Ez galdu arreta.", magnates: "Hemen bizi dira belaontzia eskatu zutenak. Zaku handia." },
+    dita: { carbon: ["Tori, txapeldun.", "Ikas dezazun.", "On egin.", "Hori, kexatzeagatik."], agasallo: ["Hau zuretzat.", "Bazen garaia, ezta?", "Tiketik gabe, doan da.", "Zuretzat, ezer eskatu ez zenuelako."], reno: ["Traidorea!", "Itzuli hona, desertorea!", "Zutaz ere mendekatuko naiz."] },
+    nome: "TURBOZORRA", lema: "Gabonetako mendekua",
     historia: "Abenduaren 28a. Bizarzuriak gutunak irakurri ditu… eta haur mimatuez nazkatuta berriro irten da: <b>ikatza gehiegi izan zutenentzat, opariak ezer izan ez zutenentzat</b>.",
     escolle: "Nork gidatzen du?", cor: "Leraren kolorea", nomePh: "Zure izena sailkapenerako", xogar: "GAUR GAUEAN IRTEN",
     axuda: "Arrastatu hatza hegan egiteko. Jaitsi tximinietatik gertu banatzeko.",
@@ -86,7 +106,7 @@ const TXT = {
     wa: "WhatsApp bidez bidali", compartir: "Partekatu…", copiar: "Esteka kopiatu", copiada: "Kopiatuta!", calado: "Ez kontatu. Utzi erortzen.",
     rankTit: "Lapurtutako denbora", rankPicados: "harrapatuak", rankCadea: "katean", teuPosto: "Zure postua", total: "{p} pertsona harrapatuta · {h} ordu galduta",
     xaPicaches: "Tranpan erori zara. Orain mendekatu.", outraVez: "Berriro jokatu",
-    msx: ["Aspaldi nabil honekin eta ez dago munduko errekorra hausterik 😤 Ea zu urrunago iristen zaren 🛷", "Hau dirudiena baino gehiago harrapatzen du. 100.000ra ez zarela iritsiko apustu egiten dut 🎅🔥", "Harrapa nazazu Turboleraren munduko errekorrean 🛷⚡"],
+    msx: ["Aspaldi nabil honekin eta ez dago munduko errekorra hausterik 😤 Ea zu urrunago iristen zaren 🛷", "Hau dirudiena baino gehiago harrapatzen du. 100.000ra ez zarela iritsiko apustu egiten dut 🎅🔥", "Harrapa nazazu Turbozorraren munduko errekorrean 🛷⚡"],
     mundos: { centro: "Erdigunea", luxo: "Luxuzko urbanizazioa", obreiro: "Langile auzoa", porto: "Portua", colinas: "Muinoak", poligono: "Poligonoa", neve: "Elurtea", treboada: "Ekaitza", aurora: "Iparraldeko argia", magnates: "Magnateen dorrea" },
     ev: {
       inicio: "Gaur ez da banatzen. Kontuak garbitzen dira.", xustiza: "JUSTIZIA! +{p}", carbon: "IKATZA! +{p}", porUnPelo: ["ILE BATEN FALTAN!", "UF!", "IA!", "ZAST!"],

@@ -20,7 +20,7 @@
 html,body{height:100%;overflow:hidden;background:var(--ceo);font-family:Brico,system-ui,sans-serif;font-weight:600;color:#fff;user-select:none;-webkit-user-select:none;touch-action:none}
 canvas#cv{position:fixed;inset:0;width:100%;height:100%;display:block}
 /* avisos */
-.toast{position:fixed;left:50%;top:calc(var(--sat) + 128px);transform:translate(-50%,-10px) scale(.8);opacity:0;background:rgba(14,16,46,.82);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-radius:16px;padding:8px 16px;font-family:Lilita;font-size:18px;letter-spacing:.3px;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis;transition:all .3s cubic-bezier(.3,1.6,.6,1);pointer-events:none;z-index:5;box-shadow:0 6px 24px rgba(0,0,0,.35);text-align:center}
+.toast{position:fixed;left:50%;top:calc(var(--sat) + 128px);transform:translate(-50%,-10px) scale(.8);opacity:0;background:rgba(14,16,46,.82);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-radius:16px;padding:8px 16px;font-family:Lilita;font-size:18px;letter-spacing:.3px;max-width:88vw;width:max-content;line-height:1.15;transition:all .3s cubic-bezier(.3,1.6,.6,1);pointer-events:none;z-index:5;box-shadow:0 6px 24px rgba(0,0,0,.35);text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0) scale(1)}
 .toast small{display:block;font-family:Brico;font-weight:800;font-size:10px;letter-spacing:2px;text-transform:uppercase;opacity:.7}
 .toast.grande{font-size:22px;padding:10px 20px}.toast.ouro{background:linear-gradient(#f8d77a,#e0a33a);color:#3a2208}
@@ -79,6 +79,15 @@ input{font:inherit;font-weight:800;font-size:17px;width:100%;padding:11px 12px;b
 .fila span{flex:1;font-weight:800;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fila small{display:block;font-weight:600;opacity:.6;font-size:10px}
 .fila em{font-style:normal;font-family:Lilita;font-size:15px}
 .rtot{font-size:11px;opacity:.6;text-align:center;margin-top:6px}
+/* intro */
+#cIntro{align-items:flex-end;padding-bottom:calc(env(safe-area-inset-bottom) + 18px)}
+#bSaltar{position:fixed;top:calc(var(--sat) + 12px);right:12px;border:0;border-radius:99px;background:rgba(255,255,255,.14);color:#fff;font:800 13px Brico;padding:8px 14px;cursor:pointer}
+.introCaixa{width:100%;max-width:400px;background:linear-gradient(rgba(12,10,36,.6),rgba(12,10,36,.92));backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:24px;padding:18px 18px 14px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+#introTxt{font-size:19px;line-height:1.35;font-weight:800;min-height:5.4em}
+#introTxt em{font-style:normal;font-family:Lilita;color:var(--ouro);font-size:1.1em}
+#introTxt.entra{animation:entra .5s cubic-bezier(.2,.9,.3,1)}@keyframes entra{from{opacity:0;transform:translateY(10px)}}
+.introPe{display:flex;align-items:center;gap:12px;margin-top:8px}.introPe .btn{width:auto;flex:1;margin:0;font-size:19px;padding:11px}
+#introPuntos{display:flex;gap:6px}#introPuntos i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.25)}#introPuntos i.on{background:var(--ouro);width:20px;border-radius:5px}
 @media (max-height:640px){.hist{display:none}.logo{font-size:40px}#oPN button canvas{height:42px}}
 </style></head><body>
 <canvas id="cv"></canvas>
@@ -99,6 +108,11 @@ input{font:inherit;font-weight:800;font-size:17px;width:100%;padding:11px 12px;b
   <input id="iNome" maxlength="16" data-ph="nomePh" autocomplete="off" enterkeyhint="go">
   <button class="btn" id="bXogar" data-t="xogar"></button>
 </div></div>
+
+<!-- intro -->
+<div class="capa" id="cIntro"><button id="bSaltar" data-t="saltar"></button>
+  <div class="introCaixa"><p id="introTxt"></p><div class="introPe"><div id="introPuntos"></div><button class="btn" id="bIntroSeg"></button></div></div>
+</div>
 
 <!-- pausa -->
 <div class="capa escura" id="cPausa"><div class="caixa">
@@ -122,7 +136,8 @@ input{font:inherit;font-weight:800;font-size:17px;width:100%;padding:11px 12px;b
   <p data-t="levas"></p><div class="tempo" id="iTempo"></div>
   <p data-t="xogando"></p>
   <p id="iAxuda"></p>
-  <p id="iPeg" style="font-size:16px;margin-top:8px"></p>
+  <p id="iFinal" style="font-family:Lilita;font-size:19px;color:#9ff3ff;margin-top:8px"></p>
+  <p id="iPeg" style="font-size:15px"></p>
   <button class="btn" id="bVinganza" data-t="vinganzaBtn"></button>
 </div></div>
 

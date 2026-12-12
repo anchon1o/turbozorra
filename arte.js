@@ -23,6 +23,7 @@ const ESTILO = {
   }
 };
 const P = ESTILO.paleta;
+const ARTE = { xesto: "picaro" };
 const TAU = Math.PI * 2;
 
 // ---------- utilidades ----------
@@ -326,12 +327,26 @@ function personaxe(cx, x, y, s, t, tipo = "noel", vento = 1) {
   // nariz e meixela
   cx.fillStyle = P.meixela; elipse(cx, s * .03, s * .03, s * .06, s * .04); cx.globalAlpha = .6; cx.fill(); cx.globalAlpha = 1;
   cx.fillStyle = "#ec8f78"; elipse(cx, s * .2, s * .0, s * .05, s * .045); cx.fill(); contorno(cx, 1.4);
-  // ollo (pestanexa cada ~3,5 s)
-  const pest = (t % 3.5) < .12;
+  // ollo (pestanexa cada ~3,5 s) e xesto: normal, picaro (de mala) ou enfado
+  const xs = ARTE.xesto, pest = (t % 3.5) < .12;
   if (pest) { cx.strokeStyle = P.tinta; cx.lineWidth = 2; cx.beginPath(); cx.moveTo(s * .05, -s * .05); cx.lineTo(s * .12, -s * .05); cx.stroke(); }
-  else { cx.fillStyle = P.tinta; elipse(cx, s * .09, -s * .05, s * .03, s * .04); cx.fill(); cx.fillStyle = "#fff"; elipse(cx, s * .1, -s * .065, s * .011, s * .011); cx.fill(); }
-  // cella
-  cx.strokeStyle = C.barba || C.pelo; cx.lineWidth = s * .035; cx.beginPath(); cx.moveTo(s * .03, -s * .12); cx.quadraticCurveTo(s * .09, -s * .15, s * .15, -s * .11); cx.stroke();
+  else {
+    cx.fillStyle = "#fff"; elipse(cx, s * .09, -s * .05, s * .045, s * .05); cx.fill();
+    cx.fillStyle = P.tinta; elipse(cx, s * .1, -s * .045, s * .028, s * .036); cx.fill(); cx.fillStyle = "#fff"; elipse(cx, s * .108, -s * .058, s * .01, s * .01); cx.fill();
+    if (xs !== "normal") { // pálpebra medio pechada
+      cx.save(); elipse(cx, s * .09, -s * .05, s * .047, s * .052); cx.clip();
+      cx.fillStyle = P.pelSombra; cx.beginPath(); cx.moveTo(s * .03, -s * .11); cx.lineTo(s * .16, -s * .11); cx.lineTo(s * .16, xs === "enfado" ? -s * .03 : -s * .055); cx.lineTo(s * .03, xs === "enfado" ? -s * .065 : -s * .06); cx.closePath(); cx.fill();
+      cx.restore();
+    }
+  }
+  // cella (baixa cara ao nariz cando vai de mala)
+  cx.strokeStyle = C.barba || C.pelo; cx.lineWidth = s * .04; cx.lineCap = "round"; cx.beginPath();
+  if (xs === "normal") { cx.moveTo(s * .03, -s * .12); cx.quadraticCurveTo(s * .09, -s * .15, s * .15, -s * .11); }
+  else if (xs === "picaro") { cx.moveTo(s * .02, -s * .15); cx.quadraticCurveTo(s * .1, -s * .14, s * .16, -s * .09); }
+  else { cx.moveTo(s * .02, -s * .17); cx.lineTo(s * .16, -s * .08); }
+  cx.stroke();
+  // sorriso torto
+  if (xs === "picaro") { cx.strokeStyle = "#6a2a2a"; cx.lineWidth = s * .022; cx.beginPath(); cx.moveTo(s * .07, s * .12); cx.quadraticCurveTo(s * .14, s * .15, s * .19, s * .09); cx.stroke(); }
   // pipa
   if (C.pipa) { cx.strokeStyle = "#4a2f20"; cx.lineWidth = s * .03; cx.beginPath(); cx.moveTo(s * .14, s * .1); cx.lineTo(s * .3, s * .14); cx.stroke(); cx.fillStyle = "#4a2f20"; cx.fillRect(s * .28, s * .06, s * .06, s * .08);
     cx.globalAlpha = .4; cx.fillStyle = "#ddd"; elipse(cx, s * .3 - (t * 20 % 20), s * .0 - (t * 10 % 10), s * .03, s * .03); cx.fill(); cx.globalAlpha = 1; }
@@ -668,4 +683,30 @@ function aurora(cx, W, H, t) {
     cx.fillStyle = grad(cx, 0, H * .15, 0, H * .5, [[0, ["rgba(80,255,170,.22)", "rgba(120,200,255,.16)", "rgba(200,120,255,.12)"][b]], [1, "rgba(0,0,0,0)"]]); cx.fill();
   }
   cx.restore();
+}
+
+// ============================================================
+// HISTORIA: buzón de queixas, cartas
+// ============================================================
+function carta(cx, x, y, s, rot = 0, cor = "#f6f0e2") {
+  cx.save(); cx.translate(x, y); cx.rotate(rot);
+  cx.fillStyle = cor; cx.beginPath(); cx.roundRect(-s * .5, -s * .33, s, s * .66, s * .05); cx.fill();
+  cx.strokeStyle = "rgba(120,100,80,.5)"; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(-s * .5, -s * .3); cx.lineTo(0, s * .05); cx.lineTo(s * .5, -s * .3); cx.stroke();
+  cx.fillStyle = "#d8323c"; elipse(cx, 0, s * .05, s * .08, s * .08); cx.fill();
+  cx.restore();
+}
+function buzon(cx, x, y, s, t, rotulo = "RECLAMACIÓNS") {
+  // poste
+  cx.fillStyle = grad(cx, x - s * .08, 0, x + s * .08, 0, [[0, "#4a3020"], [1, "#7a5236"]]); cx.fillRect(x - s * .08, y, s * .16, s * 1.6);
+  // cartas que rebordan e caen
+  for (let i = 0; i < 14; i++) { const k = (t * .35 + i * .071) % 1; carta(cx, x + Math.sin(i * 3.1) * s * (.3 + k * .9), y - s * .5 + k * s * 1.9, s * .34, Math.sin(i + t) * .8 + k * 2); }
+  // caixa
+  cx.beginPath(); cx.moveTo(x - s * .6, y); cx.lineTo(x - s * .6, y - s * .55); cx.quadraticCurveTo(x - s * .6, y - s * 1.05, x, y - s * 1.05); cx.quadraticCurveTo(x + s * .6, y - s * 1.05, x + s * .6, y - s * .55); cx.lineTo(x + s * .6, y); cx.closePath();
+  cx.fillStyle = grad(cx, x - s * .6, 0, x + s * .6, 0, [[0, "#8e1e3c"], [.5, "#d8323c"], [1, "#a0263c"]]); cx.fill();
+  cx.fillStyle = "rgba(255,255,255,.25)"; cx.beginPath(); cx.roundRect(x - s * .45, y - s * .85, s * .12, s * .6, s * .06); cx.fill();
+  cx.fillStyle = "#1a0f1e"; cx.beginPath(); cx.roundRect(x - s * .35, y - s * .6, s * .7, s * .1, s * .05); cx.fill();
+  for (let i = 0; i < 5; i++) carta(cx, x - s * .25 + i * s * .12, y - s * .62, s * .3, -.3 + i * .15);
+  cx.fillStyle = P.ouro; cx.font = `${s * .16}px Lilita`; cx.textAlign = "center"; cx.fillText(rotulo, x, y - s * .22);
+  // bandeira levantada
+  cx.fillStyle = "#f2c14e"; cx.fillRect(x + s * .6, y - s * .9, s * .05, s * .5); cx.fillRect(x + s * .6, y - s * .9, s * .2, s * .14);
 }
