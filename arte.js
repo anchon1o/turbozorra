@@ -276,7 +276,7 @@ function reno(cx, x, y, s, t, fase = 0) {
 // tipos: noel, mamanoel, apalpador, olentzero
 // ============================================================
 const PERSONAXES = {
-  noel:      { abrigo: P.vermello, abrigoS: P.vermelloSombra, barba: P.branco, barbaS: P.brancoSombra, gorro: "gorro", gorroCor: P.vermello, pelo: P.branco },
+  noel:      { abrigo: "#5b2a8c", abrigoS: "#2a1048", barba: P.branco, barbaS: P.brancoSombra, gorro: "gorro", gorroCor: "#5b2a8c", pelo: P.branco, pel: "#f0a088", pelS: "#c9706a" },
   mamanoel:  { abrigo: "#c42a52", abrigoS: "#7e1c46", barba: null, gorro: "gorro", gorroCor: "#c42a52", pelo: "#e9e4ee", mono: true },
   apalpador: { abrigo: "#3d4a3a", abrigoS: "#262f2a", barba: "#c4572e", barbaS: "#8a3524", gorro: "carapucha", gorroCor: "#6b4a2e", pelo: "#c4572e", pipa: true },
   olentzero: { abrigo: "#2f4f7a", abrigoS: "#1f3355", barba: "#3a2c28", barbaS: "#1e1716", gorro: "txapela", gorroCor: "#1b1a2a", pelo: "#3a2c28", pipa: true, faixa: "#c9302c" },
@@ -309,7 +309,7 @@ function personaxe(cx, x, y, s, t, tipo = "noel", vento = 1) {
   // pelo de atrás (por baixo do gorro)
   if (C.barba) { cx.fillStyle = C.barbaS; elipse(cx, -s * .17, -s * .02, s * .08, s * .1, .3); cx.fill(); cx.fillStyle = C.barba; elipse(cx, -s * .15, -s * .04, s * .07, s * .08, .3); cx.fill(); }
   // cara
-  elipse(cx, 0, 0, s * .2, s * .21); cx.fillStyle = grad(cx, -s * .2, 0, s * .2, 0, [[0, P.pelSombra], [.5, P.pel], [1, P.pel]]); cx.fill(); contorno(cx, 2);
+  elipse(cx, 0, 0, s * .2, s * .21); cx.fillStyle = grad(cx, -s * .2, 0, s * .2, 0, [[0, C.pelS || P.pelSombra], [.5, C.pel || P.pel], [1, C.pel || P.pel]]); cx.fill(); contorno(cx, 2);
   const xs = ARTE.xesto, malo = xs !== "normal", enf = xs === "enfado";
   // barba ao vento (cara atrás), algo desfeita
   if (C.barba) {
@@ -345,7 +345,7 @@ function personaxe(cx, x, y, s, t, tipo = "noel", vento = 1) {
     cx.quadraticCurveTo(s * .33, s * .06, s * .2, s * .05); cx.closePath(); cx.fill(); contorno(cx, 1.2);
   }
   // nariz gordo e vermello
-  cx.fillStyle = P.meixela; cx.globalAlpha = .55; elipse(cx, s * .03, s * .03, s * .06, s * .04); cx.fill(); cx.globalAlpha = 1;
+  cx.fillStyle = P.meixela; cx.globalAlpha = C.pel ? .8 : .55; elipse(cx, s * .03, s * .03, s * .07, s * .045); cx.fill(); cx.globalAlpha = 1;
   cx.fillStyle = grad(cx, s * .16, -s * .04, s * .26, s * .05, [[0, "#ff9a8a"], [1, "#d94a4a"]]); elipse(cx, s * .21, s * .005, s * .06, s * .055); cx.fill(); contorno(cx, 1.4);
   cx.fillStyle = "rgba(255,255,255,.5)"; elipse(cx, s * .2, -s * .02, s * .015, s * .01); cx.fill();
   // olleira
@@ -358,7 +358,7 @@ function personaxe(cx, x, y, s, t, tipo = "noel", vento = 1) {
     cx.fillStyle = enf ? "#7a1020" : P.tinta; elipse(cx, s * .105, -s * .03, s * .021, s * .026); cx.fill();
     cx.fillStyle = enf ? "#ff4040" : "#fff"; elipse(cx, s * .11, -s * .04, s * .008, s * .008); cx.fill();
     if (malo) { cx.save(); elipse(cx, s * .09, -s * .035, s * .042, s * .042); cx.clip();
-      cx.fillStyle = P.pelSombra; cx.beginPath(); cx.moveTo(s * .03, -s * .1); cx.lineTo(s * .16, -s * .1); cx.lineTo(s * .16, enf ? -s * .02 : -s * .035); cx.lineTo(s * .03, enf ? -s * .055 : -s * .05); cx.closePath(); cx.fill(); cx.restore(); }
+      cx.fillStyle = C.pelS || P.pelSombra; cx.beginPath(); cx.moveTo(s * .03, -s * .1); cx.lineTo(s * .16, -s * .1); cx.lineTo(s * .16, enf ? -s * .02 : -s * .035); cx.lineTo(s * .03, enf ? -s * .055 : -s * .05); cx.closePath(); cx.fill(); cx.restore(); }
   }
   // sombra do gorro sobre os ollos (dálle mala pinta)
   if (malo) { cx.save(); elipse(cx, 0, 0, s * .2, s * .21); cx.clip(); cx.fillStyle = grad(cx, 0, -s * .2, 0, -s * .02, [[0, "rgba(70,20,50,.5)"], [1, "rgba(70,20,50,0)"]]); cx.fillRect(-s * .3, -s * .25, s * .6, s * .25); cx.restore(); }
@@ -367,26 +367,20 @@ function personaxe(cx, x, y, s, t, tipo = "noel", vento = 1) {
   if (malo) { cx.moveTo(-s * .01, enf ? -s * .15 : -s * .13); cx.quadraticCurveTo(s * .08, enf ? -s * .135 : -s * .125, s * .175, -s * .065); cx.lineTo(s * .16, -s * .04); cx.quadraticCurveTo(s * .07, -s * .09, -s * .01, -s * .085); }
   else { cx.moveTo(s * .02, -s * .12); cx.quadraticCurveTo(s * .09, -s * .16, s * .16, -s * .11); cx.lineTo(s * .15, -s * .095); cx.quadraticCurveTo(s * .09, -s * .13, s * .03, -s * .105); }
   cx.closePath(); cx.fill(); cx.strokeStyle = "rgba(60,50,90,.55)"; cx.lineWidth = 1.2; cx.stroke();
-  // puro (Papá Noel) ou pipa (os outros)
-  if (tipo === "noel" || tipo === "mamanoel") {
-    cx.save(); cx.translate(s * .17, s * .1); cx.rotate(-.18);
-    cx.fillStyle = grad(cx, 0, -s * .025, 0, s * .025, [[0, "#9a6a40"], [1, "#5a3a22"]]); cx.beginPath(); cx.roundRect(0, -s * .022, s * .2, s * .044, s * .02); cx.fill();
-    cx.fillStyle = "#c9a040"; cx.fillRect(s * .04, -s * .022, s * .025, s * .044);
-    cx.fillStyle = "#ff8a30"; elipse(cx, s * .2, 0, s * .018, s * .022); cx.fill();
-    cx.save(); cx.globalCompositeOperation = "lighter"; cx.fillStyle = rgrad(cx, s * .2, 0, 0, s * .06, [[0, "rgba(255,140,40,.7)"], [1, "rgba(255,140,40,0)"]]); cx.fillRect(s * .14, -s * .06, s * .12, s * .12); cx.restore();
-    cx.restore();
-    for (let k = 0; k < 3; k++) { const f = (t * .8 + k / 3) % 1; cx.globalAlpha = .35 * (1 - f); cx.fillStyle = "#d8dcf0"; elipse(cx, s * .36 - f * s * .5, s * .04 - f * s * .25, s * (.02 + f * .05), s * (.02 + f * .04)); cx.fill(); }
-    cx.globalAlpha = 1;
-  } else if (C.pipa) { cx.strokeStyle = "#4a2f20"; cx.lineWidth = s * .03; cx.beginPath(); cx.moveTo(s * .14, s * .1); cx.lineTo(s * .3, s * .14); cx.stroke(); cx.fillStyle = "#4a2f20"; cx.fillRect(s * .28, s * .06, s * .06, s * .08);
+  // pipa (só Apalpador e Olentzero)
+  if (C.pipa) { cx.strokeStyle = "#4a2f20"; cx.lineWidth = s * .03; cx.beginPath(); cx.moveTo(s * .14, s * .1); cx.lineTo(s * .3, s * .14); cx.stroke(); cx.fillStyle = "#4a2f20"; cx.fillRect(s * .28, s * .06, s * .06, s * .08);
     cx.globalAlpha = .4; cx.fillStyle = "#ddd"; elipse(cx, s * .3 - (t * 20 % 20), s * .0 - (t * 10 % 10), s * .03, s * .03); cx.fill(); cx.globalAlpha = 1; }
   // gorro: cobre toda a cabeza e baixa ata a cella (nada de calva)
   if (C.gorro === "gorro") {
-    const vx = -s * .3 - vento * s * .2, vy = -s * .05 + Math.sin(t * 5) * s * .05;
-    cx.beginPath(); cx.moveTo(-s * .23, -s * .04); cx.quadraticCurveTo(-s * .26, -s * .3, -s * .02, -s * .33); cx.quadraticCurveTo(s * .2, -s * .34, s * .24, -s * .12);
-    cx.quadraticCurveTo(s * .06, -s * .3, -s * .1, -s * .26); cx.quadraticCurveTo(-s * .24, -s * .2, vx, vy); cx.quadraticCurveTo(-s * .26, -s * .1, -s * .23, -s * .04); cx.closePath();
-    cx.fillStyle = grad(cx, 0, -s * .36, 0, -s * .05, [[0, P.vermelloLuz], [.4, C.gorroCor], [1, P.vermelloSombra]]); cx.fill(); contorno(cx, 2);
-    // engurras do gorro
-    cx.strokeStyle = "rgba(90,10,30,.35)"; cx.lineWidth = s * .015; cx.beginPath(); cx.moveTo(-s * .05, -s * .3); cx.quadraticCurveTo(-s * .12, -s * .22, -s * .2, -s * .16); cx.stroke();
+    const vx = -s * .34 - vento * s * .16, vy = -s * .02 + Math.sin(t * 5) * s * .05;
+    const gL = aclara(C.gorroCor, .3), gS = aclara(C.gorroCor, -.45);
+    // rabo que colga cara atrás (triángulo cheo)
+    cx.beginPath(); cx.moveTo(-s * .02, -s * .33); cx.quadraticCurveTo(-s * .2, -s * .34, vx, vy); cx.quadraticCurveTo(-s * .2, -s * .16, -s * .2, -s * .1); cx.closePath();
+    cx.fillStyle = grad(cx, 0, -s * .34, 0, vy, [[0, C.gorroCor], [1, gS]]); cx.fill(); contorno(cx, 2);
+    // cúpula que cobre toda a cabeza
+    cx.beginPath(); cx.moveTo(-s * .25, -s * .04); cx.bezierCurveTo(-s * .26, -s * .36, s * .2, -s * .4, s * .25, -s * .16); cx.lineTo(s * .24, -s * .1); cx.quadraticCurveTo(-s * .02, -s * .16, -s * .25, -s * .04); cx.closePath();
+    cx.fillStyle = grad(cx, 0, -s * .36, 0, -s * .05, [[0, gL], [.45, C.gorroCor], [1, gS]]); cx.fill(); contorno(cx, 2);
+    cx.strokeStyle = "rgba(20,0,30,.3)"; cx.lineWidth = s * .015; cx.beginPath(); cx.moveTo(-s * .04, -s * .31); cx.quadraticCurveTo(-s * .12, -s * .24, -s * .19, -s * .17); cx.stroke();
     cx.fillStyle = P.branco; elipse(cx, vx, vy, s * .07, s * .07); cx.fill(); contorno(cx, 1.6);
     // bordo de pel, baixo e inclinado sobre a fronte
     cx.beginPath(); cx.moveTo(-s * .26, -s * .05); cx.quadraticCurveTo(-s * .02, -s * .29, s * .25, -s * .22); cx.lineTo(s * .24, -s * .14); cx.quadraticCurveTo(-s * .02, -s * .2, -s * .25, s * .03); cx.closePath();

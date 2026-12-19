@@ -46,8 +46,8 @@ axusta(); addEventListener("resize", axusta);
 const U = () => Math.min(W, H * .62) / 9.5;
 
 // ---------- elección ----------
-let PN = LS.get("tz-pn") || "noel", COR = LS.get("tz-cor") || "#d8323c";
-const CORES = ["#d8323c", "#2f9e6a", "#2f6fe0", "#c98a2a", "#8a3fc0"];
+let PN = LS.get("tz-pn") || "noel", COR = LS.get("tz-cor") || "#2b1d3e";
+const CORES = ["#2b1d3e", "#5b2a8c", "#8e1e3c", "#1f5a46", "#c98a2a"];
 
 // ============================================================
 // ESTADO
