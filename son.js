@@ -83,6 +83,7 @@ const Son = (() => {
     aviso() { const t = AC.currentTime; nota(mf(79), t, .12, "square", .08, sfxGain); nota(mf(84), t + .1, .2, "square", .08, sfxGain); },
     rival() { const t = AC.currentTime; [76, 75, 74].forEach((m, i) => nota(mf(m), t + i * .12, .25, "sawtooth", .08, sfxGain, 1500)); },
     fanfarria() { const t = AC.currentTime; [[72, 0], [76, .12], [79, .24], [84, .36], [79, .6], [84, .72]].forEach(([m, d]) => { nota(mf(m), t + d, .5, "square", .12, sfxGain, 3000); nota(mf(m - 12), t + d, .5, "triangle", .2, sfxGain); }); for (let i = 0; i < 12; i++) cascabel(t + i * .08, .12); },
+    risaMala() { const t = AC.currentTime; for (let i = 0; i < 4; i++) { const o = nota(mf(50 - i), t + i * .14, .12, "sawtooth", .12, sfxGain, 900); o.frequency.exponentialRampToValueAtTime(mf(46 - i), t + i * .14 + .1); } },
     risa() { const t = AC.currentTime; for (let i = 0; i < 6; i++) { const o = nota(mf(74 - i), t + i * .13, .1, "square", .1, sfxGain, 1500); o.frequency.exponentialRampToValueAtTime(mf(70 - i), t + i * .13 + .09); } },
   };
   return {

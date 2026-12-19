@@ -185,7 +185,8 @@ function actualiza(dt) {
   for (let i = 0; i < 3; i++) { const obx = i === 0 ? S.y : S.pares[i - 1]; S.pares[i] += (obx - S.pares[i]) * (1 - Math.exp(-(9 - i * 2) * dt)); }
   S.worldX += vel * gdt;
   // temporizadores
-  for (const k of ["invuln", "bolas", "turbo", "lento"]) S[k] = Math.max(0, S[k] - dt);
+  for (const k of ["invuln", "bolas", "turbo", "lento", "enfado"]) S[k] = Math.max(0, (S[k] || 0) - dt);
+  ARTE.xesto = S.enfado > 0 ? "enfado" : "picaro";
   // xerar
   S.seguinteObs -= gdt;
   if (S.seguinteObs <= 0) { creaObs(vel); S.seguinteObs = (1.05 - .5 * (1 - Math.exp(-t / 220))) * (.75 + Math.random() * .5) * (1 + .4 * perigo()); }
@@ -239,7 +240,7 @@ function actualiza(dt) {
     if (k.t >= 1 && !k.feito) {
       k.feito = true; k.c.entregada = true; S.entregas++;
       const p = 300 * S.mult; S.pts += p;
-      if (k.rico) { k.c.fume = "#2a2630"; estoupa(b.x, b.y, ["#1a1a22", "#3a3a48", "#555"], 16); texto(b.x, b.y - s, T("ev.carbon", { p }), "#c9c9e0"); Son.fx.carbon(); dita("carbon"); }
+      if (k.rico) { k.c.fume = "#2a2630"; estoupa(b.x, b.y, ["#1a1a22", "#3a3a48", "#555"], 16); texto(b.x, b.y - s, T("ev.carbon", { p }), "#c9c9e0"); Son.fx.carbon(); if (Math.random() < .4) setTimeout(() => Son.fx.risaMala(), 250); dita("carbon"); }
       else { estoupa(b.x, b.y, ["#ffd34a", "#ff5a6e", "#6ee7ff", "#3fb46b"], 22); texto(b.x, b.y - s, T("ev.xustiza", { p }), "#ffd34a"); Son.fx.entrega(); dita("agasallo"); }
     }
   }
@@ -278,7 +279,7 @@ function actualiza(dt) {
 }
 let o_combo = 0;
 function golpe(o) {
-  const s = U(), eq = posEquipo();
+  const s = U(), eq = posEquipo(); S.enfado = 2.2;
   rompe(o, false); S.combo = 0; S.mult = 1; S.trauma = Math.min(1, S.trauma + .55); S.parada = .09;
   if (S.escudo > 0) { S.escudo--; S.invuln = .9; Son.fx.escudoRoto(); estoupa(eq.x + s, S.y, ["#9ff3ff", "#fff"], 20); if (!S.escudo) texto(eq.x + s, S.y - s, T("ev.escudoRoto"), "#9ff3ff"); return; }
   Son.fx.golpe();
