@@ -1,7 +1,7 @@
 // Textos en galego (por defecto), castelán, catalán e euskera
 const TXT = {
   gl: {
-    intro: ["<em>Tres días despois do Nadal,</em> {p} abriu o buzón.", "<em>4.312 queixas.</em> «O móbil non era o último modelo». «O meu primo ten máis». Nin unha soa carta de grazas.", "E mentres uns se fartaban de agasallos, noutros barrios a chemenea nin fumou.", "Así que esta noite non hai bondade. <em>Hai revancha:</em> carbón para os mimados e os agasallos confiscados para quen non tivo nada."],
+    intro: ["<em>Tres días despois do Nadal,</em> {p} abriu o buzón.", "<em>4.312 queixas.</em> «O móbil non era o último modelo». «O meu primo ten máis». Nin unha soa carta de grazas.", "E mentres uns se fartaban de agasallos, noutros barrios a chemenea nin fumou.", "E algo rompeu por dentro. O vermello volveuse <em>morado de rabia</em>.", "Así que esta noite non hai bondade. <em>Hai revancha:</em> carbón para os mimados e os agasallos confiscados para quen non tivo nada."],
     rotulo: "RECLAMACIÓNS", saltar: "Saltar", seguinte: "Seguir", arrancar: "ARRANCAR",
     final: "Era o 28. Ata {p} fai inocentadas.",
     frases: { centro: "Empezamos suave. Ou non.", luxo: "Tres patinetes eléctricos por neno. Hoxe toca carbón de importación.", obreiro: "Aquí a chemenea levaba anos apagada. Esta noite non.", porto: "Gaivotas. Odio as gaivotas.", colinas: "Chalés con piscina climatizada… e cartas de queixas de tres follas.", poligono: "Drons de reparto. Competencia desleal.", neve: "Nevarada. Os renos protestan. Que protesten.", treboada: "Raios e centellas. Literalmente.", aurora: "Bonito, si. Non te despistes.", magnates: "Aquí viven os que pediron un iate. Saco grande." },
@@ -30,7 +30,7 @@ const TXT = {
     },
   },
   es: {
-    intro: ["<em>Tres días después de Navidad,</em> {p} abrió el buzón.", "<em>4.312 quejas.</em> «El móvil no era el último modelo». «Mi primo tiene más». Ni una sola carta de gracias.", "Y mientras unos se atiborraban de regalos, en otros barrios la chimenea ni humeó.", "Así que esta noche no hay bondad. <em>Hay revancha:</em> carbón para los mimados y los regalos confiscados para quien no tuvo nada."],
+    intro: ["<em>Tres días después de Navidad,</em> {p} abrió el buzón.", "<em>4.312 quejas.</em> «El móvil no era el último modelo». «Mi primo tiene más». Ni una sola carta de gracias.", "Y mientras unos se atiborraban de regalos, en otros barrios la chimenea ni humeó.", "Y algo se rompió por dentro. El rojo se volvió <em>morado de rabia</em>.", "Así que esta noche no hay bondad. <em>Hay revancha:</em> carbón para los mimados y los regalos confiscados para quien no tuvo nada."],
     rotulo: "RECLAMACIONES", saltar: "Saltar", seguinte: "Seguir", arrancar: "ARRANCAR",
     final: "Era el 28. Hasta {p} gasta inocentadas.",
     frases: { centro: "Empezamos suave. O no.", luxo: "Tres patinetes eléctricos por niño. Hoy toca carbón de importación.", obreiro: "Aquí la chimenea llevaba años apagada. Esta noche no.", porto: "Gaviotas. Odio las gaviotas.", colinas: "Chalés con piscina climatizada… y cartas de quejas de tres folios.", poligono: "Drones de reparto. Competencia desleal.", neve: "Nevada. Los renos protestan. Que protesten.", treboada: "Rayos y centellas. Literalmente.", aurora: "Bonito, sí. No te despistes.", magnates: "Aquí viven los que pidieron un yate. Saco grande." },
@@ -59,7 +59,7 @@ const TXT = {
     },
   },
   ca: {
-    intro: ["<em>Tres dies després de Nadal,</em> {p} va obrir la bústia.", "<em>4.312 queixes.</em> «El mòbil no era l'últim model». «El meu cosí en té més». Ni una sola carta de gràcies.", "I mentre uns s'atipaven de regals, en altres barris la xemeneia ni va fumejar.", "Així que aquesta nit no hi ha bondat. <em>Hi ha revenja:</em> carbó per als consentits i els regals confiscats per a qui no va tenir res."],
+    intro: ["<em>Tres dies després de Nadal,</em> {p} va obrir la bústia.", "<em>4.312 queixes.</em> «El mòbil no era l'últim model». «El meu cosí en té més». Ni una sola carta de gràcies.", "I mentre uns s'atipaven de regals, en altres barris la xemeneia ni va fumejar.", "I alguna cosa es va trencar per dins. El vermell es va tornar <em>morat de ràbia</em>.", "Així que aquesta nit no hi ha bondat. <em>Hi ha revenja:</em> carbó per als consentits i els regals confiscats per a qui no va tenir res."],
     rotulo: "RECLAMACIONS", saltar: "Saltar", seguinte: "Seguir", arrancar: "ENDAVANT",
     final: "Era el 28. Fins i tot {p} penja llufes.",
     frases: { centro: "Comencem suau. O no.", luxo: "Tres patinets elèctrics per nen. Avui toca carbó d'importació.", obreiro: "Aquí la xemeneia feia anys que era apagada. Aquesta nit, no.", porto: "Gavines. Odio les gavines.", colinas: "Xalets amb piscina climatitzada… i cartes de queixes de tres fulls.", poligono: "Drons de repartiment. Competència deslleial.", neve: "Nevada. Els rens protesten. Que protestin.", treboada: "Llamps i trons. Literalment.", aurora: "Bonic, sí. No et despistis.", magnates: "Aquí hi viuen els que van demanar un iot. Sac gran." },
@@ -88,7 +88,7 @@ const TXT = {
     },
   },
   eu: {
-    intro: ["<em>Gabonak eta hiru egunera,</em> {p}(e)k postontzia ireki zuen.", "<em>4.312 kexa.</em> «Mugikorra ez zen azken eredua». «Nire lehengusuak gehiago ditu». Esker oneko gutun bakar bat ere ez.", "Batzuk opariz lepo zeuden bitartean, beste auzo batzuetan tximiniak ez zuen kerik bota.", "Beraz, gaur gauean ez dago ontasunik. <em>Mendekua dago:</em> ikatza mimatuentzat, eta konfiskatutako opariak ezer jaso ez zutenentzat."],
+    intro: ["<em>Gabonak eta hiru egunera,</em> {p}(e)k postontzia ireki zuen.", "<em>4.312 kexa.</em> «Mugikorra ez zen azken eredua». «Nire lehengusuak gehiago ditu». Esker oneko gutun bakar bat ere ez.", "Batzuk opariz lepo zeuden bitartean, beste auzo batzuetan tximiniak ez zuen kerik bota.", "Eta zerbait hautsi zitzaion barruan. Gorria <em>amorruz more</em> bihurtu zen.", "Beraz, gaur gauean ez dago ontasunik. <em>Mendekua dago:</em> ikatza mimatuentzat, eta konfiskatutako opariak ezer jaso ez zutenentzat."],
     rotulo: "ERREKLAMAZIOAK", saltar: "Saltatu", seguinte: "Jarraitu", arrancar: "AURRERA",
     final: "28a zen. {p}(e)k ere egiten ditu ziriak.",
     frases: { centro: "Leun hasiko gara. Edo ez.", luxo: "Hiru patinete elektriko haur bakoitzeko. Gaur inportazioko ikatza.", obreiro: "Hemen tximinia urteak zeramatzan itzalita. Gaur ez.", porto: "Kaioak. Gorroto ditut kaioak.", colinas: "Igerileku klimatizatudun txaletak… eta hiru orriko kexa-gutunak.", poligono: "Banaketa-droneak. Lehia desleiala.", neve: "Elurtea. Elur-oreinek protesta egiten dute. Egin dezatela.", treboada: "Tximistak eta trumoiak. Literalki.", aurora: "Polita, bai. Ez galdu arreta.", magnates: "Hemen bizi dira belaontzia eskatu zutenak. Zaku handia." },

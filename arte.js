@@ -277,6 +277,7 @@ function reno(cx, x, y, s, t, fase = 0) {
 // ============================================================
 const PERSONAXES = {
   noel:      { abrigo: "#5b2a8c", abrigoS: "#2a1048", barba: P.branco, barbaS: P.brancoSombra, gorro: "gorro", gorroCor: "#5b2a8c", pelo: P.branco, pel: "#f0a088", pelS: "#c9706a" },
+  noelBo:    { abrigo: P.vermello, abrigoS: P.vermelloSombra, barba: P.branco, barbaS: P.brancoSombra, gorro: "gorro", gorroCor: P.vermello, pelo: P.branco },
   mamanoel:  { abrigo: "#c42a52", abrigoS: "#7e1c46", barba: null, gorro: "gorro", gorroCor: "#c42a52", pelo: "#e9e4ee", mono: true },
   apalpador: { abrigo: "#3d4a3a", abrigoS: "#262f2a", barba: "#c4572e", barbaS: "#8a3524", gorro: "carapucha", gorroCor: "#6b4a2e", pelo: "#c4572e", pipa: true },
   olentzero: { abrigo: "#2f4f7a", abrigoS: "#1f3355", barba: "#3a2c28", barbaS: "#1e1716", gorro: "txapela", gorroCor: "#1b1a2a", pelo: "#3a2c28", pipa: true, faixa: "#c9302c" },
@@ -297,8 +298,8 @@ function personaxe(cx, x, y, s, t, tipo = "noel", vento = 1) {
   cx.save(); cx.translate(s * .12, -s * .18 + resp); cx.rotate(-.25 + Math.sin(t * 2.2) * .05);
   cx.beginPath(); cx.moveTo(-s * .08, 0); cx.quadraticCurveTo(s * .2, -s * .02, s * .34, s * .06); cx.lineTo(s * .34, s * .17); cx.quadraticCurveTo(s * .15, s * .12, -s * .06, s * .14); cx.closePath();
   cx.fillStyle = C.abrigo; cx.fill(); contorno(cx, 2);
-  if (!C.pipa || tipo === "noel") { cx.fillStyle = P.branco; cx.fillRect(s * .28, s * .05, s * .07, s * .13); }
-  cx.fillStyle = tipo === "noel" || tipo === "mamanoel" ? "#2a2236" : "#6b4a2e"; elipse(cx, s * .4, s * .11, s * .07, s * .065); cx.fill(); contorno(cx, 1.6);
+  if (!C.pipa || tipo === "noel" || tipo === "noelBo") { cx.fillStyle = P.branco; cx.fillRect(s * .28, s * .05, s * .07, s * .13); }
+  cx.fillStyle = tipo === "noel" || tipo === "noelBo" || tipo === "mamanoel" ? "#2a2236" : "#6b4a2e"; elipse(cx, s * .4, s * .11, s * .07, s * .065); cx.fill(); contorno(cx, 1.6);
   cx.restore();
   // pescozo de pel
   // cabeza

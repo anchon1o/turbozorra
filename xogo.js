@@ -451,11 +451,12 @@ function intro() {
 function pintaIntro() {
   const tx = T("intro")[INTRO.i].replace("{p}", nomePN());
   $("introTxt").innerHTML = tx; $("introTxt").classList.remove("entra"); void $("introTxt").offsetWidth; $("introTxt").classList.add("entra");
-  $("bIntroSeg").textContent = INTRO.i === 3 ? T("arrancar") : T("seguinte") + " ›";
-  $("introPuntos").innerHTML = [0, 1, 2, 3].map(k => `<i class="${k === INTRO.i ? "on" : ""}"></i>`).join("");
-  INTRO.t = 0; Son.fx.clic();
+  const nI = T("intro").length;
+  $("bIntroSeg").textContent = INTRO.i === nI - 1 ? T("arrancar") : T("seguinte") + " ›";
+  $("introPuntos").innerHTML = [...Array(nI).keys()].map(k => `<i class="${k === INTRO.i ? "on" : ""}"></i>`).join("");
+  INTRO.t = 0; INTRO.son = 0; Son.fx.clic();
 }
-function avanzaIntro() { if (!INTRO) return; if (INTRO.i < 3) { INTRO.i++; pintaIntro(); } else fimIntro(); }
+function avanzaIntro() { if (!INTRO) return; if (INTRO.i < T("intro").length - 1) { INTRO.i++; pintaIntro(); } else fimIntro(); }
 function fimIntro() { INTRO = null; LS.set("tz-intro", "1"); $("cIntro").classList.remove("on"); arranca(); }
 function debuxaIntro(dt) {
   INTRO.t += dt; const t = tempoPortada, s = U(), i = INTRO.i, m = MUNDOS[i === 2 ? 2 : 0];
@@ -468,8 +469,10 @@ function debuxaIntro(dt) {
   } else if (i === 1) {
     cx.fillStyle = "rgba(120,20,40,.35)"; cx.fillRect(0, 0, W, H);
     for (let k = 0; k < 16; k++) carta(cx, (k * 97 + t * 40 * (k % 3 + 1)) % (W + 80) - 40, (k * 131) % (H * .6) + H * .05, s * .9, t * (k % 2 ? 1 : -1) + k);
-    ARTE.xesto = "enfado";
-    cx.save(); cx.translate(W * .5, H * .52); const k = (5.2 + ease * .6) * s; personaxe(cx, -k * .05, 0, k, t, PN, .4); cx.restore();
+    // aínda é o Papá Noel de sempre: le, e vaise anoxando
+    ARTE.xesto = INTRO.t < 1.3 ? "normal" : "enfado";
+    const tr = INTRO.t > 1.3 ? Math.sin(t * 40) * s * .04 : 0;
+    cx.save(); cx.translate(W * .5 + tr, H * .52); const k = (5.2 + ease * .6) * s; personaxe(cx, -k * .05, 0, k, t, PN === "noel" ? "noelBo" : PN, .4); cx.restore();
   } else if (i === 2) {
     const e = Math.min(W / 330, H / 640), base = H * .58, rico = { w: 165, h: 150, rico: true, chX: .3, seed: 5 }, pobre = { w: 115, h: 85, rico: false, chX: .6, seed: 9, entregada: false };
     planoMedio(cx, W, H * .74, 300, m);
@@ -480,6 +483,23 @@ function debuxaIntro(dt) {
     for (let k = 0; k < 12; k++) agasallo(cx, x0 + 20 * e + (k % 6) * 24 * e + Math.floor(k / 6) * 12 * e, base - 10 * e - Math.floor(k / 6) * 20 * e, 22 * e, ["#3fb46b", "#4a8cf0", "#e0313d", "#f2c14e"][k % 4], "#fff");
     // e un calcetín baleiro na porta da humilde
     cx.fillStyle = "#c94f5a"; cx.beginPath(); cx.roundRect(x0 + 173 * e + 50 * e, base - 40 * e, 12 * e, 22 * e, 3); cx.fill(); cx.fillRect(x0 + 173 * e + 50 * e, base - 22 * e, 20 * e, 8 * e);
+  } else if (i === 3) {
+    // A TRANSFORMACIÓN: o vermello vólvese morado de rabia
+    const T0 = .9, d = INTRO.t - T0, despois = d > .15;
+    if (d > 0 && !INTRO.son) { INTRO.son = 1; Son.fx.boom(); Son.fx.golpe(); setTimeout(() => Son.fx.risaMala(), 350); }
+    if (despois) { // aura morada que latexa
+      const p = .5 + .5 * Math.sin(t * 4);
+      cx.fillStyle = rgrad(cx, W * .5, H * .4, 0, Math.max(W, H) * .7, [[0, `rgba(150,60,220,${.55 + p * .15})`], [.5, "rgba(70,20,120,.35)"], [1, "rgba(20,5,40,0)"]]); cx.fillRect(0, 0, W, H);
+      cx.strokeStyle = `rgba(210,160,255,${.25 + p * .2})`; cx.lineWidth = 2;
+      for (let r = 0; r < 12; r++) { const a = r / 12 * TAU + t * .3; cx.beginPath(); cx.moveTo(W * .5 + Math.cos(a) * s * 3, H * .4 + Math.sin(a) * s * 3); cx.lineTo(W * .5 + Math.cos(a) * W, H * .4 + Math.sin(a) * W); cx.stroke(); }
+    }
+    const tremor = d < 0 ? Math.sin(t * 50) * s * .08 * Math.min(1, INTRO.t / T0) : d < .5 ? Math.sin(t * 70) * s * .25 * (1 - d / .5) : 0;
+    ARTE.xesto = despois ? "picaro" : "enfado";
+    cx.save(); cx.translate(W * .5 + tremor, H * .56 + (despois ? Math.sin(t * 2) * 4 : 0)); const k = 5.4 * s * (despois ? 1 + Math.max(0, .12 - d * .2) : 1);
+    personaxe(cx, -k * .05, 0, k, t, PN === "noel" ? (despois ? "noel" : "noelBo") : PN, .4); cx.restore();
+    // lóstrego: destello branco-morado
+    if (d > 0 && d < .45) { cx.fillStyle = `rgba(235,210,255,${(1 - d / .45) * .9})`; cx.fillRect(0, 0, W, H);
+      cx.strokeStyle = "rgba(255,255,255,.9)"; cx.lineWidth = 3; for (let r = 0; r < 3; r++) { cx.beginPath(); let px = W * (.2 + r * .3), py = 0; cx.moveTo(px, py); while (py < H * .7) { px += (Math.random() - .5) * 60; py += 40; cx.lineTo(px, py); } cx.stroke(); } }
   } else {
     planoLonxe(cx, W, H, 400 + t * 30, m); planoMedio(cx, W, H, 600 + t * 60, m); neve(cx, W, H, t, 1);
     ARTE.xesto = "picaro";
