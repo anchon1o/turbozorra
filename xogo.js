@@ -43,7 +43,7 @@ const cv = $("cv"), cx = cv.getContext("2d");
 let W, H, DPR, SAT = 0;
 function axusta() { DPR = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = W * DPR; cv.height = H * DPR; cx.setTransform(DPR, 0, 0, DPR, 0, 0); SAT = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--sat")) || 0; }
 axusta(); addEventListener("resize", axusta);
-const U = () => Math.min(W, H * .62) / 8.7;
+const U = () => Math.min(W, H * .62) / 9.8;
 
 // ---------- elección ----------
 let PN = LS.get("tz-pn") || "noel", COR = LS.get("tz-cor") || "#2b1d3e";
@@ -61,9 +61,9 @@ function novo() {
   return {
     t: 0, pts: 0, y: H * .42, ty: H * .42, pares: [H * .42, H * .42, H * .42],
     renos: 4, escudo: 0, invuln: 0, bolas: 0, turbo: 0, lento: 0, ultBala: 0,
-    obs: [], pods: [], casas: [], caidas: [], fugidos: [], parts: [], textos: [], balas: [],
+    obs: [], pods: [], casas: [], caidas: [], fugidos: [], parts: [], textos: [], balas: [], fogos: [], fugaces: [], raias: [], seguinteEvento: 40, evento: null, desafio: null, seguinteFugaz: 14,
     mundo: 0, worldX: 0, seguinteObs: 1.5, seguintePod: 9, combo: 0, mult: 1, axudas: 0,
-    etapa: 0, recs: [RF * .36, RF * .69, RF].map(v => Math.round(v / 100) * 100), donos: nomes.slice(0, 3), recDisp: 0,
+    etapa: 0, recs: [RF * .36, RF * .69, RF].map(v => Math.round(v / 100) * 100), donos: nomes.slice(0, 3), recDisp: 0, rivais: creaRivais(nomes.slice(3)), ultAvisoRival: -99, enLiña: 900 + Math.floor(Math.random() * 600),
     ultMellora: -99, ultAnimo: 6, st: { golpes: 0, roces: 0, salvados: 0, recolocados: 0, poderes: 0, renosPerdidos: 0, sinRenosSeg: 0, escudoRoto: 0 }, hist: [], ultEnvio: 0, trauma: 0, parada: 0, fin: false, xogando: true, entregas: 0, eventoEtapa: false,
   };
 }
@@ -141,7 +141,7 @@ function bocaCasa(c, x) { const e = ESC(), w = c.w * e, h = c.h * e, top = BASE(
 // ============================================================
 function posEquipo() {
   const s = U(), x = W * .14, y = S.y, n = S.renos, out = [];
-  for (let i = 0; i < Math.ceil(n / 2); i++) out.push({ x: x + s * (1.75 + i * 1.5), y: S.pares[i] - s * (.35 + i * .06), dous: n - i * 2 >= 2 });
+  for (let i = 0; i < Math.ceil(n / 2); i++) out.push({ x: x + s * (1.7 + i * 1.4), y: S.pares[i] - s * (.35 + i * .06), dous: n - i * 2 >= 2 });
   return { x, y, s, pares: out };
 }
 function choques() { // círculos de choque (máis pequenos ca o debuxo: outra axuda invisible)
@@ -178,7 +178,7 @@ function actualiza(dt) {
   const vel = W * (.42 + .36 * (1 - Math.exp(-t / 200))) * (1 + .06 * Math.sin(t / 23)) * (S.turbo > 0 ? 1.5 : 1);
   Son.ritmo(120 + 34 * (1 - Math.exp(-t / 240)) * (S.lento > 0 ? .7 : 1), Math.min(1, t / 180));
   // mundo (barrio) cada 150 s
-  const mi = Math.floor(t / (PROBA ? 12 : 150)) % MUNDOS.length;
+  const mi = Math.floor(t / (PROBA ? 12 : 100)) % MUNDOS.length;
   if (mi !== S.mundo) { S.mundo = mi; aviso('<small>' + (L === "eu" ? "Auzoa" : L === "ca" ? "Barri" : "Barrio") + '</small>' + T("mundos." + MUNDOS[mi].id), 2600, "grande"); Son.fx.aviso(); const fr = T("frases." + MUNDOS[mi].id); setTimeout(() => di(fr), 2400); ultDita = S.t; }
   // movemento do xogador (suavizado independente dos fps)
   S.ty = Math.max(H * .1, Math.min(H * .7, S.ty));
@@ -226,6 +226,8 @@ function actualiza(dt) {
     if (!p.collido && ch.some(c => Math.hypot(p.x - c.x, p.y - c.y) < c.r + s * .75)) { p.collido = true; colle(p); }
   }
   S.pods = S.pods.filter(p => p.x > -s && !p.collido);
+  eventos(dt, gdt, t, s, eq, vel);
+  rivais(dt, t);
   // casas e repartos
   enchCasas(S.casas, S.worldX);
   for (const c of S.casas) {
@@ -239,7 +241,7 @@ function actualiza(dt) {
     k.t += dt / .5; const bx = k.c.wx - S.worldX, b = bocaCasa(k.c, bx);
     k.x = k.x0 + (b.x - k.x0) * k.t; k.y = k.y0 + (b.y - k.y0) * k.t - Math.sin(k.t * Math.PI) * s * .8;
     if (k.t >= 1 && !k.feito) {
-      k.feito = true; k.c.entregada = true; S.entregas++;
+      k.feito = true; k.c.entregada = true; S.entregas++; if (S.desafio) S.desafio.repartos++;
       const p = Math.max(10, Math.round(140 * S.mult * kBonus() / 10) * 10); S.pts += p;
       if (k.rico) { k.c.fume = "#2a2630"; estoupa(b.x, b.y, ["#1a1a22", "#3a3a48", "#555"], 16); texto(b.x, b.y - s, T("ev.carbon", { p }), "#c9c9e0"); Son.fx.carbon(); if (Math.random() < .4) setTimeout(() => Son.fx.risaMala(), 250); dita("carbon"); }
       else { estoupa(b.x, b.y, ["#ffd34a", "#ff5a6e", "#6ee7ff", "#3fb46b"], 22); texto(b.x, b.y - s, T("ev.xustiza", { p }), "#ffd34a"); Son.fx.entrega(); dita("agasallo"); }
@@ -276,14 +278,140 @@ function actualiza(dt) {
     } else { S.fin = true; recordFinal(); }
   }
   // ánimos falsos
+  if (t - (S.ultVinganza || 0) > 50 + Math.random() * 15 && t - ultDita > 8 && !S.bocadillo) { S.ultVinganza = t; ultDita = t; const v = T("vinganzas"); di(v[Math.floor(Math.random() * v.length)]); }
   if (t - S.ultAnimo > 38 + Math.random() * 20) { S.ultAnimo = t; const a = T("ev.animos"); aviso(a[Math.floor(Math.random() * a.length)].replace("{k}", 180 + Math.floor(Math.random() * 700)), 1700); }
   // gardar tempo cada 20 s (conta aínda que o deixe a medias)
   if (MEU && CHAVE && t - S.ultEnvio > 20) { S.ultEnvio = t; rpc("tz_tempo", { p_id: MEU, p_chave: CHAVE, p_seg: Math.floor(t), p_fin: false, p_apart: S.axudas }); }
 }
+// ============================================================
+// COMPETICIÓN EN DIRECTO (xogadores simulados que vas adiantando)
+// ============================================================
+function creaRivais(nomes) {
+  const n = Math.min(14, nomes.length), out = [];
+  for (let i = 0; i < n; i++) {
+    const tau = 35 + (FIN * .95 - 35) * (i + Math.random() * .6) / n; // cando o adiantas
+    out.push({ nome: nomes[i], tau, entra: i > 9 ? tau * .6 : 0, volta: Math.random() < .3, sobre: null, f: Math.random() * 6, avisouEntra: false });
+  }
+  return out;
+}
+function puntosRival(r, t) {
+  const a = alvo(t);
+  let v = a * (1 + .5 * (r.tau - t) / FIN) * (1 + .015 * Math.sin(t * .4 + r.f));
+  if (r.volta) v += a * .05 * Math.exp(-Math.pow((t - (r.tau + 22)) / 7, 2)); // contraataca un intre
+  return Math.max(0, v);
+}
+function postoMundial() { const p = Math.min(1, S.pts / Math.max(1, S.recs[2])); return Math.max(2, Math.round(9000 * Math.pow(1 - p, 2.2))) + 1; }
+function rivais(dt, t) {
+  for (const r of S.rivais) {
+    if (t < r.entra) continue;
+    if (r.entra && !r.avisouEntra) { r.avisouEntra = true; if (t - S.ultAvisoRival > 8) { S.ultAvisoRival = t; aviso(T("xogos.entra", { n: esc(r.nome) }), 1500, "vivo"); } }
+    const sobre = puntosRival(r, t) > S.pts;
+    if (r.sobre !== null && sobre !== r.sobre && t - S.ultAvisoRival > 5) {
+      S.ultAvisoRival = t;
+      if (!sobre) { aviso("▲ " + T("xogos.adiantas", { n: esc(r.nome) }), 1600, "bo"); Son.fx.poder(); }
+      else { aviso("▼ " + T("xogos.adiantante", { n: esc(r.nome) }), 1600, "rival"); Son.fx.rival(); }
+    }
+    r.sobre = sobre;
+  }
+  S.enLiña += Math.round((Math.random() - .48) * 3);
+}
+function painelVivo(t, s) {
+  if (!S || S.fin) return;
+  const lista = S.rivais.filter(r => t >= r.entra).map(r => ({ nome: r.nome, pts: puntosRival(r, t) }));
+  const arriba = lista.filter(r => r.pts > S.pts).sort((a, b) => a.pts - b.pts)[0], abaixo = lista.filter(r => r.pts <= S.pts).sort((a, b) => b.pts - a.pts)[0];
+  const R = postoMundial(), x1 = W - 12, top = SAT + 132, lh = 17;
+  cx.save(); cx.textBaseline = "middle";
+  cx.fillStyle = "rgba(14,12,40,.55)"; cx.beginPath(); cx.roundRect(W - 178, top - 12, 168, lh * 3 + 26, 10); cx.fill();
+  cx.font = "800 9px Brico"; cx.textAlign = "left"; cx.fillStyle = `rgba(255,80,90,${.6 + .4 * Math.sin(t * 5)})`; elipse(cx, W - 168, top, 3.5, 3.5); cx.fill();
+  cx.fillStyle = "rgba(255,255,255,.75)"; cx.fillText(T("xogos.vivo") + " · " + fmt(S.enLiña) + " " + T("xogos.xogando"), W - 160, top);
+  const fila = (y, pos, nome, pts, eu) => {
+    if (eu) { cx.fillStyle = "rgba(242,193,78,.22)"; cx.beginPath(); cx.roundRect(W - 174, y - 8, 160, 16, 6); cx.fill(); }
+    cx.font = "11px Lilita"; cx.textAlign = "left"; cx.fillStyle = eu ? "#f2c14e" : "rgba(255,255,255,.55)"; cx.fillText("#" + fmt(pos), W - 170, y);
+    cx.font = "800 11px Brico"; cx.fillStyle = eu ? "#fff" : "rgba(255,255,255,.8)"; let n = nome; while (cx.measureText(n).width > 66 && n.length > 3) n = n.slice(0, -1); cx.fillText(n, W - 122, y);
+    cx.font = "11px Lilita"; cx.textAlign = "right"; cx.fillStyle = eu ? "#fff" : "rgba(255,255,255,.7)"; cx.fillText(fmt(pts), x1 - 4, y);
+  };
+  let y = top + 16;
+  if (arriba) fila(y, R - 1, arriba.nome, arriba.pts, false); y += lh;
+  fila(y, R, (LS.get("tz-nome") || "Ti").slice(0, 12), S.pts, true); y += lh;
+  if (abaixo) fila(y, R + 1, abaixo.nome, abaixo.pts, false);
+  // desafío en curso
+  if (S.desafio) { const d = S.desafio, txt = d.prog() + " · " + Math.ceil(d.fin - t) + " s"; cx.font = "800 11px Brico"; cx.textAlign = "left"; const w = cx.measureText(txt).width + 20; cx.fillStyle = "rgba(242,193,78,.9)"; cx.beginPath(); cx.roundRect(12, SAT + 150, w, 22, 11); cx.fill(); cx.fillStyle = "#3a2208"; cx.fillText(txt, 22, SAT + 161); }
+  cx.restore();
+}
+
+// ============================================================
+// EVENTOS: fogos, chuvia de estrelas, bandadas e desafíos
+// ============================================================
+function eventos(dt, gdt, t, s, eq, vel) {
+  // foguetes fugaces inofensivos (pasan tan rápido que parece que os esquivas)
+  S.seguinteFugaz -= dt;
+  if (S.seguinteFugaz <= 0) { lanzaFugaz(s, eq); S.seguinteFugaz = S.evento && S.evento.tipo === "fogos" ? .7 + Math.random() * .5 : 14 + Math.random() * 10; }
+  for (const f of S.fugaces) {
+    f.x -= W * 2.6 * dt; f.y += f.vy * dt;
+    if (!f.pasou && f.x < eq.x) { f.pasou = true; if (Math.abs(f.y - S.y) < s * 1.6) { const fr = T("xogos.uf"); texto(eq.x + s * .8, S.y - s * 1.3, fr[Math.floor(Math.random() * fr.length)], "#ffd34a", 22); S.trauma = Math.min(1, S.trauma + .12); Son.fx.roce(); } }
+  }
+  S.fugaces = S.fugaces.filter(f => f.x > -W * .5);
+  // fogos e raias de fondo
+  for (const f of S.fogos) { f.v += dt; } S.fogos = S.fogos.filter(f => f.v < 1.6);
+  for (const r of S.raias) { r.x -= r.vx * dt; r.y += r.vy * dt; } S.raias = S.raias.filter(r => r.x > -200 && r.y < H);
+  // evento en curso
+  const ev = S.evento;
+  if (ev) {
+    if (ev.tipo === "fogos" && Math.random() < dt * 2.5) { S.fogos.push({ x: W * (.1 + Math.random() * .8), y: H * (.08 + Math.random() * .35), v: 0, cor: ["#ff5a6e", "#ffd34a", "#6ee7ff", "#b67bff", "#7dff9a"][Math.floor(Math.random() * 5)], n: 26 }); if (Math.random() < .5) Son.fx.boom(); }
+    if (ev.tipo === "meteoros" && Math.random() < dt * 9) S.raias.push({ x: W + Math.random() * W * .5, y: -20 + Math.random() * H * .3, vx: W * (1.4 + Math.random()), vy: H * (.5 + Math.random() * .4) });
+    if (ev.tipo === "meteoros" && Math.random() < dt * .6) { creaObs(vel); const o = S.obs[S.obs.length - 1]; if (o) { o.tipo = "estrela"; o.vx = 2.3; o.vy = .35; o.r = RAIO.estrela * s; } }
+    if (ev.tipo === "bandada" && Math.random() < dt * .5) { creaObs(vel); const o = S.obs[S.obs.length - 1]; if (o && o.tipo !== "gaivota") { o.tipo = "gaivota"; o.vx = 1; o.r = RAIO.gaivota * s; } }
+    if (t > ev.fin) S.evento = null;
+  }
+  // desafío en curso
+  const d = S.desafio;
+  if (d) {
+    if (d.ok()) { const p = Math.max(50, Math.round(900 * kBonus() / 10) * 10); S.pts += p; aviso(T("xogos.des.ok", { p }), 2000, "ouro"); Son.fx.fanfarria(); if (S.renos < 6) S.renos++; else S.escudo = 2; estoupa(eq.x, S.y, ["#ffd34a", "#fff"], 24); S.desafio = null; }
+    else if (t > d.fin) { if (d.tipo === "limpo" && d.golpes === 0) { S.desafio.ok = () => true; } else { aviso(T("xogos.des.ko"), 1400); S.desafio = null; } }
+  }
+  // seguinte evento
+  S.seguinteEvento -= dt;
+  if (S.seguinteEvento <= 0 && !S.eventoEtapa && t > 25) {
+    S.seguinteEvento = 45 + Math.random() * 25;
+    const tipo = escolle({ fogos: 3, meteoros: 2, bandada: 1.5, desafio: 3.5 });
+    if (tipo === "desafio") novoDesafio(t);
+    else { S.evento = { tipo, fin: t + 9 }; aviso(T("xogos.eventos." + tipo), 2000, "grande"); Son.fx.aviso(); }
+  }
+}
+function novoDesafio(t) {
+  const tipo = escolle({ repartir: 1, limpo: 1, poderes: .8 }), d = { tipo, repartos: 0, golpes: 0, poderes: 0 };
+  if (tipo === "repartir") { d.fin = t + 20; d.ok = () => d.repartos >= 3; d.prog = () => "▼ " + Math.min(3, d.repartos) + "/3"; }
+  if (tipo === "limpo") { d.fin = t + 20; d.ok = () => false; d.prog = () => d.golpes ? "✕" : "♥"; }
+  if (tipo === "poderes") { d.fin = t + 30; d.ok = () => d.poderes >= 2; d.prog = () => "◆ " + Math.min(2, d.poderes) + "/2"; if (S.seguintePod > 5) S.seguintePod = 3; }
+  S.desafio = d; aviso(T("xogos.des." + tipo), 2400, "ouro"); Son.fx.aviso();
+}
+function lanzaFugaz(s, eq) {
+  const y = Math.max(H * .1, Math.min(H * .7, S.y + (Math.random() < .5 ? -1 : 1) * s * (1.1 + Math.random() * .5)));
+  S.fugaces.push({ x: W + s * 2, y, vy: (Math.random() - .5) * 40, cor: ["#ff7a3a", "#ffd34a", "#b67bff"][Math.floor(Math.random() * 3)] });
+  setTimeout(() => Son.fx.roce(), 80);
+}
+function debuxaCeoEventos(t, s) {
+  cx.save(); cx.globalCompositeOperation = "lighter";
+  for (const f of S.fogos) { const k = f.v / 1.6, r = (1 - Math.pow(1 - Math.min(1, f.v / .7), 3)) * s * 2.6;
+    for (let i = 0; i < f.n; i++) { const a = i / f.n * TAU; cx.globalAlpha = Math.max(0, 1 - k) * .9; cx.fillStyle = f.cor; elipse(cx, f.x + Math.cos(a) * r, f.y + Math.sin(a) * r + k * k * s, 2.2, 2.2); cx.fill(); } }
+  cx.globalAlpha = 1;
+  for (const r of S.raias) { cx.strokeStyle = "rgba(255,240,200,.7)"; cx.lineWidth = 2; cx.beginPath(); cx.moveTo(r.x, r.y); cx.lineTo(r.x + r.vx * .06, r.y - r.vy * .06); cx.stroke(); }
+  cx.restore();
+}
+function debuxaFugaces(t, s) {
+  for (const f of S.fugaces) {
+    cx.save(); cx.globalCompositeOperation = "lighter";
+    cx.fillStyle = grad(cx, f.x, 0, f.x + s * 4, 0, [[0, "rgba(255,220,140,.9)"], [1, "rgba(255,120,60,0)"]]);
+    cx.beginPath(); cx.moveTo(f.x, f.y - s * .08); cx.lineTo(f.x + s * 4, f.y - s * .02); cx.lineTo(f.x + s * 4, f.y + s * .02); cx.lineTo(f.x, f.y + s * .08); cx.fill();
+    cx.restore();
+    foguete(cx, f.x, f.y, s * .7, t);
+  }
+}
+
 let o_combo = 0;
 function golpe(o) {
   const s = U(), eq = posEquipo(); S.enfado = 2.2;
-  rompe(o, false); S.st.golpes++; S.combo = 0; S.mult = 1; S.trauma = Math.min(1, S.trauma + .55); S.parada = .09;
+  rompe(o, false); S.st.golpes++; if (S.desafio) S.desafio.golpes++; S.combo = 0; S.mult = 1; S.trauma = Math.min(1, S.trauma + .55); S.parada = .09;
   if (S.escudo > 0) { S.st.escudoRoto++; S.escudo--; S.invuln = .9; Son.fx.escudoRoto(); estoupa(eq.x + s, S.y, ["#9ff3ff", "#fff"], 20); if (!S.escudo) texto(eq.x + s, S.y - s, T("ev.escudoRoto"), "#9ff3ff"); return; }
   Son.fx.golpe();
   if (S.renos > 0) {
@@ -298,7 +426,7 @@ function golpe(o) {
 }
 function rompe(o, puntos) { o.morto = true; Son.fx.boom(); estoupa(o.x, o.y, o.tipo === "gaivota" ? ["#fff", "#c6cdea"] : o.tipo === "globo" ? [o.cor, "#fff"] : ["#ffd65a", "#ff7a3a", "#fff"], 16); if (puntos) { const p = Math.max(10, Math.round(60 * S.mult * kBonus() / 10) * 10); S.pts += p; texto(o.x, o.y - U() * .6, "+" + p, "#ffd34a", 18); } }
 function colle(p) {
-  S.st.poderes++; const s = U(), eq = posEquipo(); Son.fx.poder(); estoupa(p.x, p.y, ["#fff", "#ffd34a", "#9ff3ff"], 14);
+  S.st.poderes++; if (S.desafio) S.desafio.poderes++; const s = U(), eq = posEquipo(); Son.fx.poder(); estoupa(p.x, p.y, ["#fff", "#ffd34a", "#9ff3ff"], 14);
   if (p.tipo === "reno") { S.renos = Math.min(6, S.renos + 1); Son.fx.renoVolve(); aviso(T("ev.renoVolve"), 1500, "bo"); }
   else if (p.tipo === "escudo") { S.escudo = 2; aviso(T("ev.escudo"), 1200, "bo"); }
   else if (p.tipo === "bolas") { S.bolas = 8; aviso(T("ev.bolas"), 1500, "bo"); }
@@ -341,6 +469,7 @@ function debuxa(dt) {
   fondo(m, S.worldX, t);
   if (m.raios && Math.sin(t * .7) > .985) { cx.fillStyle = "rgba(220,230,255,.35)"; cx.fillRect(0, 0, W, H); }
   neve(cx, W, H, t, 1);
+  debuxaCeoEventos(t, s);
   // poderes
   for (const p of S.pods) poder(cx, p.x, p.y, s * 1.15, t + p.f, p.tipo);
   // obstáculos
@@ -351,6 +480,7 @@ function debuxa(dt) {
     else if (o.tipo === "globo") globo(cx, o.x, o.y - s * .1, s * 1.05, t + o.f, o.cor);
     else estrelaFugaz(cx, o.x, o.y, s * 1.1, t);
   }
+  debuxaFugaces(t, s);
   // balas
   for (const b of S.balas) carbon(cx, b.x, b.y, s * .16, b.f);
   // renos que fuxen
@@ -367,7 +497,7 @@ function debuxa(dt) {
   cx.globalAlpha = 1;
   // textos flotantes
   cx.textAlign = "center"; cx.textBaseline = "middle";
-  for (const x of S.textos) { const k = x.v / 1.1, sc = k < .15 ? .6 + k / .15 * .5 : 1.1 - (k - .15) * .1; cx.save(); cx.translate(x.x, x.y - k * 40); cx.scale(sc, sc); cx.globalAlpha = 1 - Math.max(0, k - .7) / .3; cx.font = x.tam + "px Lilita"; cx.lineWidth = 5; cx.strokeStyle = "rgba(15,12,40,.8)"; cx.strokeText(x.txt, 0, 0); cx.fillStyle = x.cor; cx.fillText(x.txt, 0, 0); cx.restore(); }
+  for (const x of S.textos) { const k = x.v / 1.1, sc = k < .15 ? .6 + k / .15 * .5 : 1.1 - (k - .15) * .1; cx.font = x.tam + "px Lilita"; const mw = cx.measureText(x.txt).width * .6 + 10; const px = Math.max(mw, Math.min(W - mw, x.x)); cx.save(); cx.translate(px, Math.max(SAT + 150, x.y - k * 40)); cx.scale(sc, sc); cx.globalAlpha = 1 - Math.max(0, k - .7) / .3; cx.font = x.tam + "px Lilita"; cx.lineWidth = 5; cx.strokeStyle = "rgba(15,12,40,.8)"; cx.strokeText(x.txt, 0, 0); cx.fillStyle = x.cor; cx.fillText(x.txt, 0, 0); cx.restore(); }
   cx.globalAlpha = 1;
   // turbo: liñas de velocidade
   if (S.turbo > 0) { cx.strokeStyle = "rgba(255,240,200,.35)"; cx.lineWidth = 2; for (let i = 0; i < 14; i++) { const y = (i * 97 + t * 900) % H, x = (i * 173 + t * 2400) % (W * 1.5) - W * .25; cx.beginPath(); cx.moveTo(W - x, y); cx.lineTo(W - x - 80, y); cx.stroke(); } }
@@ -376,6 +506,7 @@ function debuxa(dt) {
   bocadillo(t, s);
   cx.restore();
   hud(t, s);
+  painelVivo(t, s);
 }
 function debuxaEquipo(t, s) {
   const eq = posEquipo(), pisca = S.invuln > 0 && Math.floor(t * 12) % 2 === 0;
@@ -387,8 +518,8 @@ function debuxaEquipo(t, s) {
   // renos de lonxe cara a preto: en cada parella, o de atrás un chisco máis pequeno e arriba
   for (let i = eq.pares.length - 1; i >= 0; i--) {
     const p = eq.pares[i];
-    if (p.dous) reno(cx, p.x + s * .38, p.y - s * .26, s * .8, t, i * 1.3 + .7);
-    reno(cx, p.x, p.y, s * .9, t, i * 1.3);
+    if (p.dous) reno(cx, p.x + s * .36, p.y - s * .24, s * .76, t, i * 1.3 + .7);
+    reno(cx, p.x, p.y, s * .85, t, i * 1.3);
   }
   // sen renos: a zorra vai a propulsión de carraxe
   if (!S.renos) { cx.save(); cx.globalCompositeOperation = "lighter"; for (let i = 0; i < 6; i++) { cx.fillStyle = `rgba(255,${120 + i * 20},60,${.5 - i * .07})`; elipse(cx, eq.x - s * (1 + i * .25), eq.y + s * .1 + Math.sin(t * 30 + i) * 3, s * (.25 - i * .03), s * (.15 - i * .02)); cx.fill(); } cx.restore(); }
@@ -396,7 +527,7 @@ function debuxaEquipo(t, s) {
   const inc = Math.max(-.25, Math.min(.25, (S.ty - S.y) / H * 3));
   equipoSoZorra(eq.x, eq.y, s, t, inc);
   cx.globalAlpha = 1;
-  if (S.escudo > 0) escudoActivo(cx, eq.x + s * (eq.pares.length ? 1.2 : 0), eq.y - s * .3, s * (eq.pares.length ? 1.6 : 1.1) * (1 + eq.pares.length * .25), t, S.escudo / 2);
+  if (S.escudo > 0) escudoActivo(cx, eq.x + s * .05, eq.y - s * .25, s * .95, t, S.escudo / 2);
 }
 function equipoSoZorra(x, y, s, t, inc) {
   // reutiliza equipo() de arte.js pero sen os seus renos: debuxamos a estela e a zorra
@@ -468,7 +599,7 @@ function intro() {
   INTRO = { i: 0, t: 0 }; $("cIntro").classList.add("on"); Son.musica(true); Son.ritmo(96, 0); pintaIntro();
 }
 function pintaIntro() {
-  const tx = T("intro")[INTRO.i].replace("{p}", nomePN());
+  const tx = T("intro")[INTRO.i].replace("{p}", { gl: "Papá Noel", es: "Papá Noel", ca: "el Pare Noel", eu: "Bizarzuri" }[L]);
   $("introTxt").innerHTML = tx; $("introTxt").classList.remove("entra"); void $("introTxt").offsetWidth; $("introTxt").classList.add("entra");
   const nI = T("intro").length;
   $("bIntroSeg").textContent = INTRO.i === nI - 1 ? T("arrancar") : T("seguinte") + " ›";

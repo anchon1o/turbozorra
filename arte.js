@@ -276,7 +276,7 @@ function reno(cx, x, y, s, t, fase = 0) {
 // tipos: noel, mamanoel, apalpador, olentzero
 // ============================================================
 const PERSONAXES = {
-  noel:      { abrigo: "#5b2a8c", abrigoS: "#2a1048", barba: P.branco, barbaS: P.brancoSombra, gorro: "gorro", gorroCor: "#5b2a8c", pelo: P.branco, pel: "#f0a088", pelS: "#c9706a" },
+  noel:      { abrigo: "#5a5a62", abrigoS: "#1c1c22", barba: "#e8e5da", barbaS: "#aaa696", gorro: "gorro", gorroCor: "#4c4c55", pelo: "#e8e5da", luva: "#5b2a86", nariz: ["#e2f29e", "#7f9e3c"], meixela: "#a9c25a", colmillos: true, pel: "#f6c9a4", pelS: "#d8a07c" },
   noelBo:    { abrigo: P.vermello, abrigoS: P.vermelloSombra, barba: P.branco, barbaS: P.brancoSombra, gorro: "gorro", gorroCor: P.vermello, pelo: P.branco },
   mamanoel:  { abrigo: "#c42a52", abrigoS: "#7e1c46", barba: null, gorro: "gorro", gorroCor: "#c42a52", pelo: "#e9e4ee", mono: true },
   apalpador: { abrigo: "#3d4a3a", abrigoS: "#262f2a", barba: "#c4572e", barbaS: "#8a3524", gorro: "carapucha", gorroCor: "#6b4a2e", pelo: "#c4572e", pipa: true },
@@ -299,7 +299,7 @@ function personaxe(cx, x, y, s, t, tipo = "noel", vento = 1) {
   cx.beginPath(); cx.moveTo(-s * .08, 0); cx.quadraticCurveTo(s * .2, -s * .02, s * .34, s * .06); cx.lineTo(s * .34, s * .17); cx.quadraticCurveTo(s * .15, s * .12, -s * .06, s * .14); cx.closePath();
   cx.fillStyle = C.abrigo; cx.fill(); contorno(cx, 2);
   if (!C.pipa || tipo === "noel" || tipo === "noelBo") { cx.fillStyle = P.branco; cx.fillRect(s * .28, s * .05, s * .07, s * .13); }
-  cx.fillStyle = tipo === "noel" || tipo === "noelBo" || tipo === "mamanoel" ? "#2a2236" : "#6b4a2e"; elipse(cx, s * .4, s * .11, s * .07, s * .065); cx.fill(); contorno(cx, 1.6);
+  cx.fillStyle = C.luva || (tipo === "noelBo" || tipo === "mamanoel" ? "#2a2236" : "#6b4a2e"); elipse(cx, s * .4, s * .11, s * .07, s * .065); cx.fill(); contorno(cx, 1.6);
   cx.restore();
   // pescozo de pel
   // cabeza
@@ -327,8 +327,13 @@ function personaxe(cx, x, y, s, t, tipo = "noel", vento = 1) {
   } else {
     cx.strokeStyle = P.tinta; cx.lineWidth = 1.6; elipse(cx, s * .1, -s * .03, s * .06, s * .05); cx.stroke();
   }
-  // boca: sorriso malvado con dentes (ou dentes apertados se está enfadado)
-  if (malo) {
+  // boca: Papá Noxo ten morro torcido con dous cairos; os demais, sorriso malvado con dentes
+  if (malo && C.colmillos) {
+    cx.beginPath(); cx.moveTo(s * .05, s * .12); cx.quadraticCurveTo(s * .13, enf ? s * .085 : s * .095, s * .21, s * .1); cx.quadraticCurveTo(s * .13, s * .15, s * .05, s * .12); cx.closePath();
+    cx.fillStyle = "#4a0d16"; cx.fill();
+    cx.fillStyle = "#fffdf2"; cx.beginPath(); cx.moveTo(s * .085, s * .105); cx.lineTo(s * .098, s * .145); cx.lineTo(s * .112, s * .102); cx.closePath(); cx.fill();
+    cx.beginPath(); cx.moveTo(s * .16, s * .1); cx.lineTo(s * .172, s * .14); cx.lineTo(s * .185, s * .1); cx.closePath(); cx.fill();
+  } else if (malo) {
     cx.save();
     cx.beginPath(); cx.moveTo(s * .05, s * .1); cx.quadraticCurveTo(s * .13, enf ? s * .16 : s * .2, s * .21, s * .07); cx.quadraticCurveTo(s * .13, s * .12, s * .05, s * .1); cx.closePath();
     cx.fillStyle = "#3a1220"; cx.fill(); cx.clip();
@@ -346,8 +351,8 @@ function personaxe(cx, x, y, s, t, tipo = "noel", vento = 1) {
     cx.quadraticCurveTo(s * .33, s * .06, s * .2, s * .05); cx.closePath(); cx.fill(); contorno(cx, 1.2);
   }
   // nariz gordo e vermello
-  cx.fillStyle = P.meixela; cx.globalAlpha = C.pel ? .8 : .55; elipse(cx, s * .03, s * .03, s * .07, s * .045); cx.fill(); cx.globalAlpha = 1;
-  cx.fillStyle = grad(cx, s * .16, -s * .04, s * .26, s * .05, [[0, "#ff9a8a"], [1, "#d94a4a"]]); elipse(cx, s * .21, s * .005, s * .06, s * .055); cx.fill(); contorno(cx, 1.4);
+  cx.fillStyle = C.meixela || P.meixela; cx.globalAlpha = C.meixela ? .6 : .55; elipse(cx, s * .03, s * .03, s * .07, s * .045); cx.fill(); cx.globalAlpha = 1;
+  cx.fillStyle = grad(cx, s * .16, -s * .04, s * .26, s * .05, C.nariz ? [[0, C.nariz[0]], [1, C.nariz[1]]] : [[0, "#ff9a8a"], [1, "#d94a4a"]]); elipse(cx, s * .21, s * .005, s * .06, s * .055); cx.fill(); contorno(cx, 1.4);
   cx.fillStyle = "rgba(255,255,255,.5)"; elipse(cx, s * .2, -s * .02, s * .015, s * .01); cx.fill();
   // olleira
   cx.strokeStyle = "rgba(150,80,90,.45)"; cx.lineWidth = s * .012; cx.beginPath(); cx.arc(s * .09, -s * .015, s * .045, .3, 2.6); cx.stroke();
@@ -385,7 +390,7 @@ function personaxe(cx, x, y, s, t, tipo = "noel", vento = 1) {
     cx.fillStyle = P.branco; elipse(cx, vx, vy, s * .07, s * .07); cx.fill(); contorno(cx, 1.6);
     // bordo de pel, baixo e inclinado sobre a fronte
     cx.beginPath(); cx.moveTo(-s * .26, -s * .05); cx.quadraticCurveTo(-s * .02, -s * .29, s * .25, -s * .22); cx.lineTo(s * .24, -s * .14); cx.quadraticCurveTo(-s * .02, -s * .2, -s * .25, s * .03); cx.closePath();
-    cx.fillStyle = grad(cx, 0, -s * .2, 0, s * .04, [[0, "#ffffff"], [1, "#c9cbe0"]]); cx.fill(); contorno(cx, 1.8);
+    cx.fillStyle = grad(cx, 0, -s * .2, 0, s * .04, [[0, C.barba || "#ffffff"], [1, C.barbaS || "#c9cbe0"]]); cx.fill(); contorno(cx, 1.8);
   } else if (C.gorro === "txapela") {
     elipse(cx, -s * .01, -s * .17, s * .26, s * .09, -.08); cx.fillStyle = C.gorroCor; cx.fill(); contorno(cx, 2);
     cx.fillRect(-s * .02, -s * .3, s * .025, s * .06);
@@ -588,15 +593,28 @@ function poder(cx, x, y, s, t, tipo) {
   }
   cx.restore();
 }
-// escudo activo arredor do equipo (con fendas segundo a vida que lle queda)
+// escudo activo: burbulla de enerxía axustada á zorra, con celas hexagonais e fendas
 function escudoActivo(cx, x, y, r, t, vida = 1) {
   cx.save();
-  cx.globalCompositeOperation = "lighter";
-  cx.fillStyle = rgrad(cx, x, y, r * .6, r, [[0, "rgba(110,220,255,0)"], [.85, "rgba(110,220,255,.18)"], [1, "rgba(160,240,255,.55)"]]);
-  elipse(cx, x, y, r * 1.35, r); cx.fill();
-  cx.strokeStyle = `rgba(190,245,255,${.5 + .3 * Math.sin(t * 6)})`; cx.lineWidth = 2; elipse(cx, x, y, r * 1.35, r); cx.stroke();
-  if (vida < 1) { cx.strokeStyle = "rgba(255,255,255,.8)"; cx.lineWidth = 1.5; cx.beginPath(); cx.moveTo(x + r * .9, y - r * .5); cx.lineTo(x + r * .7, y - r * .1); cx.lineTo(x + r * .95, y + r * .2); if (vida < .5) { cx.moveTo(x - r * .6, y - r * .7); cx.lineTo(x - r * .3, y - r * .4); cx.lineTo(x - r * .5, y); } cx.stroke(); }
+  cx.beginPath(); cx.ellipse(x, y, r * 1.25, r, 0, 0, TAU); cx.clip();
+  // celas hexagonais moi tenues
+  cx.strokeStyle = "rgba(160,235,255,.22)"; cx.lineWidth = 1;
+  const h = r * .32;
+  for (let j = -4; j <= 4; j++) for (let i = -5; i <= 5; i++) {
+    const cxh = x + i * h * 1.5, cyh = y + j * h * 1.73 + (i % 2 ? h * .865 : 0);
+    cx.beginPath(); for (let k = 0; k < 6; k++) { const a = k * Math.PI / 3; cx.lineTo(cxh + Math.cos(a) * h * .95, cyh + Math.sin(a) * h * .95); } cx.closePath(); cx.stroke();
+  }
+  // brillo do bordo
+  cx.fillStyle = rgrad(cx, x, y, r * .65, r * 1.3, [[0, "rgba(120,220,255,0)"], [.8, "rgba(120,220,255,.12)"], [1, "rgba(180,245,255,.35)"]]);
+  cx.fillRect(x - r * 1.4, y - r * 1.2, r * 2.8, r * 2.4);
   cx.restore();
+  // arco de luz que xira
+  cx.save(); cx.globalCompositeOperation = "lighter";
+  cx.strokeStyle = "rgba(200,250,255,.75)"; cx.lineWidth = 2; cx.beginPath(); cx.ellipse(x, y, r * 1.25, r, 0, t * 3, t * 3 + 1.1); cx.stroke();
+  cx.strokeStyle = "rgba(200,250,255,.35)"; cx.beginPath(); cx.ellipse(x, y, r * 1.25, r, 0, t * 3 + Math.PI, t * 3 + Math.PI + .6); cx.stroke();
+  cx.restore();
+  // fendas cando lle queda un golpe
+  if (vida < 1) { cx.strokeStyle = "rgba(255,255,255,.75)"; cx.lineWidth = 1.4; cx.beginPath(); cx.moveTo(x + r * .95, y - r * .45); cx.lineTo(x + r * .72, y - r * .12); cx.lineTo(x + r * .9, y + r * .15); cx.moveTo(x + r * .72, y - r * .12); cx.lineTo(x + r * .5, y - r * .2); cx.stroke(); }
 }
 
 

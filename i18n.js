@@ -1,13 +1,15 @@
 // Textos en galego (por defecto), castelán, catalán e euskera
 const TXT = {
   gl: {
-    intro: ["<em>Tres días despois do Nadal,</em> {p} abriu o buzón.", "<em>4.312 queixas.</em> «O móbil non era o último modelo». «O meu primo ten máis». Nin unha soa carta de grazas.", "E mentres uns se fartaban de agasallos, noutros barrios a chemenea nin fumou.", "E algo rompeu por dentro. O vermello volveuse <em>morado de rabia</em>.", "Así que esta noite non hai bondade. <em>Hai revancha:</em> carbón para os mimados e os agasallos confiscados para quen non tivo nada."],
+    xogos: { vivo: "EN DIRECTO", xogando: "xogando", posto: "Posto mundial", adiantas: "Adiantaches a {n}!", adiantante: "{n} adiantoute!", entra: "{n} acaba de entrar", eventos: { fogos: "FOGOS ARTIFICIAIS!", meteoros: "CHUVIA DE ESTRELAS!", bandada: "BANDADA DE GAIVOTAS!" }, des: { repartir: "DESAFÍO: reparte 3 en 20 s", limpo: "DESAFÍO: 20 s sen chocar", poderes: "DESAFÍO: colle 2 poderes en 30 s", ok: "DESAFÍO SUPERADO! +{p}", ko: "Desafío fallado… o seguinte" }, uf: ["UF!", "POR POUCO!", "BUF!"] },
+    vinganzas: ["Ningún ano me convidaron á cea. Este ano convido eu.", "Séculos sendo o curmán malo. Esta noite é miña.", "Que me chamen noxento agora.", "Papá Noel ten elfos. Eu teño rancor.", "Apuntei todos os nomes. Todos."],
+    intro: ["<em>Tres días despois do Nadal,</em> {p} abriu o buzón.", "<em>4.312 queixas.</em> «O móbil non era o último modelo». «O meu primo ten máis». Nin unha soa carta de grazas.", "E mentres uns se fartaban de agasallos, noutros barrios a chemenea nin fumou.", "Papá Noel non quixo mancharse as mans. Chamou ao seu curmán, ao que ninguén convida á cea: <em>Papá Noxo</em>. Levaba anos agardando a súa vinganza.", "Así que esta noite non hai bondade. <em>Hai revancha:</em> carbón para os mimados e os agasallos confiscados para quen non tivo nada."],
     rotulo: "RECLAMACIÓNS", saltar: "Saltar", seguinte: "Seguir", arrancar: "ARRANCAR",
     final: "Era o 28. Ata {p} fai inocentadas.",
     frases: { centro: "Empezamos suave. Ou non.", luxo: "Tres patinetes eléctricos por neno. Hoxe toca carbón de importación.", obreiro: "Aquí a chemenea levaba anos apagada. Esta noite non.", porto: "Gaivotas. Odio as gaivotas.", colinas: "Chalés con piscina climatizada… e cartas de queixas de tres follas.", poligono: "Drons de reparto. Competencia desleal.", neve: "Nevarada. Os renos protestan. Que protesten.", treboada: "Raios e centellas. Literalmente.", aurora: "Bonito, si. Non te despistes.", magnates: "Aquí viven os que pediron un iate. Saco grande." },
     dita: { carbon: ["Toma, campión.", "Para que aprendas.", "Bo proveito.", "Iso, por queixarte.", "Feliz Nadal, mimadiño.", "Xa non me escribes, eh?", "Devolución denegada."], agasallo: ["Este é para ti.", "Xa tocaba, eh?", "Sen tícket, que é de balde.", "Para ti, que non pediches nada."], reno: ["Traidor!", "Volve aquí, desertor!", "Xa me vingarei de ti tamén.", "Ese vai para filetes.", "Rrrrrgh!"] },
     nome: "TURBOZORRA", lema: "A revancha de Nadal",
-    historia: "Papá Noel leu as cartas… e farto de nenos mimados volve saír: <b>carbón para quen tivo de máis, agasallos para quen non tivo nada</b>.",
+    historia: "Papá Noel leu as cartas… e, farto de nenos mimados, chamou ao seu curmán malo, <b>Papá Noxo</b>: <b>carbón para quen tivo de máis, agasallos para quen non tivo nada</b>.",
     escolle: "Quen conduce?", cor: "Cor da zorra", nomePh: "O teu nome para o ranking", xogar: "SAÍR ESTA NOITE",
     axuda: "Arrastra o dedo para voar. Baixa xunto ás chemineas para repartir.",
     desafio: "<b>{n}</b> desafíache: ninguén bateu o récord mundial. Atréveste?",
@@ -30,13 +32,15 @@ const TXT = {
     },
   },
   es: {
-    intro: ["<em>Tres días después de Navidad,</em> {p} abrió el buzón.", "<em>4.312 quejas.</em> «El móvil no era el último modelo». «Mi primo tiene más». Ni una sola carta de gracias.", "Y mientras unos se atiborraban de regalos, en otros barrios la chimenea ni humeó.", "Y algo se rompió por dentro. El rojo se volvió <em>morado de rabia</em>.", "Así que esta noche no hay bondad. <em>Hay revancha:</em> carbón para los mimados y los regalos confiscados para quien no tuvo nada."],
+    xogos: { vivo: "EN DIRECTO", xogando: "jugando", posto: "Puesto mundial", adiantas: "¡Has adelantado a {n}!", adiantante: "¡{n} te ha adelantado!", entra: "{n} acaba de entrar", eventos: { fogos: "¡FUEGOS ARTIFICIALES!", meteoros: "¡LLUVIA DE ESTRELLAS!", bandada: "¡BANDADA DE GAVIOTAS!" }, des: { repartir: "DESAFÍO: reparte 3 en 20 s", limpo: "DESAFÍO: 20 s sin chocar", poderes: "DESAFÍO: coge 2 poderes en 30 s", ok: "¡DESAFÍO SUPERADO! +{p}", ko: "Desafío fallado… al siguiente" }, uf: ["¡UF!", "¡POR POCO!", "¡BUF!"] },
+    vinganzas: ["Ningún año me invitaron a la cena. Este año invito yo.", "Siglos siendo el primo malo. Esta noche es mía.", "Que me llamen asqueroso ahora.", "Papá Noel tiene elfos. Yo tengo rencor.", "Apunté todos los nombres. Todos."],
+    intro: ["<em>Tres días después de Navidad,</em> {p} abrió el buzón.", "<em>4.312 quejas.</em> «El móvil no era el último modelo». «Mi primo tiene más». Ni una sola carta de gracias.", "Y mientras unos se atiborraban de regalos, en otros barrios la chimenea ni humeó.", "Papá Noel no quiso mancharse las manos. Llamó a su primo, al que nadie invita a la cena: <em>Papá Noxo</em>. Llevaba años esperando su venganza.", "Así que esta noche no hay bondad. <em>Hay revancha:</em> carbón para los mimados y los regalos confiscados para quien no tuvo nada."],
     rotulo: "RECLAMACIONES", saltar: "Saltar", seguinte: "Seguir", arrancar: "ARRANCAR",
     final: "Era el 28. Hasta {p} gasta inocentadas.",
     frases: { centro: "Empezamos suave. O no.", luxo: "Tres patinetes eléctricos por niño. Hoy toca carbón de importación.", obreiro: "Aquí la chimenea llevaba años apagada. Esta noche no.", porto: "Gaviotas. Odio las gaviotas.", colinas: "Chalés con piscina climatizada… y cartas de quejas de tres folios.", poligono: "Drones de reparto. Competencia desleal.", neve: "Nevada. Los renos protestan. Que protesten.", treboada: "Rayos y centellas. Literalmente.", aurora: "Bonito, sí. No te despistes.", magnates: "Aquí viven los que pidieron un yate. Saco grande." },
     dita: { carbon: ["Toma, campeón.", "Para que aprendas.", "Que aproveche.", "Eso, por quejarte.", "Feliz Navidad, mimadito.", "Ahora no me escribes, ¿eh?", "Devolución denegada."], agasallo: ["Este es para ti.", "Ya tocaba, ¿eh?", "Sin tique, que es gratis.", "Para ti, que no pediste nada."], reno: ["¡Traidor!", "¡Vuelve aquí, desertor!", "Ya me vengaré de ti también.", "Ese va para filetes.", "¡Rrrrrgh!"] },
     nome: "TURBOZORRA", lema: "La revancha de Navidad",
-    historia: "Papá Noel leyó las cartas… y harto de niños mimados vuelve a salir: <b>carbón para quien tuvo de más, regalos para quien no tuvo nada</b>.",
+    historia: "Papá Noel leyó las cartas… y, harto de niños mimados, llamó a su primo malo, <b>Papá Noxo</b>: <b>carbón para quien tuvo de más, regalos para quien no tuvo nada</b>.",
     escolle: "¿Quién conduce?", cor: "Color del trineo", nomePh: "Tu nombre para el ranking", xogar: "SALIR ESTA NOCHE",
     axuda: "Arrastra el dedo para volar. Baja junto a las chimeneas para repartir.",
     desafio: "<b>{n}</b> te desafía: nadie ha batido el récord mundial. ¿Te atreves?",
@@ -59,13 +63,15 @@ const TXT = {
     },
   },
   ca: {
-    intro: ["<em>Tres dies després de Nadal,</em> {p} va obrir la bústia.", "<em>4.312 queixes.</em> «El mòbil no era l'últim model». «El meu cosí en té més». Ni una sola carta de gràcies.", "I mentre uns s'atipaven de regals, en altres barris la xemeneia ni va fumejar.", "I alguna cosa es va trencar per dins. El vermell es va tornar <em>morat de ràbia</em>.", "Així que aquesta nit no hi ha bondat. <em>Hi ha revenja:</em> carbó per als consentits i els regals confiscats per a qui no va tenir res."],
+    xogos: { vivo: "EN DIRECTE", xogando: "jugant", posto: "Posició mundial", adiantas: "Has avançat {n}!", adiantante: "{n} t'ha avançat!", entra: "{n} acaba d'entrar", eventos: { fogos: "FOCS ARTIFICIALS!", meteoros: "PLUJA D'ESTELS!", bandada: "BANDADA DE GAVINES!" }, des: { repartir: "REPTE: reparteix-ne 3 en 20 s", limpo: "REPTE: 20 s sense xocar", poderes: "REPTE: agafa 2 poders en 30 s", ok: "REPTE SUPERAT! +{p}", ko: "Repte fallat… al següent" }, uf: ["UF!", "PER POC!", "BUF!"] },
+    vinganzas: ["Cap any no em van convidar al sopar. Aquest any convido jo.", "Segles sent el cosí dolent. Aquesta nit és meva.", "Que em diguin fastigós ara.", "El Pare Noel té elfs. Jo tinc rancúnia.", "He apuntat tots els noms. Tots."],
+    intro: ["<em>Tres dies després de Nadal,</em> {p} va obrir la bústia.", "<em>4.312 queixes.</em> «El mòbil no era l'últim model». «El meu cosí en té més». Ni una sola carta de gràcies.", "I mentre uns s'atipaven de regals, en altres barris la xemeneia ni va fumejar.", "El Pare Noel no es va voler embrutar les mans. Va trucar al seu cosí, al que ningú convida al sopar: <em>Papá Noxo</em>. Feia anys que esperava la seva venjança.", "Així que aquesta nit no hi ha bondat. <em>Hi ha revenja:</em> carbó per als consentits i els regals confiscats per a qui no va tenir res."],
     rotulo: "RECLAMACIONS", saltar: "Saltar", seguinte: "Seguir", arrancar: "ENDAVANT",
     final: "Era el 28. Fins i tot {p} penja llufes.",
     frases: { centro: "Comencem suau. O no.", luxo: "Tres patinets elèctrics per nen. Avui toca carbó d'importació.", obreiro: "Aquí la xemeneia feia anys que era apagada. Aquesta nit, no.", porto: "Gavines. Odio les gavines.", colinas: "Xalets amb piscina climatitzada… i cartes de queixes de tres fulls.", poligono: "Drons de repartiment. Competència deslleial.", neve: "Nevada. Els rens protesten. Que protestin.", treboada: "Llamps i trons. Literalment.", aurora: "Bonic, sí. No et despistis.", magnates: "Aquí hi viuen els que van demanar un iot. Sac gran." },
     dita: { carbon: ["Té, campió.", "Perquè aprenguis.", "Bon profit.", "Això, per queixar-te.", "Bon Nadal, consentit.", "Ara no m'escrius, eh?", "Devolució denegada."], agasallo: ["Aquest és per a tu.", "Ja tocava, eh?", "Sense tiquet, que és gratis.", "Per a tu, que no vas demanar res."], reno: ["Traïdor!", "Torna aquí, desertor!", "Ja em venjaré de tu també.", "Aquest acaba en filets.", "Rrrrrgh!"] },
     nome: "TURBOZORRA", lema: "La revenja de Nadal",
-    historia: "El Pare Noel va llegir les cartes… i fart de nens consentits torna a sortir: <b>carbó per a qui va tenir de més, regals per a qui no va tenir res</b>.",
+    historia: "El Pare Noel va llegir les cartes… i, fart de nens consentits, va trucar al seu cosí dolent, <b>Papá Noxo</b>: <b>carbó per a qui va tenir de més, regals per a qui no va tenir res</b>.",
     escolle: "Qui condueix?", cor: "Color del trineu", nomePh: "El teu nom per al rànquing", xogar: "SORTIR AQUESTA NIT",
     axuda: "Arrossega el dit per volar. Baixa a prop de les xemeneies per repartir.",
     desafio: "<b>{n}</b> et desafia: ningú no ha batut el rècord mundial. T'hi atreveixes?",
@@ -88,13 +94,15 @@ const TXT = {
     },
   },
   eu: {
-    intro: ["<em>Gabonak eta hiru egunera,</em> {p}(e)k postontzia ireki zuen.", "<em>4.312 kexa.</em> «Mugikorra ez zen azken eredua». «Nire lehengusuak gehiago ditu». Esker oneko gutun bakar bat ere ez.", "Batzuk opariz lepo zeuden bitartean, beste auzo batzuetan tximiniak ez zuen kerik bota.", "Eta zerbait hautsi zitzaion barruan. Gorria <em>amorruz more</em> bihurtu zen.", "Beraz, gaur gauean ez dago ontasunik. <em>Mendekua dago:</em> ikatza mimatuentzat, eta konfiskatutako opariak ezer jaso ez zutenentzat."],
+    xogos: { vivo: "ZUZENEAN", xogando: "jokatzen", posto: "Munduko postua", adiantas: "{n} aurreratu duzu!", adiantante: "{n}(e)k aurreratu zaitu!", entra: "{n} sartu berri da", eventos: { fogos: "SU ARTIFIZIALAK!", meteoros: "IZAR EURIA!", bandada: "KAIO SALDOA!" }, des: { repartir: "ERRONKA: banatu 3, 20 s-tan", limpo: "ERRONKA: 20 s talka egin gabe", poderes: "ERRONKA: hartu 2 botere 30 s-tan", ok: "ERRONKA GAINDITUTA! +{p}", ko: "Erronka huts… hurrengoa" }, uf: ["UF!", "IA!", "BUF!"] },
+    vinganzas: ["Inoiz ez ninduten afarira gonbidatu. Aurten nik gonbidatzen dut.", "Mendeak lehengusu gaiztoa izaten. Gaur gaua nirea da.", "Dei nazatela nazkagarri orain.", "Bizarzuriak iratxoak ditu. Nik gorrotoa.", "Izen guztiak idatzi ditut. Guztiak."],
+    intro: ["<em>Gabonak eta hiru egunera,</em> {p}(e)k postontzia ireki zuen.", "<em>4.312 kexa.</em> «Mugikorra ez zen azken eredua». «Nire lehengusuak gehiago ditu». Esker oneko gutun bakar bat ere ez.", "Batzuk opariz lepo zeuden bitartean, beste auzo batzuetan tximiniak ez zuen kerik bota.", "Bizarzuriak ez zituen eskuak zikindu nahi. Bere lehengusuari deitu zion, afarira inork gonbidatzen ez duenari: <em>Papá Noxo</em>. Urteak zeramatzan mendekuaren zain.", "Beraz, gaur gauean ez dago ontasunik. <em>Mendekua dago:</em> ikatza mimatuentzat, eta konfiskatutako opariak ezer jaso ez zutenentzat."],
     rotulo: "ERREKLAMAZIOAK", saltar: "Saltatu", seguinte: "Jarraitu", arrancar: "AURRERA",
     final: "28a zen. {p}(e)k ere egiten ditu ziriak.",
     frases: { centro: "Leun hasiko gara. Edo ez.", luxo: "Hiru patinete elektriko haur bakoitzeko. Gaur inportazioko ikatza.", obreiro: "Hemen tximinia urteak zeramatzan itzalita. Gaur ez.", porto: "Kaioak. Gorroto ditut kaioak.", colinas: "Igerileku klimatizatudun txaletak… eta hiru orriko kexa-gutunak.", poligono: "Banaketa-droneak. Lehia desleiala.", neve: "Elurtea. Elur-oreinek protesta egiten dute. Egin dezatela.", treboada: "Tximistak eta trumoiak. Literalki.", aurora: "Polita, bai. Ez galdu arreta.", magnates: "Hemen bizi dira belaontzia eskatu zutenak. Zaku handia." },
     dita: { carbon: ["Tori, txapeldun.", "Ikas dezazun.", "On egin.", "Hori, kexatzeagatik.", "Eguberri on, mimatu hori.", "Orain ez didazu idazten, e?", "Itzulketa ukatuta."], agasallo: ["Hau zuretzat.", "Bazen garaia, ezta?", "Tiketik gabe, doan da.", "Zuretzat, ezer eskatu ez zenuelako."], reno: ["Traidorea!", "Itzuli hona, desertorea!", "Zutaz ere mendekatuko naiz.", "Hori xerretarako.", "Rrrrrgh!"] },
     nome: "TURBOZORRA", lema: "Gabonetako mendekua",
-    historia: "Bizarzuriak gutunak irakurri ditu… eta haur mimatuez nazkatuta berriro irten da: <b>ikatza gehiegi izan zutenentzat, opariak ezer izan ez zutenentzat</b>.",
+    historia: "Bizarzuriak gutunak irakurri ditu… eta, haur mimatuez nazkatuta, bere lehengusu gaiztoari deitu dio, <b>Papá Noxo</b>: <b>ikatza gehiegi izan zutenentzat, opariak ezer izan ez zutenentzat</b>.",
     escolle: "Nork gidatzen du?", cor: "Leraren kolorea", nomePh: "Zure izena sailkapenerako", xogar: "GAUR GAUEAN IRTEN",
     axuda: "Arrastatu hatza hegan egiteko. Jaitsi tximinietatik gertu banatzeko.",
     desafio: "<b>{n}</b>(e)k erronka botatzen dizu: inork ez du munduko errekorra hautsi. Ausartzen zara?",
@@ -118,10 +126,10 @@ const TXT = {
   },
 };
 const PERSONAXE_NOMES = {
-  gl: { noel: "Papá Noel", mamanoel: "Mamá Noel", apalpador: "Apalpador", olentzero: "Olentzero" },
-  es: { noel: "Papá Noel", mamanoel: "Mamá Noel", apalpador: "Apalpador", olentzero: "Olentzero" },
-  ca: { noel: "Pare Noel", mamanoel: "Mare Noel", apalpador: "Apalpador", olentzero: "Olentzero" },
-  eu: { noel: "Bizarzuri", mamanoel: "Amatxi Noel", apalpador: "Apalpador", olentzero: "Olentzero" },
+  gl: { noel: "Papá Noxo", mamanoel: "Mamá Noel", apalpador: "Apalpador", olentzero: "Olentzero" },
+  es: { noel: "Papá Noxo", mamanoel: "Mamá Noel", apalpador: "Apalpador", olentzero: "Olentzero" },
+  ca: { noel: "Papá Noxo", mamanoel: "Mare Noel", apalpador: "Apalpador", olentzero: "Olentzero" },
+  eu: { noel: "Papá Noxo", mamanoel: "Amatxi Noel", apalpador: "Apalpador", olentzero: "Olentzero" },
 };
 // nomes de quen ten o récord (provisionais: pendentes da lista de ancho)
-const NOMES_RECORD = ["Laura", "Marcos", "Sara", "Hugo", "Lucía", "Álex", "Nerea", "Pablo", "Irene", "Dani", "Carla", "Javi"];
+const NOMES_RECORD = ["lucia.mtz", "Iker_07", "Sergio R.", "ainhoa", "marcos_bcn", "Carla V.", "javi.gzz", "NoeP", "pau.serra", "Irene_v", "rubenxx", "sofi.lopez", "Adrián M.", "leire__", "HugoM", "martina.r", "Dani_K", "alba.romero", "Nico", "elena_ss", "Pablo G.", "c4rlos", "Laura P.", "mikel.ez"];
