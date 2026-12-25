@@ -9,7 +9,7 @@ const LS = { get: k => { try { return localStorage.getItem(k); } catch (e) { ret
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const DE = /^[0-9a-f-]{36}$/i.test(Q.get("de") || "") ? Q.get("de") : null;
-const PROBA = Q.has("proba"), BOT = Q.has("bot"), ACEL = +(Q.get("acel") || 1);
+const PROBA = Q.has("proba"), BOT = Q.has("bot"), NIVEL_BOT = +(Q.get("bot") || 0), ACEL = +(Q.get("acel") || 1);
 const fmt = n => Math.floor(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
 let MEU = LS.get("tz-id"), CHAVE = LS.get("tz-chave"), NOME_DE = "";
 
@@ -43,7 +43,7 @@ const cv = $("cv"), cx = cv.getContext("2d");
 let W, H, DPR, SAT = 0;
 function axusta() { DPR = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = W * DPR; cv.height = H * DPR; cx.setTransform(DPR, 0, 0, DPR, 0, 0); SAT = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--sat")) || 0; }
 axusta(); addEventListener("resize", axusta);
-const U = () => Math.min(W, H * .62) / 9.5;
+const U = () => Math.min(W, H * .62) / 8.7;
 
 // ---------- elección ----------
 let PN = LS.get("tz-pn") || "noel", COR = LS.get("tz-cor") || "#2b1d3e";
@@ -53,7 +53,7 @@ const CORES = ["#2b1d3e", "#5b2a8c", "#8e1e3c", "#1f5a46", "#c98a2a"];
 // ESTADO
 // ============================================================
 let S = null, tempoPortada = 0;
-const FIN = PROBA ? 50 : (15 + Math.random() * 8) * 60;   // a broma salta entre os 15 e os 23 min
+const FIN = Q.get("fin") ? +Q.get("fin") : PROBA ? 50 : (15 + Math.random() * 8) * 60;   // a broma salta entre os 15 e os 23 min
 const ETAPAS = [FIN * .42, FIN * .72, FIN];
 const RF = Math.round(FIN * 190 / 100) * 100;
 function novo() {
@@ -64,7 +64,7 @@ function novo() {
     obs: [], pods: [], casas: [], caidas: [], fugidos: [], parts: [], textos: [], balas: [],
     mundo: 0, worldX: 0, seguinteObs: 1.5, seguintePod: 9, combo: 0, mult: 1, axudas: 0,
     etapa: 0, recs: [RF * .36, RF * .69, RF].map(v => Math.round(v / 100) * 100), donos: nomes.slice(0, 3), recDisp: 0,
-    ultMellora: -99, ultAnimo: 6, ultEnvio: 0, trauma: 0, parada: 0, fin: false, xogando: true, entregas: 0, eventoEtapa: false,
+    ultMellora: -99, ultAnimo: 6, st: { golpes: 0, roces: 0, salvados: 0, recolocados: 0, poderes: 0, renosPerdidos: 0, sinRenosSeg: 0, escudoRoto: 0 }, hist: [], ultEnvio: 0, trauma: 0, parada: 0, fin: false, xogando: true, entregas: 0, eventoEtapa: false,
   };
 }
 function alvo(t) { // puntuación prevista no tempo t
@@ -72,6 +72,7 @@ function alvo(t) { // puntuación prevista no tempo t
   for (let i = 0; i < 3; i++) if (t <= ts[i + 1]) { const p = (t - ts[i]) / (ts[i + 1] - ts[i]); return pts[i] + (pts[i + 1] - pts[i]) * Math.pow(Math.max(0, p), 1.12); }
   return S.recs[2] * (1 + .03 * (t - FIN));
 }
+const kBonus = () => { const a = alvo(S.t); return Math.max(.12, Math.min(1.6, 1 + (a - S.pts) / (a * .12 + 800))); };
 const perigo = () => Math.min(1, (1 - S.renos / 6) * .75 + (S.escudo ? 0 : .25));
 
 // ============================================================
@@ -105,7 +106,7 @@ function creaObs(vel) {
   const p = .2 + .65 * perigo();
   if (Math.random() < p) {
     let tries = 0; while (Math.abs(y - S.y) < s * 1.9 && tries++ < 6) y = min + Math.random() * (max - min);
-    if (tries > 0) S.axudas++;
+    if (tries > 0) { S.axudas++; S.st.recolocados++; }
   }
   // nunca un muro: deixa sempre un oco vertical
   for (const o of S.obs) if (o.x > W - s * 2 && Math.abs(o.y - y) < s * 1.3) y = (y + s * 2.6 - min) % (max - min) + min;
@@ -140,7 +141,7 @@ function bocaCasa(c, x) { const e = ESC(), w = c.w * e, h = c.h * e, top = BASE(
 // ============================================================
 function posEquipo() {
   const s = U(), x = W * .14, y = S.y, n = S.renos, out = [];
-  for (let i = 0; i < Math.ceil(n / 2); i++) out.push({ x: x + s * (1.8 + i * 1.25), y: S.pares[i] - s * (.35 + i * .06), dous: n - i * 2 >= 2 });
+  for (let i = 0; i < Math.ceil(n / 2); i++) out.push({ x: x + s * (1.75 + i * 1.5), y: S.pares[i] - s * (.35 + i * .06), dous: n - i * 2 >= 2 });
   return { x, y, s, pares: out };
 }
 function choques() { // círculos de choque (máis pequenos ca o debuxo: outra axuda invisible)
@@ -191,7 +192,7 @@ function actualiza(dt) {
   S.seguinteObs -= gdt;
   if (S.seguinteObs <= 0) { creaObs(vel); S.seguinteObs = (1.05 - .5 * (1 - Math.exp(-t / 220))) * (.75 + Math.random() * .5) * (1 + .4 * perigo()); }
   S.seguintePod -= gdt;
-  if (S.seguintePod <= 0) { creaPoder(); S.seguintePod = Math.max(4.5, 13 - 8 * perigo()) * (.8 + Math.random() * .4); }
+  if (S.seguintePod <= 0) { creaPoder(); S.seguintePod = Math.max(7, 19 - 10 * perigo()) * (.8 + Math.random() * .4); }
   // obstáculos
   const ch = choques(), eq = posEquipo();
   for (const o of S.obs) {
@@ -208,8 +209,8 @@ function actualiza(dt) {
     if (!o.pasou && o.x < eq.x - s * .6) {
       o.pasou = true;
       if (o.dmin < s * .55) { // roce: aquí o debuxo tocaba, pero a caixa de choque non
-        if (o.dmin < o.r * .2) S.axudas++;
-        S.combo++; S.mult = Math.min(8, 1 + Math.floor(S.combo / 3)); const p = 250 * S.mult; S.pts += p;
+        if (o.dmin < o.r * .2) { S.axudas++; S.st.salvados++; }
+        S.st.roces++; S.combo++; S.mult = Math.min(5, 1 + Math.floor(S.combo / 3)); const p = Math.max(10, Math.round(160 * S.mult * kBonus() / 10) * 10); S.pts += p;
         const fr = T("ev.porUnPelo"); texto(eq.x + s, S.y - s * 1.2, fr[S.combo % fr.length] + " +" + p, "#9ff3ff", 20 + Math.min(10, S.combo)); Son.fx.roce();
       }
     }
@@ -230,8 +231,8 @@ function actualiza(dt) {
   for (const c of S.casas) {
     if (c.lanzada) continue;
     const bx = c.wx - S.worldX, b = bocaCasa(c, bx);
-    if (Math.abs(b.x - eq.x) < s * .9 && b.y - (S.y + s * .45) < s * 3.4) {
-      c.lanzada = true; S.caidas.push({ c, x0: eq.x - s * .3, y0: S.y, t: 0, rico: c.rico, rot: Math.random() * 6 });
+    if (Math.abs(b.x - eq.x) < s * .9 && b.y - (S.y + s * .45) < s * 2.4 && S.t - (S.ultReparto || -9) > 1.6) {
+      c.lanzada = true; S.ultReparto = S.t; S.caidas.push({ c, x0: eq.x - s * .3, y0: S.y, t: 0, rico: c.rico, rot: Math.random() * 6 });
     }
   }
   for (const k of S.caidas) {
@@ -239,7 +240,7 @@ function actualiza(dt) {
     k.x = k.x0 + (b.x - k.x0) * k.t; k.y = k.y0 + (b.y - k.y0) * k.t - Math.sin(k.t * Math.PI) * s * .8;
     if (k.t >= 1 && !k.feito) {
       k.feito = true; k.c.entregada = true; S.entregas++;
-      const p = 300 * S.mult; S.pts += p;
+      const p = Math.max(10, Math.round(140 * S.mult * kBonus() / 10) * 10); S.pts += p;
       if (k.rico) { k.c.fume = "#2a2630"; estoupa(b.x, b.y, ["#1a1a22", "#3a3a48", "#555"], 16); texto(b.x, b.y - s, T("ev.carbon", { p }), "#c9c9e0"); Son.fx.carbon(); if (Math.random() < .4) setTimeout(() => Son.fx.risaMala(), 250); dita("carbon"); }
       else { estoupa(b.x, b.y, ["#ffd34a", "#ff5a6e", "#6ee7ff", "#3fb46b"], 22); texto(b.x, b.y - s, T("ev.xustiza", { p }), "#ffd34a"); Son.fx.entrega(); dita("agasallo"); }
     }
@@ -253,6 +254,8 @@ function actualiza(dt) {
   S.parts = S.parts.filter(p => p.v < p.vida);
   for (const x of S.textos) x.v += dt;
   S.textos = S.textos.filter(x => x.v < 1.1);
+  if (!S.renos) S.st.sinRenosSeg += dt;
+  if (Math.floor(t / 30) > S.hist.length - 1) S.hist.push({ t: Math.round(t), pts: Math.round(S.pts), rec: Math.round(S.recDisp), renos: S.renos, escudo: S.escudo, etapa: S.etapa, golpes: S.st.golpes });
   S.trauma = Math.max(0, S.trauma - dt * 1.6);
   if (S.combo && t - (S.ultCombo || 0) > 6) { S.combo = 0; S.mult = 1; }
   if (o_combo !== S.combo) { S.ultCombo = t; o_combo = S.combo; }
@@ -260,9 +263,9 @@ function actualiza(dt) {
   const prev = alvo(t + 2), ritmo = Math.max(8, Math.min(4000, (prev - S.pts) / 2));
   S.pts += ritmo * dt * (S.turbo > 0 ? 1.3 : 1);
   const e = S.etapa;
-  if (S.pts > S.recs[e] * .975 && t < ETAPAS[e] - (e === 2 ? 6 : 15)) { // o rival mellora (ou xoga en directo)
+  if (S.pts > S.recs[e] * .9 && S.pts > alvo(t) * 1.06 && t < ETAPAS[e] - 40 && (e === 2 || !S.melloras || S.melloras[e] !== 1)) { // o rival mellora (ou xoga en directo)
     S.recs[e] = Math.round(S.pts * 1.07 / 100) * 100;
-    if (t - S.ultMellora > 30 && e < 2) { S.ultMellora = t; aviso(T("ev.mellora", { n: S.donos[e] }), 1800); }
+    S.st.mellora = (S.st.mellora || 0) + 1; S.melloras = S.melloras || []; if (e < 2) { S.melloras[e] = 1; aviso(T("ev.mellora", { n: S.donos[e] }), 1800); }
   }
   if (e === 2) { const p = (t - ETAPAS[1]) / (ETAPAS[2] - ETAPAS[1]); S.recDisp = Math.min(S.recs[2], Math.max(S.recDisp, Math.round(S.recs[2] * (.9 + .1 * Math.min(1, p)) / 10) * 10, Math.round(S.pts / 10) * 10 + 120)); }
   else S.recDisp = S.recs[e];
@@ -280,12 +283,12 @@ function actualiza(dt) {
 let o_combo = 0;
 function golpe(o) {
   const s = U(), eq = posEquipo(); S.enfado = 2.2;
-  rompe(o, false); S.combo = 0; S.mult = 1; S.trauma = Math.min(1, S.trauma + .55); S.parada = .09;
-  if (S.escudo > 0) { S.escudo--; S.invuln = .9; Son.fx.escudoRoto(); estoupa(eq.x + s, S.y, ["#9ff3ff", "#fff"], 20); if (!S.escudo) texto(eq.x + s, S.y - s, T("ev.escudoRoto"), "#9ff3ff"); return; }
+  rompe(o, false); S.st.golpes++; S.combo = 0; S.mult = 1; S.trauma = Math.min(1, S.trauma + .55); S.parada = .09;
+  if (S.escudo > 0) { S.st.escudoRoto++; S.escudo--; S.invuln = .9; Son.fx.escudoRoto(); estoupa(eq.x + s, S.y, ["#9ff3ff", "#fff"], 20); if (!S.escudo) texto(eq.x + s, S.y - s, T("ev.escudoRoto"), "#9ff3ff"); return; }
   Son.fx.golpe();
   if (S.renos > 0) {
     const p = eq.pares[eq.pares.length - 1];
-    S.renos--; S.invuln = 2; S.fugidos.push({ x: p.x, y: p.y, vx: 120 + Math.random() * 80, vy: -160, r: 0 });
+    S.renos--; S.st.renosPerdidos++; S.invuln = 2; S.fugidos.push({ x: p.x, y: p.y, vx: 120 + Math.random() * 80, vy: -160, r: 0 });
     setTimeout(() => Son.fx.renoFoxe(), 120); dita("reno", .6);
     aviso(S.renos ? T("ev.renoFoxe") : T("ev.sinRenos"), 1800, S.renos ? "" : "perigo");
   } else {
@@ -293,9 +296,9 @@ function golpe(o) {
     texto(eq.x, S.y - s, T("ev.golpeSinRenos", { p }), "#ff6b6b", 26);
   }
 }
-function rompe(o, puntos) { o.morto = true; Son.fx.boom(); estoupa(o.x, o.y, o.tipo === "gaivota" ? ["#fff", "#c6cdea"] : o.tipo === "globo" ? [o.cor, "#fff"] : ["#ffd65a", "#ff7a3a", "#fff"], 16); if (puntos) { S.pts += 100 * S.mult; texto(o.x, o.y - U() * .6, "+" + 100 * S.mult, "#ffd34a", 18); } }
+function rompe(o, puntos) { o.morto = true; Son.fx.boom(); estoupa(o.x, o.y, o.tipo === "gaivota" ? ["#fff", "#c6cdea"] : o.tipo === "globo" ? [o.cor, "#fff"] : ["#ffd65a", "#ff7a3a", "#fff"], 16); if (puntos) { const p = Math.max(10, Math.round(60 * S.mult * kBonus() / 10) * 10); S.pts += p; texto(o.x, o.y - U() * .6, "+" + p, "#ffd34a", 18); } }
 function colle(p) {
-  const s = U(), eq = posEquipo(); Son.fx.poder(); estoupa(p.x, p.y, ["#fff", "#ffd34a", "#9ff3ff"], 14);
+  S.st.poderes++; const s = U(), eq = posEquipo(); Son.fx.poder(); estoupa(p.x, p.y, ["#fff", "#ffd34a", "#9ff3ff"], 14);
   if (p.tipo === "reno") { S.renos = Math.min(6, S.renos + 1); Son.fx.renoVolve(); aviso(T("ev.renoVolve"), 1500, "bo"); }
   else if (p.tipo === "escudo") { S.escudo = 2; aviso(T("ev.escudo"), 1200, "bo"); }
   else if (p.tipo === "bolas") { S.bolas = 8; aviso(T("ev.bolas"), 1500, "bo"); }
@@ -303,7 +306,23 @@ function colle(p) {
   else if (p.tipo === "lento") { S.lento = 6; aviso(T("ev.lento"), 1200, "bo"); }
 }
 // bot de proba: xoga mal a propósito (para comprobar que ninguén perde)
-function botXoga(dt) { if (Math.random() < dt * .8) S.ty = H * (.12 + Math.random() * .56); }
+function botXoga(dt) {
+  if (!NIVEL_BOT) { if (Math.random() < dt * .8) S.ty = H * (.12 + Math.random() * .56); return; }
+  // xogador simulado: mira cara adiante, decide con retraso e erra un pouco
+  const cfg = [null, { cada: .45, ve: .45, erro: 1.0 }, { cada: .25, ve: .65, erro: .55 }, { cada: .12, ve: .9, erro: .25 }][NIVEL_BOT], s = U(), eq = posEquipo();
+  S.botT = (S.botT || 0) - dt; if (S.botT > 0) return; S.botT = cfg.cada * (.7 + Math.random() * .6);
+  const perigos = S.obs.filter(o => !o.morto && o.x > eq.x - s * .5 && o.x < eq.x + W * cfg.ve);
+  let mellor = S.y, mx = -1e9;
+  for (let k = 0; k <= 24; k++) {
+    const y = H * (.12 + .56 * k / 24); let v = 0;
+    for (const o of perigos) { const d = Math.abs(o.y - y); const prox = 1 - (o.x - eq.x) / (W * cfg.ve); v -= Math.max(0, s * 2.2 - d) * (1 + prox * 2); }
+    for (const p of S.pods) if (p.x > eq.x && p.x < eq.x + W * .5) v += Math.max(0, s * 2 - Math.abs(p.y - y)) * .6;
+    v -= Math.abs(y - S.y) * .15; // preguiza de moverse
+    if (y > H * .55) v += s * .3; // gústalle baixar ás chemineas
+    if (v > mx) { mx = v; mellor = y; }
+  }
+  S.ty = mellor + (Math.random() - .5) * s * cfg.erro * 2;
+}
 
 // ============================================================
 // DEBUXO
@@ -368,7 +387,7 @@ function debuxaEquipo(t, s) {
   // renos de lonxe cara a preto: en cada parella, o de atrás un chisco máis pequeno e arriba
   for (let i = eq.pares.length - 1; i >= 0; i--) {
     const p = eq.pares[i];
-    if (p.dous) reno(cx, p.x + s * .28, p.y - s * .2, s * .82, t, i * 1.3 + .7);
+    if (p.dous) reno(cx, p.x + s * .38, p.y - s * .26, s * .8, t, i * 1.3 + .7);
     reno(cx, p.x, p.y, s * .9, t, i * 1.3);
   }
   // sen renos: a zorra vai a propulsión de carraxe
@@ -600,4 +619,4 @@ function iniciaPortada() {
 addEventListener("visibilitychange", () => { if (document.hidden) pausa(); });
 document.fonts.load("20px Lilita").finally(() => { iniciaPortada(); requestAnimationFrame(paso); });
 // para probas: ?acel=10 acelera o tempo
-window.__S = () => S;
+window.__S = () => S; window.__FIN = FIN;
