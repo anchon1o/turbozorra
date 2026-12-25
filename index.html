@@ -1,9 +1,9 @@
 <!DOCTYPE html><html lang="gl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Turbozorra</title>
-<meta name="description" content="Ninguén bateu o récord mundial. Atréveste?">
-<meta property="og:title" content="Turbozorra 🛷 Récord mundial">
-<meta property="og:description" content="Ninguén bateu o récord mundial. Atréveste?">
+<meta name="description" content="Ninguén bateu o récord. Atréveste?">
+<meta property="og:title" content="Turbozorra 🛷">
+<meta property="og:description" content="Ninguén bateu o récord. Atréveste?">
 <meta property="og:image" content="https://turbozorra.vercel.app/og.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:url" content="https://turbozorra.vercel.app/">
@@ -66,6 +66,8 @@ input{font:inherit;font-weight:800;font-size:17px;width:100%;padding:11px 12px;b
 .cifra{font-family:Lilita;font-size:40px;color:#fff;margin:6px 0}
 /* inocentada */
 .inocente{font-family:Lilita;font-size:clamp(40px,13vw,56px);line-height:.92;background:linear-gradient(#ffd0d6,#ff4d63 60%,#b5122e);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 0 #4a0a18);animation:boing .7s cubic-bezier(.3,1.8,.5,1)}
+.erro{animation:erro .4s}@keyframes erro{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.rtabs{display:flex;gap:6px;margin:10px 0 4px}.rtabs button{flex:1;border:0;border-radius:10px;padding:7px 4px;font:800 11px Brico;color:#fff;background:rgba(255,255,255,.1);cursor:pointer}.rtabs button.on{background:rgba(242,193,78,.3);box-shadow:inset 0 0 0 2px #f2c14e}
 @keyframes boing{from{transform:scale(.2) rotate(-14deg)}to{transform:none}}
 .monicreque{width:130px;height:126px;margin:-6px auto 0;display:block;animation:balanza 1.1s ease-in-out infinite alternate;transform-origin:50% 0}
 @keyframes balanza{from{transform:rotate(-10deg)}to{transform:rotate(10deg)}}

@@ -292,8 +292,8 @@ function actualiza(dt) {
   if (S.fase === "record" && t - S.tFase > (PROBA ? 5 : 14)) { S.fase = "confesion"; S.tFase = t; S.confI = 0; S.proxConf = t; if (!PROBA) LS.set("tz-feito", "1"); if (MEU && CHAVE) rpc("tz_tempo", { p_id: MEU, p_chave: CHAVE, p_seg: Math.floor(t), p_fin: true, p_apart: S.axudas }); }
   if (S.fase === "confesion" && t >= S.proxConf) {
     const L7 = T("confesion");
-    if (S.confI < L7.length) { di(L7[S.confI].replace("{m}", Math.max(1, Math.floor(t / 60)))); ultDita = t; S.confI++; S.proxConf = t + 4.2; if (S.confI === L7.length - 1) Son.fx.risaMala(); }
-    else { S.fase = "sen"; S.tFase = t; aviso(T("senAxuda"), 2600, "perigo"); Son.fx.golpe(); S.trauma = .6; ARTE.xesto = "enfado"; $("rendirse").classList.add("on"); S.escudo = 0; S.cascabel = 0; }
+    if (S.confI < L7.length) { di(L7[S.confI].replace(/\{m\}/g, Math.max(1, Math.floor(t / 60)))); ultDita = t; if (S.confI === L7.length - 1) setTimeout(() => Son.fx.risaMala(), 600); S.confI++; S.proxConf = t + 4.3; }
+    else { S.fase = "sen"; S.tFase = t; $("rendirse").classList.add("on"); }
   }
   // ánimos falsos
   if (t - (S.ultVinganza || 0) > 50 + Math.random() * 15 && t - ultDita > 8 && !S.bocadillo) { S.ultVinganza = t; ultDita = t; const v = T("vinganzas"); di(v[Math.floor(Math.random() * v.length)]); }
@@ -654,7 +654,9 @@ function pausa() { if (!S || !S.xogando || S.fin) return; S.xogando = false; $("
 function seguir() { if (!S || S.fin) return; $("cPausa").classList.remove("on"); S.xogando = true; soltouEn = 0; ultMov = performance.now(); Son.musica(true); }
 async function comezar() {
   Son.init(); Son.fx.clic();
-  const n = $("iNome").value.trim(); if (n) LS.set("tz-nome", n);
+  const n = $("iNome").value.trim();
+  if (!n && !BOT) { const i = $("iNome"); i.classList.remove("erro"); void i.offsetWidth; i.classList.add("erro"); i.placeholder = T("nomeFalta"); i.focus(); return; }
+  if (n) LS.set("tz-nome", n);
   $("cPortada").classList.remove("on"); $("lingua").style.display = "none"; $("bMudo").style.display = "none";
   // alta: unha fila nova por cada ligazón distinta pola que se entra
   if (!MEU || !CHAVE || (DE && DE !== LS.get("tz-de") && DE !== MEU)) {
@@ -803,15 +805,26 @@ function vinganza(xa) {
   $("cIno").classList.remove("on"); $("cPortada").classList.remove("on"); $("cVin").classList.add("on");
   $("xaPicaches").style.display = xa ? "block" : "none"; cargaRank();
 }
+let RANK = null, RTAB = "ino";
 async function cargaRank() {
-  const r = await rpc("tz_ranking", { p_id: MEU }); const el = $("rank");
-  if (!r) { el.innerHTML = ""; return; }
-  const f = s => s >= 3600 ? Math.floor(s / 3600) + " h " + Math.floor(s % 3600 / 60) + " min" : Math.floor(s / 60) + " min";
-  let h = `<div class="rtit">${T("rankTit")}</div>`;
-  h += (r.top || []).map((x, i) => `<div class="fila${x.eu ? " eu" : ""}"><b>${i + 1}</b><span>${esc(x.nome || "Anónimo")}<small>${x.picados} ${T("rankPicados")} · ${x.cadea} ${T("rankCadea")}</small></span><em>${f(x.seg)}</em></div>`).join("");
-  if (r.eu && !(r.top || []).some(x => x.eu)) h += `<div class="fila eu"><b>${r.eu.posto}</b><span>${T("teuPosto")}<small>${r.eu.picados} ${T("rankPicados")} · ${r.eu.cadea} ${T("rankCadea")}</small></span><em>${f(r.eu.seg)}</em></div>`;
+  const r = await rpc("tz_ranking", { p_id: MEU }); if (r) RANK = r; pintaRank();
+}
+function pintaRank() {
+  const r = RANK, el = $("rank"); if (!r) { el.innerHTML = ""; return; }
+  const f = s => s >= 3600 ? Math.floor(s / 3600) + " h " + Math.floor(s % 3600 / 60) + " min" : Math.floor(s / 60) + " min " + String(s % 60).padStart(2, "0") + " s";
+  let h = `<div class="rtabs"><button data-r="ino" class="${RTAB === "ino" ? "on" : ""}">${T("rankIno")}</button><button data-r="roub" class="${RTAB === "roub" ? "on" : ""}">${T("rankTit")}</button></div>`;
+  if (RTAB === "ino") {
+    h += `<div class="rtit">${T("rankIno")} <small style="font:800 10px Brico;opacity:.6">· ${T("rankIno2")}</small></div>`;
+    h += (r.inocentes || []).map((x, i) => `<div class="fila${x.eu ? " eu" : ""}"><b>${i + 1}</b><span>${esc(x.nome || "?")}</span><em>${f(x.seg)}</em></div>`).join("");
+    if (r.euIno && !(r.inocentes || []).some(x => x.eu)) h += `<div class="fila eu"><b>${r.euIno.posto}</b><span>${T("teuPostoIno")}</span><em>${f(r.euIno.seg)}</em></div>`;
+  } else {
+    h += `<div class="rtit">${T("rankRoubado")}</div>`;
+    h += (r.top || []).map((x, i) => `<div class="fila${x.eu ? " eu" : ""}"><b>${i + 1}</b><span>${esc(x.nome || "?")}<small>${x.picados} ${T("rankPicados")} · ${x.cadea} ${T("rankCadea")}</small></span><em>${f(x.seg)}</em></div>`).join("");
+    if (r.eu && !(r.top || []).some(x => x.eu)) h += `<div class="fila eu"><b>${r.eu.posto}</b><span>${T("teuPosto")}<small>${r.eu.picados} ${T("rankPicados")} · ${r.eu.cadea} ${T("rankCadea")}</small></span><em>${f(r.eu.seg)}</em></div>`;
+  }
   h += `<div class="rtot">${T("total", { p: r.total || 0, h: (r.horas || 0).toFixed(1).replace(".", ",") })}</div>`;
   el.innerHTML = h;
+  el.querySelectorAll(".rtabs button").forEach(b => b.onclick = () => { RTAB = b.dataset.r; pintaRank(); });
 }
 
 // ============================================================
@@ -821,7 +834,7 @@ function iniciaPortada() {
   montaBandeiras();
   $("pNoxo").innerHTML = retratoNoel(true); $("iNoxo").innerHTML = retratoNoel(true);
   // personaxes en miniatura
-  $("oPN").innerHTML = Object.keys(PERSONAXES).map(k => `<button data-v="${k}" aria-pressed="${k === PN}"><canvas width="140" height="100"></canvas><span></span></button>`).join("");
+  $("oPN").innerHTML = Object.keys(PERSONAXES).filter(k => k !== "noelBo").map(k => `<button data-v="${k}" aria-pressed="${k === PN}"><canvas width="140" height="100"></canvas><span></span></button>`).join("");
   $("oCor").innerHTML = CORES.map(c => `<button data-v="${c}" aria-pressed="${c === COR}" style="background:${c}"></button>`).join("");
   const mini = () => document.querySelectorAll("#oPN canvas").forEach(c => { const k = c.parentNode.dataset.v, g = c.getContext("2d"); g.setTransform(2, 0, 0, 2, 0, 0); g.clearRect(0, 0, 70, 50); zorra(g, 36, 33, 21, tempoPortada, { cor: COR, tipo: k }); });
   setInterval(mini, 80);
