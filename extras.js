@@ -117,7 +117,7 @@ function actualizaMellora(t) {
   c.querySelectorAll(".mcarta").forEach((b, i) => {
     const id = libres[i]; b.dataset.m = id;
     b.querySelector("b").textContent = T("mel." + id + ".t"); b.querySelector("small").textContent = T("mel." + id + ".d");
-    const g = b.querySelector("canvas").getContext("2d"); g.setTransform(2, 0, 0, 2, 0, 0); g.clearRect(0, 0, 90, 70); iconaMellora(g, 45, 38, 40, id, tempoPortada);
+    const g = b.querySelector("canvas").getContext("2d"); g.setTransform(2, 0, 0, 2, 0, 0); g.clearRect(0, 0, 90, 70); iconaMellora(g, 45, 36, 40, id, tempoPortada);
   });
   if (BOT) setTimeout(() => escolleMellora(libres[0]), 300);
 }

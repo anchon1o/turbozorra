@@ -340,9 +340,9 @@ function rivais(dt, t) {
 function painelVivo(t, s) {
   if (!S || S.fin) return;
   const arriba = S.ranking.filter(e => e.pts > S.pts).sort((a, b) => a.pts - b.pts)[0], abaixo = S.ranking.filter(e => e.pts <= S.pts).sort((a, b) => b.pts - a.pts)[0];
-  const R = postoMundial(), x1 = W - 12, top = SAT + 132, lh = 17;
+  const R = postoMundial(), x1 = W - 12, top = SAT + 143, lh = 17;
   cx.save(); cx.textBaseline = "middle";
-  cx.fillStyle = "rgba(14,12,40,.55)"; cx.beginPath(); cx.roundRect(W - 178, top - 12, 168, lh * 3 + 26, 10); cx.fill();
+  cx.fillStyle = grad(cx, 0, top - 12, 0, top + 65, [[0, "rgba(58,28,98,.82)"], [1, "rgba(16,6,34,.8)"]]); cx.beginPath(); cx.roundRect(W - 178, top - 12, 168, lh * 3 + 26, 10); cx.fill(); cx.strokeStyle = grad(cx, W, 0, W - 178, 0, [[0, "#ffe08a"], [1, "rgba(168,106,24,.8)"]]); cx.lineWidth = 1.3; cx.stroke();
   cx.font = "800 9px Brico"; cx.textAlign = "left"; cx.fillStyle = `rgba(255,80,90,${.6 + .4 * Math.sin(t * 5)})`; elipse(cx, W - 168, top, 3.5, 3.5); cx.fill();
   cx.fillStyle = "rgba(255,255,255,.75)"; cx.fillText(T("xogos.vivo") + " · " + S.enLiña + " " + T("xogos.xogando"), W - 160, top);
   const fila = (y, pos, nome, pts, eu) => {
@@ -576,6 +576,7 @@ function debuxa(dt) {
   // casas en primeiro plano
   const e = ESC(); enchCasas(S.casas, S.worldX);
   for (const c of S.casas) casaArq(cx, c, c.wx - S.worldX, BASE(), e, m, t);
+  { const q = posEquipo(); luzLanterna(cx, q.x, q.y, s, H); }
   neveDiante(cx, W, H, t); vinheta(cx, W, H);
   // partículas
   S.parts.forEach((p, i) => { const k = p.v / p.vida; // fume denso, faíscas con estela e brillo
@@ -584,7 +585,7 @@ function debuxa(dt) {
   cx.globalAlpha = 1;
   // textos flotantes
   cx.textAlign = "center"; cx.textBaseline = "middle";
-  for (const x of S.textos) { const k = x.v / 1.1, sc = k < .15 ? .6 + k / .15 * .5 : 1.1 - (k - .15) * .1; cx.font = x.tam + "px Lilita"; const mw = cx.measureText(x.txt).width * .6 + 10; const px = Math.max(mw, Math.min(W - mw, x.x)); cx.save(); cx.translate(px, Math.max(SAT + 150, x.y - k * 40)); cx.scale(sc, sc); cx.globalAlpha = 1 - Math.max(0, k - .7) / .3; cx.font = x.tam + "px Lilita"; cx.lineWidth = 5; cx.strokeStyle = "rgba(15,12,40,.8)"; cx.strokeText(x.txt, 0, 0); cx.fillStyle = x.cor; cx.fillText(x.txt, 0, 0); cx.restore(); }
+  for (const x of S.textos) { const k = x.v / 1.1, sc = k < .15 ? .6 + k / .15 * .5 : 1.1 - (k - .15) * .1; cx.font = x.tam + "px Lilita"; const mw = cx.measureText(x.txt).width * .6 + 10; const px = Math.max(mw, Math.min(W - mw, x.x)); cx.save(); cx.translate(px, Math.max(SAT + 150, x.y - k * 40 + (S.bocadillo && x.x < W * .6 && Math.abs(x.y - S.y) < s * 2.6 ? s * 3 : 0))); cx.scale(sc, sc); cx.globalAlpha = 1 - Math.max(0, k - .7) / .3; cx.font = x.tam + "px Lilita"; cx.lineWidth = 5; cx.strokeStyle = "rgba(15,12,40,.8)"; cx.strokeText(x.txt, 0, 0); cx.fillStyle = x.cor; cx.fillText(x.txt, 0, 0); cx.restore(); }
   cx.globalAlpha = 1;
   // turbo: liñas de velocidade
   if (S.turbo > 0) { cx.strokeStyle = "rgba(255,240,200,.35)"; cx.lineWidth = 2; for (let i = 0; i < 14; i++) { const y = (i * 97 + t * 900) % H, x = (i * 173 + t * 2400) % (W * 1.5) - W * .25; cx.beginPath(); cx.moveTo(W - x, y); cx.lineTo(W - x - 80, y); cx.stroke(); } }
@@ -618,6 +619,7 @@ function debuxaEquipo(t, s) {
   if (S.escudo > 0) escudoActivo(cx, eq.x + s * .05, eq.y - s * .25, s * .95, t, S.escudo / (S.mel.escudo3 ? 3 : 2));
 }
 function equipoSoZorra(x, y, s, t, inc) {
+  poOuro(cx, x, y, s, t);
   zorra(cx, x, y, s, t, { cor: COR, tipo: PN, inclin: inc });
 }
 function hud(t, s) {
@@ -627,12 +629,12 @@ function hud(t, s) {
   cx.strokeText(ptsTxt, 14, top); cx.fillStyle = ouroG; cx.fillText(ptsTxt, 14, top);
   if (S.mult > 1) { const w = cx.measureText(ptsTxt).width; cx.font = "20px Lilita"; cx.fillStyle = "#9ff3ff"; cx.fillText("×" + S.mult, 22 + w, top + 8); }
   // renos (cabezas) + escudo
-  for (let i = 0; i < 6; i++) { const x = 22 + i * 22, y = top + 50; cx.globalAlpha = i < S.renos ? 1 : .22; cornosIcon(x, y, i < S.renos); }
+  for (let i = 0; i < 6; i++) { const x = 25 + i * 24, y = top + 52; cornosIcon(x, y, i < S.renos); }
   cx.globalAlpha = 1;
-  if (S.escudo) { cx.fillStyle = "#9ff3ff"; cx.font = "14px Lilita"; cx.fillText("◆".repeat(S.escudo), 22 + 6 * 22, top + 44); }
+  for (let i = 0; i < S.escudo; i++) pon(cx, sprite("escico", 24, 26, 12, 13, g => iconaPoder(g, 28, "escudo", 0), .8), 172 + i * 19, top + 52);
   // poderes activos
-  let px = 14; if (S.cascabel) { poder(cx, px + 14, top + 86, 24, t, "cascabel"); cx.font = "12px Lilita"; cx.fillStyle = "#fff"; cx.textAlign = "left"; cx.fillText("×" + S.cascabel, px + 24, top + 90); cx.textAlign = "right"; px += 40; }
-  for (const [k, max] of [["bolas", 8], ["triplo", 8], ["guiados", 8], ["turbo", 4.5], ["lento", 6]]) if (S[k] > 0) { poder(cx, px + 14, top + 86, 24, t, k); cx.strokeStyle = "#fff"; cx.lineWidth = 2.5; cx.beginPath(); cx.arc(px + 14, top + 86, 14, -Math.PI / 2, -Math.PI / 2 + TAU * S[k] / max); cx.stroke(); px += 34; }
+  let px = 14; if (S.cascabel) { poder(cx, px + 14, top + 79, 24, t, "cascabel"); cx.font = "12px Lilita"; cx.fillStyle = "#fff"; cx.textAlign = "left"; cx.fillText("×" + S.cascabel, px + 28, top + 83); cx.textAlign = "right"; px += 40; }
+  for (const [k, max] of [["bolas", 8], ["triplo", 8], ["guiados", 8], ["turbo", 4.5], ["lento", 6]]) if (S[k] > 0) { poder(cx, px + 14, top + 79, 24, t, k); cx.strokeStyle = "#fff"; cx.lineWidth = 2.5; cx.beginPath(); cx.arc(px + 14, top + 79, 14, -Math.PI / 2, -Math.PI / 2 + TAU * S[k] / max); cx.stroke(); px += 34; }
   // récord
   cx.textAlign = "right"; cx.font = "800 10px Brico"; cx.fillStyle = "rgba(255,255,255,.7)"; cx.fillText(T("recMundial"), W - 14, top + 2);
   cx.font = "22px Lilita"; cx.lineWidth = 5; cx.strokeStyle = "rgba(15,12,40,.7)"; const rTxt = fmt(S.rec); cx.strokeText(rTxt, W - 14, top + 14); cx.fillStyle = "#fff"; cx.fillText(rTxt, W - 14, top + 14);
@@ -640,21 +642,26 @@ function hud(t, s) {
   cx.fillText(S.recNome, W - 14, top + 40);
   // barra
   const bw = W - 28, by = top + 104, p = Math.min(1, S.pts / Math.max(1, S.rec));
-  cx.fillStyle = "rgba(255,255,255,.14)"; cx.beginPath(); cx.roundRect(14, by, bw, 8, 4); cx.fill();
-  cx.fillStyle = grad(cx, 14, 0, 14 + bw, 0, [[0, "#9ff3ff"], [1, "#f2c14e"]]); cx.beginPath(); cx.roundRect(14, by, Math.max(8, bw * p), 8, 4); cx.fill();
+  cx.fillStyle = grad(cx, 0, by - 2, 0, by + 11, [[0, "#ffe9a0"], [.5, "#c8862a"], [1, "#6a3410"]]); cx.beginPath(); cx.roundRect(12, by - 2, bw + 4, 13, 7); cx.fill();
+  cx.fillStyle = "#170a2c"; cx.beginPath(); cx.roundRect(14, by, bw, 9, 5); cx.fill();
+  const xp = 14 + Math.max(10, bw * p); cx.fillStyle = grad(cx, 14, 0, 14 + bw, 0, [[0, "#8a4ae0"], [.5, "#e0508a"], [1, "#ffd050"]]); cx.beginPath(); cx.roundRect(14, by, xp - 14, 9, 5); cx.fill();
+  cx.fillStyle = "rgba(255,255,255,.4)"; cx.beginPath(); cx.roundRect(17, by + 1.5, Math.max(4, xp - 20), 2.5, 1.5); cx.fill(); brillo(cx, xp, by + 4, 20, "#ffd070", .6);
+  medalla(cx, Math.min(W - 24, Math.max(24, xp)), by + 4, 12, true, "noxo", (g, R) => g.drawImage(RETRATO.noxo, -R * 1.24, -R * 1.12, R * 2.5, R * 2.43));
 }
-function cornosIcon(x, y, vivo) { // cabeza do reno, a mesma do xogo
-  const sp = sprite("ico|" + vivo, 30, 30, 15, 19, g => { g.save(); g.scale(27, 27); g.translate(-.72, .62); g.beginPath(); g.rect(.3, -1.5, 1, 1.12); g.clip(); renoPinta(g, 0, { capa: "#4d2378", ollo: "#ffb52e" }); g.restore(); }, vivo ? .8 : 0);
-  if (!vivo) { cx.save(); cx.globalAlpha *= .8; pon(cx, sp, x, y); cx.restore(); } else pon(cx, sp, x, y);
-}
+function cornosIcon(x, y, vivo) { medalla(cx, x, y, 11, vivo, "reno", (g, R) => { g.scale(R * 2.15, R * 2.15); g.translate(-.72, .6); renoPinta(g, 0, { capa: "#4d2378", ollo: "#ffb52e" }); }); }
 // portada: o equipo voa tranquilo sobre a cidade
 const casasPortada = [];
 function debuxaPortada(dt) {
   const t = tempoPortada, s = U() * 1.05, m = MUNDOS[0], off = t * 60;
   fondo(m, off, t);
   neve(cx, W, H, t, .4);
-  const x = W * .18, y = H * .2 + Math.sin(t * 1.2) * 8;
-  equipo(cx, x, y, s * .8, t, { cor: COR, tipo: PN });
+  // o equipo cruza por detrás e Papá Noxo asoma por riba do panel
+  const cp = $("cPortada").classList.contains("on"); if (cp && (!debuxaPortada.n || debuxaPortada.n++ % 40 === 0)) { debuxaPortada.n = debuxaPortada.n || 1; debuxaPortada.y = $("cPortada").querySelector(".caixa").getBoundingClientRect().top; }
+  const yp = debuxaPortada.y || H * .4, wR = Math.min(W * .84, 460, Math.max(170, (yp - SAT - 6) / .85)), p = .5 + .5 * Math.sin(t * 1.6), Rx = W / 2, Ry = yp - wR * .3;
+  cx.fillStyle = rgrad(cx, Rx, Ry, 0, wR * 1.3, [[0, `rgba(170,80,255,${.55 + p * .12})`], [.5, "rgba(90,30,170,.28)"], [1, "rgba(40,10,90,0)"]]); cx.fillRect(0, 0, W, H);
+  cx.fillStyle = rgrad(cx, Rx, Ry, wR * .2, wR * 1.5, [[0, `rgba(230,170,255,${.3 + p * .12})`], [1, "rgba(170,90,255,0)"]]); cx.beginPath(); for (let r = 0; r < 14; r++) { const a = r / 14 * TAU + t * .08, q = .07 + .04 * Math.sin(r * 2.4), l = W * 2; cx.moveTo(Rx, Ry); cx.lineTo(Rx + Math.cos(a - q) * l, Ry + Math.sin(a - q) * l); cx.lineTo(Rx + Math.cos(a + q) * l, Ry + Math.sin(a + q) * l); } cx.fill();
+  const xv = ((t * .11 + .55) % 1) * (W + s * 13) - s * 5, yv = Math.max(SAT + 76, yp * .34) + Math.sin(t * 1.2) * 7; poOuro(cx, xv, yv, s * .6, t); equipo(cx, xv, yv, s * .6, t, { cor: COR, tipo: PN });
+  if (cp) pintaRetrato("noxo", Rx + Math.sin(t * .7) * 3, yp - wR * .4 + Math.sin(t * 1.3) * 3, wR);
   enchCasasPortada(off);
   for (const c of casasPortada) casaArq(cx, c, c.wx - off, H, ESC(), m, t);
 }
