@@ -24,6 +24,7 @@ const ESTILO = {
 };
 const P = ESTILO.paleta;
 const ARTE = { xesto: "picaro", mel: {} }; // mel = melloras escollidas (cambian o aspecto)
+const NOXO_T = "#1A1016";
 const TAU = Math.PI * 2;
 
 // ---------- utilidades ----------

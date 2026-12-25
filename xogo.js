@@ -62,7 +62,7 @@ function novo() {
     renos: 4, escudo: 0, invuln: 0, bolas: 0, turbo: 0, lento: 0, ultBala: 0, triplo: 0, guiados: 0, cascabel: 0, ultGuiado: 0,
     obs: [], pods: [], casas: [], caidas: [], fugidos: [], parts: [], textos: [], balas: [], fogos: [], fugaces: [], raias: [], seguinteEvento: 40, evento: null, desafio: null, seguinteFugaz: 14, seguinteBoton: 14, boton: null, lanzados: [],
     mundo: 0, worldX: 0, seguinteObs: 1.5, seguintePod: 9, combo: 0, mult: 1, axudas: 0,
-    ...creaRanking(nomes), ...estadoExtras(), ultAvisoRival: -99, enLiña: 900 + Math.floor(Math.random() * 600),
+    ...creaRanking(nomes), ...estadoExtras(), ultAvisoRival: -99,
     fase: "xogo", tFase: 0, ritmoBase: 0, confI: 0, ultMellora: -99, ultAnimo: 6, st: { golpes: 0, roces: 0, salvados: 0, recolocados: 0, poderes: 0, renosPerdidos: 0, sinRenosSeg: 0, escudoRoto: 0 }, hist: [], ultEnvio: 0, trauma: 0, parada: 0, fin: false, xogando: true, entregas: 0, eventoEtapa: false,
   };
 }
@@ -141,7 +141,7 @@ function casaNova(wx) {
   const m = MUNDOS[S ? S.mundo : 0], rico = Math.random() < m.rico, arq = m.arq[Math.floor(Math.random() * m.arq.length)], d = DIM[arq], R = (a, b) => a + Math.random() * (b - a);
   return { wx, arq, w: rico ? R(d[4], d[5]) : R(d[0], d[1]), h: rico ? R(d[6], d[7]) : R(d[2], d[3]), rico, chX: .25 + Math.random() * .5, seed: Math.floor(Math.random() * 1e6), entregada: false, lanzada: false };
 }
-function enchCasas(arr, worldX) { const e = ESC(); let ult = arr.length ? arr[arr.length - 1] : null; let x = ult ? ult.wx + ult.w * e + 4 : worldX - 20; while (x < worldX + W + 300) { const c = casaNova(x); arr.push(c); x += c.w * e + 4 + (Math.random() < .2 ? 10 : 0); } while (arr.length && (arr[0].wx + arr[0].w * e) < worldX - 50) arr.shift(); }
+function enchCasas(arr, worldX) { const e = ESC(); let ult = arr.length ? arr[arr.length - 1] : null; let x = ult ? ult.wx + ult.w * e + 4 : worldX - 20; while (x < worldX + W + 300) { const c = casaNova(x); arr.push(c); x += c.w * e + 4 + (Math.random() < .2 ? 10 : 0); } while (arr.length && (arr[0].wx + arr[0].w * e) < worldX - 50) { const v = arr.shift(); if (v.sp) v.sp.can.width = 0; } }
 function bocaCasa(c, x) { const g = xeoCasa(c, x, BASE(), ESC()); return { x: g.chx, y: g.boca }; }
 
 // ============================================================
@@ -163,7 +163,7 @@ function choques() { // círculos de choque (máis pequenos ca o debuxo: outra a
 // ============================================================
 let ult = 0;
 function paso(ts) {
-  requestAnimationFrame(paso);
+  requestAnimationFrame(paso); mideCalidade(ts);
   let dt = Math.min(.05, (ts - ult) / 1000 || 0); ult = ts;
   if (!S) { tempoPortada += dt; if (INTRO) debuxaIntro(dt); else debuxaPortada(dt); return; }
   const tarde = S.fase === "confesion" || S.fase === "sen";
@@ -521,12 +521,20 @@ function botXoga(dt) {
 // ============================================================
 // DEBUXO
 // ============================================================
-function fondo(m, off, t, vel) {
+const FUNDE = { m: null, ant: null, ini: 0 };
+function fondoCapas(m, off, t) {
   ceo(cx, W, H, t, m);
   if (m.aurora) aurora(cx, W, H, t);
-  lua(cx, W * .8, H * .12 + SAT, Math.min(W, H) * .07);
-  planoLonxe(cx, W, H, off * .22, m);
-  planoMedio(cx, W, H, off * .5, m);
+  lua(cx, W * .8, H * .12 + SAT, Math.min(W, H) * .075);
+  ceoNubes(cx, W, H, t, m);
+  planoLonxe(cx, W, H, off * .16, m);
+  planoMedio(cx, W, H, off * .42, m);
+}
+function fondo(m, off, t) { // ao cambiar de barrio, un paisaxe fúndese no outro
+  if (FUNDE.m !== m) { FUNDE.ant = FUNDE.m; FUNDE.m = m; FUNDE.ini = performance.now(); }
+  const k = FUNDE.ant ? Math.min(1, (performance.now() - FUNDE.ini) / 1500) : 1;
+  if (k < 1) { fondoCapas(FUNDE.ant, off, t); cx.globalAlpha = k; fondoCapas(m, off, t); cx.globalAlpha = 1; } else { FUNDE.ant = null; fondoCapas(m, off, t); }
+  traballaFondo(MUNDOS.indexOf(m));
 }
 function debuxa(dt) {
   const t = S.t, s = U(), m = MUNDOS[S.mundo];
@@ -568,8 +576,11 @@ function debuxa(dt) {
   // casas en primeiro plano
   const e = ESC(); enchCasas(S.casas, S.worldX);
   for (const c of S.casas) casaArq(cx, c, c.wx - S.worldX, BASE(), e, m, t);
+  neveDiante(cx, W, H, t); vinheta(cx, W, H);
   // partículas
-  for (const p of S.parts) { cx.globalAlpha = 1 - p.v / p.vida; cx.fillStyle = p.cor; elipse(cx, p.x, p.y, p.r, p.r); cx.fill(); }
+  S.parts.forEach((p, i) => { const k = p.v / p.vida; // fume denso, faíscas con estela e brillo
+    if (i % 5 === 0) { const R = p.r * (4 + k * 9); cx.globalAlpha = .55 * (1 - k) * Math.min(1, k * 8); cx.drawImage(FUME, p.x - R, p.y - R, R * 2, R * 2); }
+    cx.globalAlpha = 1 - k; const hex = p.cor && p.cor.length === 7 && p.cor[0] === "#"; if (hex) brillo(cx, p.x, p.y, p.r * 3.4, p.cor, .7); cx.strokeStyle = p.cor; cx.lineCap = "round"; cx.lineWidth = p.r * 1.1 * (1 - k * .6); cx.beginPath(); cx.moveTo(p.x, p.y); cx.lineTo(p.x - p.vx * .035, p.y - p.vy * .035); cx.stroke(); });
   cx.globalAlpha = 1;
   // textos flotantes
   cx.textAlign = "center"; cx.textBaseline = "middle";
@@ -607,10 +618,6 @@ function debuxaEquipo(t, s) {
   if (S.escudo > 0) escudoActivo(cx, eq.x + s * .05, eq.y - s * .25, s * .95, t, S.escudo / (S.mel.escudo3 ? 3 : 2));
 }
 function equipoSoZorra(x, y, s, t, inc) {
-  // reutiliza equipo() de arte.js pero sen os seus renos: debuxamos a estela e a zorra
-  cx.save(); cx.globalCompositeOperation = "lighter";
-  for (let i = 0; i < 22; i++) { const k = i / 22, px = x - s * .85 - i * s * .2, py = y + s * .34 + Math.sin(t * 6 - i * .35) * s * .12 * k; cx.fillStyle = rgrad(cx, px, py, 0, s * .22 * (1 - k * .5), [[0, `rgba(170,245,255,${.5 * (1 - k)})`], [1, "rgba(170,245,255,0)"]]); cx.fillRect(px - s * .3, py - s * .3, s * .6, s * .6); }
-  cx.restore();
   zorra(cx, x, y, s, t, { cor: COR, tipo: PN, inclin: inc });
 }
 function hud(t, s) {
@@ -636,11 +643,9 @@ function hud(t, s) {
   cx.fillStyle = "rgba(255,255,255,.14)"; cx.beginPath(); cx.roundRect(14, by, bw, 8, 4); cx.fill();
   cx.fillStyle = grad(cx, 14, 0, 14 + bw, 0, [[0, "#9ff3ff"], [1, "#f2c14e"]]); cx.beginPath(); cx.roundRect(14, by, Math.max(8, bw * p), 8, 4); cx.fill();
 }
-function cornosIcon(x, y, vivo) {
-  cx.strokeStyle = vivo ? "#ead3a4" : "#888"; cx.lineWidth = 2.4; cx.lineCap = "round";
-  cx.beginPath(); cx.moveTo(x - 3, y); cx.quadraticCurveTo(x - 8, y - 6, x - 6, y - 12); cx.moveTo(x - 6, y - 6); cx.lineTo(x - 10, y - 8);
-  cx.moveTo(x + 3, y); cx.quadraticCurveTo(x + 8, y - 6, x + 6, y - 12); cx.moveTo(x + 6, y - 6); cx.lineTo(x + 10, y - 8); cx.stroke();
-  elipse(cx, x, y + 4, 5, 6); cx.fillStyle = vivo ? P.reno : "#666"; cx.fill();
+function cornosIcon(x, y, vivo) { // cabeza do reno, a mesma do xogo
+  const sp = sprite("ico|" + vivo, 30, 30, 15, 19, g => { g.save(); g.scale(27, 27); g.translate(-.72, .62); g.beginPath(); g.rect(.3, -1.5, 1, 1.12); g.clip(); renoPinta(g, 0, { capa: "#4d2378", ollo: "#ffb52e" }); g.restore(); }, vivo ? .8 : 0);
+  if (!vivo) { cx.save(); cx.globalAlpha *= .8; pon(cx, sp, x, y); cx.restore(); } else pon(cx, sp, x, y);
 }
 // portada: o equipo voa tranquilo sobre a cidade
 const casasPortada = [];
@@ -674,8 +679,7 @@ async function comezar() {
 }
 // ---------- intro en catro viñetas ----------
 let INTRO = null;
-const RETRATO = {}; for (const [k, m] of [["noel", false], ["noxo", true]]) { const im = new Image(); im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(retratoNoel(m)); RETRATO[k] = im; }
-function pintaRetrato(k, x, y, w, tr = 0, tinte = null) { const im = RETRATO[k]; if (!im.complete) return; const h = w * 214 / 220; cx.drawImage(im, x - w / 2 + tr, y - h / 2, w, h); if (tinte) { cx.save(); cx.globalCompositeOperation = "source-atop"; cx.restore(); } }
+function pintaRetrato(k, x, y, w, tr = 0, tinte = null) { const im = RETRATO[k]; const h = w * 214 / 220; cx.drawImage(im, x - w / 2 + tr, y - h / 2, w, h); if (tinte) { cx.save(); cx.globalCompositeOperation = "source-atop"; cx.restore(); } }
 const nomePN = () => PERSONAXE_NOMES[L][PN];
 function intro() {
   INTRO = { i: 0, t: 0 }; $("cIntro").classList.add("on"); Son.musica(true); Son.ritmo(96, 0); pintaIntro();
@@ -690,6 +694,7 @@ function pintaIntro() {
 }
 function avanzaIntro() { if (!INTRO) return; if (INTRO.i < T("intro").length - 1) { INTRO.i++; pintaIntro(); } else fimIntro(); }
 function fimIntro() { INTRO = null; LS.set("tz-intro", "1"); $("cIntro").classList.remove("on"); arranca(); }
+const CASA_RICA = { arq: "galega", w: 165, h: 150, rico: true, chX: .3, seed: 6 }, CASA_POBRE = { arq: "galega", w: 105, h: 84, rico: false, chX: .62, seed: 9, apagada: true };
 function debuxaIntro(dt) {
   INTRO.t += dt; const t = tempoPortada, s = U(), i = INTRO.i, m = MUNDOS[i === 2 ? 2 : 0];
   cx.save();
@@ -706,15 +711,14 @@ function debuxaIntro(dt) {
     if (PN === "noel") { pintaRetrato("noel", W * .5, H * .4, Math.min(W * .78, H * .42) * (.92 + ease * .08), tr); if (INTRO.t > 1.3) { cx.fillStyle = `rgba(200,20,40,${Math.min(.28, (INTRO.t - 1.3) * .2)})`; cx.fillRect(0, 0, W, H); } }
     else { ARTE.xesto = INTRO.t < 1.3 ? "normal" : "enfado"; cx.save(); cx.translate(W * .5 + tr, H * .52); const k = (5.2 + ease * .6) * s; personaxe(cx, -k * .05, 0, k, t, PN, .4); cx.restore(); }
   } else if (i === 2) {
-    const e = Math.min(W / 330, H / 640), base = H * .58, rico = { w: 165, h: 150, rico: true, chX: .3, seed: 5 }, pobre = { w: 115, h: 85, rico: false, chX: .6, seed: 9, entregada: false };
-    planoMedio(cx, W, H * .74, 300, m);
-    const x0 = W / 2 - (165 + 115 + 8) * e / 2;
-    casa(cx, rico, x0, base, e, m, t); casa(cx, pobre, x0 + 173 * e, base, e, m, t);
-    cx.fillStyle = "#0b0c2a"; cx.fillRect(0, base, W, H);
-    // amorea de agasallos diante da rica
-    for (let k = 0; k < 12; k++) agasallo(cx, x0 + 20 * e + (k % 6) * 24 * e + Math.floor(k / 6) * 12 * e, base - 10 * e - Math.floor(k / 6) * 20 * e, 22 * e, ["#3fb46b", "#4a8cf0", "#e0313d", "#f2c14e"][k % 4], "#fff");
+    const e = Math.min(W / 330, H / 640), base = H * .6; planoLonxe(cx, W, H * .74, 120 + t * 3, m);
+    const x0 = W / 2 - (165 + 105 + 14) * e / 2, xp = x0 + 179 * e;
+    cx.fillStyle = grad(cx, 0, base - 6, 0, H, [[0, "#8fa0dc"], [.12, "#4a5596"], [.5, "#1c2050"], [1, "#0b0c2a"]]); cx.beginPath(); cx.moveTo(0, base - 4); for (let k = 0; k <= 8; k++) cx.quadraticCurveTo((k - .5) * W / 8, base - 9 + (k % 2) * 6, k * W / 8, base - 4); cx.lineTo(W, H); cx.lineTo(0, H); cx.fill();
+    casaArq(cx, CASA_RICA, x0, base, e, m, t); casaArq(cx, CASA_POBRE, xp, base, e, m, t);
+    brillo(cx, x0 + 80 * e, base - 10 * e, 130 * e, "#ffb050", .4);
+    for (let k = 0; k < 13; k++) { const f = k < 7 ? 0 : k < 11 ? 1 : 2, j = f === 0 ? k : f === 1 ? k - 7 : k - 11; agasallo(cx, x0 + (14 + j * 22 + f * 11 + (k * 7 % 5)) * e, base + (3 - f * 18) * e, (22 + k * 5 % 7) * e, ["#2f9a5b", "#3a6ad0", "#c8283a", "#d8a030", "#8a3fae"][k % 5], k % 3 ? "#ffe9b0" : "#ffffff", ((k * 13) % 7 - 3) * .03); }
     // e un calcetín baleiro na porta da humilde
-    cx.fillStyle = "#c94f5a"; cx.beginPath(); cx.roundRect(x0 + 173 * e + 50 * e, base - 40 * e, 12 * e, 22 * e, 3); cx.fill(); cx.fillRect(x0 + 173 * e + 50 * e, base - 22 * e, 20 * e, 8 * e);
+    cx.save(); cx.translate(xp + 44 * e, base - 36 * e); cx.rotate(Math.sin(t * 1.6) * .06); cx.scale(e * .9, e * .9); cx.fillStyle = grad(cx, 12, 0, 0, 26, [[0, "#d8606a"], [1, "#6a2034"]]); cx.beginPath(); cx.moveTo(1, 2); cx.lineTo(13, 2); cx.lineTo(13, 16); cx.quadraticCurveTo(23, 18, 22, 25); cx.quadraticCurveTo(12, 29, 3, 25); cx.quadraticCurveTo(0, 22, 1, 2); cx.fill(); cx.strokeStyle = "rgba(255,230,220,.35)"; cx.lineWidth = 1; for (let k = 8; k < 24; k += 4) { cx.beginPath(); cx.moveTo(1, k); cx.lineTo(13, k); cx.stroke(); } nube(cx, [[2, 2, 3.6], [7, 1.6, 3.8], [12, 2, 3.6]], "#f2f0ea", "#8d88a8"); cx.restore(); neve(cx, W, base, t, .2);
   } else if (i === 3) {
     // A TRANSFORMACIÓN: o vermello vólvese morado de rabia
     const T0 = .9, d = INTRO.t - T0, despois = d > .15;
@@ -722,8 +726,8 @@ function debuxaIntro(dt) {
     if (despois) { // aura morada que latexa
       const p = .5 + .5 * Math.sin(t * 4);
       cx.fillStyle = rgrad(cx, W * .5, H * .4, 0, Math.max(W, H) * .7, [[0, `rgba(150,60,220,${.55 + p * .15})`], [.5, "rgba(70,20,120,.35)"], [1, "rgba(20,5,40,0)"]]); cx.fillRect(0, 0, W, H);
-      cx.strokeStyle = `rgba(210,160,255,${.25 + p * .2})`; cx.lineWidth = 2;
-      for (let r = 0; r < 12; r++) { const a = r / 12 * TAU + t * .3; cx.beginPath(); cx.moveTo(W * .5 + Math.cos(a) * s * 3, H * .4 + Math.sin(a) * s * 3); cx.lineTo(W * .5 + Math.cos(a) * W, H * .4 + Math.sin(a) * W); cx.stroke(); }
+      cx.fillStyle = rgrad(cx, W * .5, H * .4, s * 3, Math.max(W, H) * .62, [[0, `rgba(210,150,255,${.3 + p * .15})`], [1, "rgba(170,90,255,0)"]]); cx.beginPath();
+      for (let r = 0; r < 14; r++) { const a = r / 14 * TAU + t * .15, q = .07 + .04 * Math.sin(r * 2.4), L = W * 2; cx.moveTo(W * .5, H * .4); cx.lineTo(W * .5 + Math.cos(a - q) * L, H * .4 + Math.sin(a - q) * L); cx.lineTo(W * .5 + Math.cos(a + q) * L, H * .4 + Math.sin(a + q) * L); } cx.fill();
     }
     const tremor = d < 0 ? Math.sin(t * 50) * s * .08 * Math.min(1, INTRO.t / T0) : d < .5 ? Math.sin(t * 70) * s * .25 * (1 - d / .5) : 0;
     const wR = Math.min(W * .8, H * .44) * (despois ? 1 + Math.max(0, .12 - d * .2) : 1);
@@ -846,7 +850,7 @@ function pintaRank() {
 // ============================================================
 function iniciaPortada() {
   montaBandeiras();
-  $("pNoxo").innerHTML = retratoNoel(true); $("iNoxo").innerHTML = retratoNoel(true); $("cRet").innerHTML = retratoNoel(true);
+  for (const k of ["pNoxo", "iNoxo", "cRet"]) $(k).innerHTML = `<img src="${RETRATO_IMG}" alt="" style="width:100%;display:block">`;
   // personaxes en miniatura
   $("oPN").innerHTML = Object.keys(PERSONAXES).filter(k => k !== "noelBo").map(k => `<button data-v="${k}" aria-pressed="${k === PN}"><canvas width="140" height="100"></canvas><span></span></button>`).join("");
   $("oCor").innerHTML = CORES.map(c => `<button data-v="${c}" aria-pressed="${c === COR}" style="background:${c}"></button>`).join("");
