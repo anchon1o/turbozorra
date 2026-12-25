@@ -23,7 +23,7 @@ const ESTILO = {
   }
 };
 const P = ESTILO.paleta;
-const ARTE = { xesto: "picaro" };
+const ARTE = { xesto: "picaro", mel: {} }; // mel = melloras escollidas (cambian o aspecto)
 const TAU = Math.PI * 2;
 
 // ---------- utilidades ----------
@@ -233,12 +233,13 @@ function reno(cx, x, y, s, t, fase = 0) {
   cx.fillStyle = grad(cx, 0, -s * .25, 0, s * .25, [[0, P.renoLuz], [.45, P.reno], [1, P.renoSombra]]); cx.fill(); contorno(cx, 2);
   cx.save(); elipse(cx, 0, 0, s * .56, s * .25, -.06); cx.clip();
   cx.fillStyle = "rgba(240,220,190,.5)"; elipse(cx, s * .02, s * .22, s * .42, s * .1); cx.fill();
-  cx.fillStyle = P.vermello; cx.fillRect(s * .1, -s * .4, s * .09, s * .8);
+  cx.fillStyle = ARTE.mel.renoExtra ? P.ouro : P.vermello; cx.fillRect(s * .1, -s * .4, s * .09, s * .8);
   cx.fillStyle = "rgba(255,255,255,.18)"; elipse(cx, -s * .1, -s * .15, s * .3, s * .05, -.06); cx.fill();
   cx.restore();
   // colar do pescozo con cascabel
   cx.strokeStyle = P.vermello; cx.lineWidth = s * .07; cx.beginPath(); cx.moveTo(s * .4, -s * .38); cx.quadraticCurveTo(s * .55, -s * .26, s * .66, -s * .38); cx.stroke();
   cx.fillStyle = P.ouro; elipse(cx, s * .55, -s * .26, s * .055, s * .055); cx.fill(); contorno(cx, 1.2);
+  if (ARTE.mel.cascabeis) { [[.42, -.2], [.66, -.32]].forEach(([a, b]) => { cx.fillStyle = grad(cx, s * a - s * .05, s * b - s * .05, s * a + s * .05, s * b + s * .05, [[0, "#fff0a0"], [1, "#c0842f"]]); elipse(cx, s * a, s * b, s * .05, s * .05); cx.fill(); }); }
   // patas próximas
   perna(s * .3, s * .1, -1.05 - g * .3, 1.7 + g2 * .3, P.reno);
   perna(-s * .32, s * .1, 1.2 + g * .3, -.25 - g2 * .25, P.reno);
@@ -391,7 +392,8 @@ function personaxe(cx, x, y, s, t, tipo = "noel", vento = 1) {
     cx.beginPath(); cx.moveTo(-s * .25, -s * .04); cx.bezierCurveTo(-s * .26, -s * .36, s * .2, -s * .4, s * .25, -s * .16); cx.lineTo(s * .24, -s * .1); cx.quadraticCurveTo(-s * .02, -s * .16, -s * .25, -s * .04); cx.closePath();
     cx.fillStyle = grad(cx, 0, -s * .36, 0, -s * .05, [[0, gL], [.45, C.gorroCor], [1, gS]]); cx.fill(); contorno(cx, 2);
     cx.strokeStyle = "rgba(20,0,30,.3)"; cx.lineWidth = s * .015; cx.beginPath(); cx.moveTo(-s * .04, -s * .31); cx.quadraticCurveTo(-s * .12, -s * .24, -s * .19, -s * .17); cx.stroke();
-    cx.fillStyle = P.branco; elipse(cx, vx, vy, s * .07, s * .07); cx.fill(); contorno(cx, 1.6);
+    if (ARTE.mel.turbo) { cx.save(); cx.globalCompositeOperation = "lighter"; cx.fillStyle = rgrad(cx, vx, vy, 0, s * .2, [[0, "rgba(255,220,90,.9)"], [1, "rgba(255,220,90,0)"]]); cx.fillRect(vx - s * .2, vy - s * .2, s * .4, s * .4); cx.restore(); }
+    cx.fillStyle = ARTE.mel.turbo ? "#ffe27a" : P.branco; elipse(cx, vx, vy, s * .07, s * .07); cx.fill(); contorno(cx, 1.6);
     // bordo de pel, baixo e inclinado sobre a fronte
     cx.beginPath(); cx.moveTo(-s * .26, -s * .05); cx.quadraticCurveTo(-s * .02, -s * .29, s * .25, -s * .22); cx.lineTo(s * .24, -s * .14); cx.quadraticCurveTo(-s * .02, -s * .2, -s * .25, s * .03); cx.closePath();
     cx.fillStyle = grad(cx, 0, -s * .2, 0, s * .04, [[0, C.barba || "#ffffff"], [1, C.barbaS || "#c9cbe0"]]); cx.fill(); contorno(cx, 1.8);
@@ -444,7 +446,12 @@ function zorra(cx, x, y, s, t, opc = {}) {
   // patíns
   cx.strokeStyle = "rgba(90,60,20,.6)"; cx.lineWidth = s * .065;
   const patin = () => { cx.beginPath(); cx.moveTo(-s * .9, s * .4); cx.lineTo(s * .7, s * .4); cx.quadraticCurveTo(s * 1.0, s * .4, s * .95, s * .18); cx.quadraticCurveTo(s * .9, s * .06, s * .8, s * .14); cx.stroke(); cx.beginPath(); cx.moveTo(-s * .5, s * .22); cx.lineTo(-s * .5, s * .4); cx.moveTo(s * .3, s * .22); cx.lineTo(s * .3, s * .4); cx.stroke(); };
-  patin(); cx.strokeStyle = P.ouro; cx.lineWidth = s * .045; patin();
+  patin(); cx.strokeStyle = ARTE.mel.patins ? "#fff0a0" : P.ouro; cx.lineWidth = s * .045; patin();
+  if (ARTE.mel.patins) { cx.save(); cx.globalCompositeOperation = "lighter"; cx.strokeStyle = "rgba(255,210,90,.45)"; cx.lineWidth = s * .14; patin(); cx.restore(); for (let k = 0; k < 3; k++) { const f = (t * 2 + k / 3) % 1; cx.globalAlpha = 1 - f; cx.fillStyle = "#fff6c8"; elipse(cx, -s * .9 - f * s * .8, s * .4 + Math.sin(k * 5) * s * .05, s * .03, s * .03); cx.fill(); } cx.globalAlpha = 1; }
+  // melloras que se ven
+  if (ARTE.mel.escudo3) { elipse(cx, -s * .15, s * .05, s * .13, s * .13); cx.fillStyle = grad(cx, -s * .28, -s * .08, s * 0, s * .18, [[0, "#9ff3ff"], [1, "#2f7fd6"]]); cx.fill(); contorno(cx, 1.5); cx.fillStyle = "#fff"; cx.font = `${s * .14}px Lilita`; cx.textAlign = "center"; cx.textBaseline = "middle"; cx.fillText("3", -s * .15, s * .06); }
+  if (ARTE.mel.canon) { cx.save(); cx.translate(s * .55, -s * .22); cx.rotate(-.12); cx.fillStyle = grad(cx, 0, -s * .08, 0, s * .08, [[0, "#6a6a80"], [1, "#24243a"]]); cx.beginPath(); cx.roundRect(-s * .05, -s * .07, s * .42, s * .14, s * .04); cx.fill(); cx.fillStyle = "#14141f"; elipse(cx, s * .37, 0, s * .03, s * .06); cx.fill(); cx.fillStyle = P.ouro; cx.fillRect(s * .08, -s * .075, s * .04, s * .15); cx.restore(); }
+  if (ARTE.mel.iman) { cx.save(); cx.translate(-s * .85, -s * .55); cx.rotate(-.4); cx.lineWidth = s * .09; cx.strokeStyle = "#e0313d"; cx.beginPath(); cx.arc(0, 0, s * .12, Math.PI, 0, true); cx.stroke(); cx.fillStyle = "#e8ecf8"; cx.fillRect(-s * .165, -s * .04, s * .09, s * .07); cx.fillRect(s * .075, -s * .04, s * .09, s * .07); cx.restore(); }
   cx.restore();
 }
 
@@ -1004,4 +1011,66 @@ function casaArq(cx, c, x, base, esc, m, t) {
   c.bocaX = g.chx; c.bocaY = g.boca;
   for (let i = 0; i < 4; i++) { const fase = (t * .5 + i * .25 + c.seed * .13) % 1; cx.globalAlpha = .25 * (1 - fase); cx.fillStyle = c.fume || "#c9cdf0"; elipse(cx, g.chx - fase * 30 * esc, g.boca - 4 * esc - fase * 50 * esc, (5 + fase * 14) * esc, (4 + fase * 10) * esc); cx.fill(); }
   cx.globalAlpha = 1;
+}
+
+// ============================================================
+// XEFES (cada uns minutos) e os seus proxectís
+// ============================================================
+function xefe(cx, x, y, s, t, tipo, dano = 0) {
+  cx.save(); cx.translate(x, y);
+  if (dano > 0) cx.translate((Math.random() - .5) * s * .1 * dano, (Math.random() - .5) * s * .1 * dano);
+  if (tipo === "heli") { // helicóptero de reparto
+    cx.fillStyle = "rgba(200,210,255,.3)"; elipse(cx, 0, -s * .72, s * 1.5, s * .08); cx.fill();
+    cx.strokeStyle = "rgba(255,255,255,.7)"; cx.lineWidth = 2; const k = Math.sin(t * 50) * s * 1.4; cx.beginPath(); cx.moveTo(-k, -s * .72); cx.lineTo(k, -s * .72); cx.stroke();
+    cx.fillStyle = "#3a3a52"; cx.fillRect(-s * .04, -s * .72, s * .08, s * .2);
+    cx.fillStyle = grad(cx, 0, -s * .2, 0, s * .4, [[0, "#ffd34a"], [1, "#c0842f"]]); cx.beginPath(); cx.moveTo(s * .3, -s * .1); cx.lineTo(s * 1.5, -s * .02); cx.lineTo(s * 1.55, s * .1); cx.lineTo(s * .3, s * .18); cx.fill();
+    cx.fillStyle = "#3a3a52"; cx.beginPath(); cx.moveTo(s * 1.4, -s * .02); cx.lineTo(s * 1.65, -s * .35); cx.lineTo(s * 1.72, -s * .3); cx.lineTo(s * 1.55, s * .08); cx.fill();
+    elipse(cx, 0, 0, s * .65, s * .5); cx.fillStyle = grad(cx, 0, -s * .5, 0, s * .5, [[0, "#ffe08a"], [.5, "#f2b13a"], [1, "#b0741e"]]); cx.fill(); contorno(cx, 2);
+    cx.beginPath(); cx.moveTo(-s * .6, -s * .05); cx.quadraticCurveTo(-s * .55, -s * .4, -s * .15, -s * .38); cx.lineTo(-s * .1, -s * .02); cx.closePath(); cx.fillStyle = "rgba(140,230,255,.75)"; cx.fill();
+    cx.fillStyle = "#14141f"; elipse(cx, -s * .38, -s * .18, s * .07, s * .09); cx.fill(); cx.fillStyle = "#ff3a4a"; elipse(cx, -s * .4, -s * .2, s * .025, s * .025); cx.fill(); // piloto malo
+    cx.fillStyle = "#c42a3c"; cx.font = `${s * .2}px Lilita`; cx.textAlign = "center"; cx.textBaseline = "middle"; cx.fillText("24H", s * .2, s * .1);
+    cx.strokeStyle = "#3a3a52"; cx.lineWidth = s * .05; cx.beginPath(); cx.moveTo(-s * .4, s * .5); cx.lineTo(s * .5, s * .5); cx.moveTo(-s * .25, s * .4); cx.lineTo(-s * .25, s * .5); cx.moveTo(s * .3, s * .4); cx.lineTo(s * .3, s * .5); cx.stroke();
+  } else if (tipo === "fabrica") { // fábrica de xoguetes voadora con cara de mala
+    for (const d of [-1, 1]) { cx.fillStyle = "rgba(200,210,255,.3)"; elipse(cx, d * s * .9, -s * .95, s * .45, s * .06); cx.fill(); cx.fillStyle = "#3a3a52"; cx.fillRect(d * s * .9 - s * .03, -s * .95, s * .06, s * .3); }
+    [[-.45, 1.2], [.1, 1.4], [.55, 1.0]].forEach(([a, h], k) => { cx.fillStyle = "#5a5a72"; cx.fillRect(s * a - s * .1, -s * .55 - s * (h - .9), s * .2, s * (h - .3)); for (let j = 0; j < 3; j++) { const f = (t * .7 + j / 3 + k * .2) % 1; cx.globalAlpha = .35 * (1 - f); cx.fillStyle = "#8a7a9a"; elipse(cx, s * a - f * s * .5, -s * (h + .1) - f * s * .8, s * (.1 + f * .25), s * (.08 + f * .2)); cx.fill(); } cx.globalAlpha = 1; });
+    cx.fillStyle = grad(cx, -s, 0, s, 0, [[0, "#4a2a6a"], [1, "#2a1444"]]); cx.beginPath(); cx.roundRect(-s, -s * .6, s * 2, s * 1.2, s * .12); cx.fill(); contorno(cx, 2);
+    cx.fillStyle = "#1a0e2a"; for (let k = 0; k < 6; k++) { cx.beginPath(); cx.moveTo(-s + k * s * .34, -s * .6); cx.lineTo(-s + k * s * .34 + s * .17, -s * .78); cx.lineTo(-s + (k + 1) * s * .34, -s * .6); cx.fill(); }
+    // ollos-fiestra enfadados e boca-porta
+    for (const d of [-1, 1]) { cx.fillStyle = "#ffd34a"; cx.beginPath(); cx.moveTo(d * s * .2, -s * .3); cx.lineTo(d * s * .62, -s * .38 + (d > 0 ? 0 : 0)); cx.lineTo(d * s * .62, -s * .1); cx.lineTo(d * s * .2, -s * .1); cx.closePath(); cx.fill(); cx.fillStyle = "#3a1408"; elipse(cx, d * s * .4, -s * .18, s * .06, s * .06); cx.fill(); }
+    cx.fillStyle = "#14081e"; cx.beginPath(); cx.roundRect(-s * .4, s * .1, s * .8, s * .38, s * .08); cx.fill();
+    cx.fillStyle = "#e8e0d0"; for (let k = 0; k < 6; k++) { cx.beginPath(); cx.moveTo(-s * .38 + k * s * .13, s * .1); cx.lineTo(-s * .32 + k * s * .13, s * .2); cx.lineTo(-s * .26 + k * s * .13, s * .1); cx.fill(); }
+    cx.fillStyle = "#f2c14e"; cx.font = `${s * .16}px Lilita`; cx.textAlign = "center"; cx.fillText("NOXO S.A.", 0, s * .58);
+  } else { // os tres Reis Magos en camelos voadores
+    const camelo = (dx, dy, cor, f) => {
+      cx.save(); cx.translate(dx, dy + Math.sin(t * 3 + f) * s * .08);
+      const g = Math.sin(t * 7 + f);
+      cx.strokeStyle = "#8a6a3a"; cx.lineWidth = s * .07; cx.lineCap = "round";
+      [[-.25, 1], [.2, -1]].forEach(([a, d]) => { cx.beginPath(); cx.moveTo(s * a, s * .15); cx.lineTo(s * a + g * d * s * .12, s * .45); cx.stroke(); });
+      cx.fillStyle = grad(cx, 0, -s * .3, 0, s * .2, [[0, "#d8a868"], [1, "#9a6a3a"]]);
+      elipse(cx, 0, 0, s * .45, s * .22); cx.fill(); elipse(cx, -s * .1, -s * .2, s * .17, s * .14); cx.fill(); elipse(cx, s * .18, -s * .18, s * .14, s * .12); cx.fill();
+      cx.beginPath(); cx.moveTo(-s * .35, -s * .05); cx.quadraticCurveTo(-s * .55, -s * .2, -s * .52, -s * .45); cx.lineTo(-s * .42, -s * .45); cx.quadraticCurveTo(-s * .45, -s * .2, -s * .28, -s * .1); cx.fill();
+      elipse(cx, -s * .58, -s * .48, s * .13, s * .08); cx.fill(); cx.fillStyle = "#2a1a10"; elipse(cx, -s * .6, -s * .5, s * .02, s * .02); cx.fill();
+      cx.fillStyle = cor; cx.beginPath(); cx.moveTo(-s * .2, -s * .3); cx.lineTo(s * .25, -s * .3); cx.lineTo(s * .15, -s * .75); cx.lineTo(-s * .1, -s * .75); cx.closePath(); cx.fill(); contorno(cx, 1.5); // manto
+      elipse(cx, s * .02, -s * .85, s * .11, s * .12); cx.fillStyle = "#e8b890"; cx.fill();
+      cx.fillStyle = "#f2c14e"; cx.beginPath(); cx.moveTo(-s * .1, -s * .93); for (let k = 0; k < 5; k++) cx.lineTo(-s * .1 + k * s * .05, -s * (k % 2 ? .98 : 1.08)); cx.lineTo(s * .13, -s * .93); cx.closePath(); cx.fill(); // coroa
+      cx.fillStyle = "#1a1016"; elipse(cx, -s * .02, -s * .86, s * .015, s * .02); cx.fill();
+      cx.restore();
+    };
+    camelo(-s * .9, s * .3, "#c42a3c", 0); camelo(0, -s * .3, "#2f9e6a", 1.5); camelo(s * .9, s * .35, "#2f6fe0", 3);
+  }
+  cx.restore();
+}
+function proxectil(cx, x, y, s, t, tipo) {
+  if (tipo === "paquete") { cx.save(); cx.translate(x, y); cx.rotate(t * 3); cx.fillStyle = grad(cx, -s * .2, -s * .2, s * .2, s * .2, [[0, "#d8a868"], [1, "#9a6a3a"]]); cx.fillRect(-s * .2, -s * .16, s * .4, s * .32); cx.fillStyle = "#c9a040"; cx.fillRect(-s * .2, -s * .03, s * .4, s * .06); cx.restore(); }
+  else if (tipo === "ouro") { elipse(cx, x, y, s * .16, s * .16); cx.fillStyle = grad(cx, x - s * .16, y - s * .16, x + s * .16, y + s * .16, [[0, "#fff0a0"], [1, "#c0842f"]]); cx.fill(); cx.fillStyle = "#a06a1e"; cx.font = `${s * .18}px Lilita`; cx.textAlign = "center"; cx.textBaseline = "middle"; cx.fillText("€", x, y + 1); }
+  else xoguete(cx, x, y, s * .5, tipo, t * 4, t);
+}
+// iconas das melloras
+function iconaMellora(cx, x, y, s, id, t = 0) {
+  cx.save(); cx.translate(x, y);
+  const m0 = ARTE.mel; ARTE.mel = { [id]: true };
+  if (id === "renoExtra" || id === "cascabeis") reno(cx, 0, s * .1, s * .9, t, 0);
+  else if (id === "turbo") { cx.fillStyle = rgrad(cx, 0, 0, 0, s * .5, [[0, "rgba(255,220,90,.9)"], [1, "rgba(255,220,90,0)"]]); cx.fillRect(-s * .5, -s * .5, s, s); cx.fillStyle = "#ffe27a"; elipse(cx, 0, 0, s * .22, s * .22); cx.fill(); }
+  else zorra(cx, s * .05, s * .05, s * .62, t, { cor: "#2b1d3e", tipo: "noel" });
+  ARTE.mel = m0; cx.restore();
 }

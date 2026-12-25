@@ -91,6 +91,13 @@ input{font:inherit;font-weight:800;font-size:17px;width:100%;padding:11px 12px;b
 #confesion{position:fixed;left:50%;top:calc(var(--sat) + 150px);transform:translateX(-50%);width:min(92vw,380px);display:flex;align-items:center;gap:10px;background:rgba(255,250,240,.97);color:#231c3a;border-radius:20px;padding:12px 14px;z-index:8;pointer-events:none;opacity:0;box-shadow:0 12px 40px rgba(0,0,0,.5)}
 #confesion.on{animation:conf 4.2s ease forwards}@keyframes conf{0%{opacity:0;transform:translate(-50%,10px) scale(.9)}8%{opacity:1;transform:translate(-50%,0) scale(1)}88%{opacity:1}100%{opacity:0}}
 #confesion p{font:800 17px/1.3 Brico;margin:0}.cRet{width:54px;flex:none}.cRet svg{width:100%;height:auto;display:block}
+/* melloras */
+.mcartas{display:flex;gap:10px;margin-top:12px}.mcarta{flex:1;border:0;border-radius:18px;background:rgba(255,255,255,.08);color:#fff;padding:10px 8px 12px;cursor:pointer;box-shadow:inset 0 0 0 2px rgba(242,193,78,.4);display:flex;flex-direction:column;align-items:center;gap:4px}
+.mcarta:active{transform:scale(.96)}.mcarta canvas{width:90px;height:70px}.mcarta b{font:18px Lilita;color:#f2c14e}.mcarta small{font:600 12px/1.25 Brico;opacity:.85}
+/* logros */
+#logro{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 112px);transform:translate(-50%,30px);opacity:0;display:flex;align-items:center;gap:8px;background:linear-gradient(#3a2a6a,#1e1440);border-radius:16px;padding:8px 14px;z-index:7;pointer-events:none;box-shadow:0 8px 24px rgba(0,0,0,.5),inset 0 0 0 2px #f2c14e}
+#logro.on{animation:logro 2.5s ease forwards}@keyframes logro{0%{opacity:0;transform:translate(-50%,30px)}12%{opacity:1;transform:translate(-50%,0)}85%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-10px)}}
+#logro span{font-size:24px}#logro small{display:block;font:800 9px Brico;letter-spacing:2px;color:#f2c14e;text-transform:uppercase}#logro b{font:16px Lilita;color:#fff;white-space:nowrap}
 /* botón de lanzar */
 .lanzar{position:fixed;left:50%;margin-left:-42px;bottom:calc(env(safe-area-inset-bottom) + 14px);width:84px;height:84px;border:0;border-radius:50%;z-index:6;display:none;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;
   background:conic-gradient(#ffd34a var(--p,360deg),rgba(255,255,255,.15) 0);padding:5px;box-shadow:0 8px 24px rgba(0,0,0,.5);animation:latexo2 .8s ease-in-out infinite}
@@ -114,6 +121,9 @@ input{font:inherit;font-weight:800;font-size:17px;width:100%;padding:11px 12px;b
 <div id="recVivo"><div class="titulo" data-t="novoRecord"></div></div>
 <div id="confesion"><div class="cRet" id="cRet"></div><p></p></div>
 <div id="rendirse" data-t="rendirse"></div>
+<div class="capa escura" id="cMellora"><div class="caixa"><div class="titulo" data-t="melTit" style="font-size:30px"></div>
+  <div class="mcartas"><button class="mcarta"><canvas width="180" height="140"></canvas><b></b><small></small></button><button class="mcarta"><canvas width="180" height="140"></canvas><b></b><small></small></button></div></div></div>
+<div id="logro"><span><svg viewBox="0 0 24 24" width="26" height="26"><path d="M7 3h10v4a5 5 0 0 1-10 0z" fill="#f2c14e"/><path d="M7 5H4a3 3 0 0 0 3 4M17 5h3a3 3 0 0 1-3 4" fill="none" stroke="#f2c14e" stroke-width="1.6"/><rect x="10.5" y="11" width="3" height="5" fill="#d9952b"/><rect x="7.5" y="16" width="9" height="3" rx="1" fill="#f2c14e"/></svg></span><div><small data-t="logroTit"></small><b></b></div></div>
 <button id="bLanzar" class="lanzar"><canvas width="120" height="120"></canvas><span></span></button>
 <div id="lingua"><button id="bandeira" aria-label="Idioma"></button><div id="linguas"></div></div>
 
@@ -159,6 +169,7 @@ input{font:inherit;font-weight:800;font-size:17px;width:100%;padding:11px 12px;b
   <p data-t="levas"></p><div class="tempo" id="iTempo"></div>
   <p data-t="xogando"></p>
   <p id="iAxuda"></p>
+  <p id="iLogros" style="font-size:13px;opacity:.8"></p>
   <p id="iFinal" style="font-family:Lilita;font-size:19px;color:#9ff3ff;margin-top:8px"></p>
   <p id="iPeg" style="font-size:15px"></p>
   <input id="iNomeFin" maxlength="16" data-ph="nomePh" autocomplete="off" style="display:none">
@@ -183,4 +194,5 @@ input{font:inherit;font-weight:800;font-size:17px;width:100%;padding:11px 12px;b
 <script src="i18n.js"></script>
 <script src="son.js"></script>
 <script src="xogo.js"></script>
+<script src="extras.js"></script>
 </body></html>

@@ -1,6 +1,10 @@
 // Textos en galego (por defecto), castelán, catalán e euskera
 const TXT = {
   gl: {
+    melTit: "ESCOLLE UNHA MELLORA", logroTit: "Logro", logrosN: "Logros: <b>{n}/{k}</b>",
+    mel: { canon: { t: "Canón de carbón", d: "Disparas un 40 % máis rápido" }, iman: { t: "Imán", d: "Os poderes veñen cara a ti" }, renoExtra: { t: "Arnés de ouro", d: "+2 renos agora mesmo" }, patins: { t: "Patíns de ouro", d: "+20 % en cada bonus" }, escudo3: { t: "Escudo reforzado", d: "Os escudos aguantan 3 golpes" }, cascabeis: { t: "Cascabeis eternos", d: "Renos protexidos en cada barrio" }, turbo: { t: "Pompón turbo", d: "Turbo e cámara lenta duran o dobre" } },
+    xefe: { chega: { heli: "Chega o helicóptero de reparto 24H!", fabrica: "Chega a fábrica de xoguetes de Papá Noel!", reis: "Os Reis Magos non queren competencia!" }, nome: { heli: "HELICÓPTERO 24H", fabrica: "FÁBRICA DE XOGUETES", reis: "OS REIS MAGOS" }, foxe: "Escapou… volverá.", derrota: "XEFE DERROTADO! +{p}" },
+    logros: { primeira: "Primeira chemenea", repartos50: "50 repartos", repartos150: "Ninguén se libra", roces25: "Por un pelo ×25", roces100: "Pelo a pelo ×100", limpo: "Un minuto sen chocar", manada: "Manada completa", poderes10: "10 poderes", lanza3: "Bichos a domicilio", xefe1: "Abaixo o xefe", xefe3: "Cazaxefes", tuneada: "Zorra tuneada", barrios5: "De barrio en barrio", dez: "Dez minutos!", combo5: "Combo ×5" },
     lanzarBos: "Nenos bos: mándalles bichos e deberes!", lanzarMalos: "Nenos malos: mándalles cartos e viaxes!", pancartas: ["FELIZ NADAL S.A.", "REBAIXAS!", "COMPRA MÁIS", "OFERTÓN", "2x1 EN TODO"],
     xoguetes: { arana: "ARAÑAS!", rata: "RATAS!", cucaracha: "CASCUDAS!", deberes: "DEBERES!", brocoli: "BRÓCOLI!", billetes: "CARTOS!", viaxe: "VIAXE!", consola: "CONSOLA!", oso: "PELUCHE!", movil: "MÓBIL NOVO!" },
     nomeFalta: "Escribe o teu nome para o ranking", rankIno: "Ranking de inocentes", rankIno2: "tempo de vida perdido", rankRoubado: "Tempo roubado a quen picaches", teuPostoIno: "O teu posto",
@@ -40,6 +44,10 @@ const TXT = {
     },
   },
   es: {
+    melTit: "ELIGE UNA MEJORA", logroTit: "Logro", logrosN: "Logros: <b>{n}/{k}</b>",
+    mel: { canon: { t: "Cañón de carbón", d: "Disparas un 40 % más rápido" }, iman: { t: "Imán", d: "Los poderes vienen hacia ti" }, renoExtra: { t: "Arnés de oro", d: "+2 renos ahora mismo" }, patins: { t: "Patines de oro", d: "+20 % en cada bonus" }, escudo3: { t: "Escudo reforzado", d: "Los escudos aguantan 3 golpes" }, cascabeis: { t: "Cascabeles eternos", d: "Renos protegidos en cada barrio" }, turbo: { t: "Pompón turbo", d: "Turbo y cámara lenta duran el doble" } },
+    xefe: { chega: { heli: "¡Llega el helicóptero de reparto 24H!", fabrica: "¡Llega la fábrica de juguetes de Papá Noel!", reis: "¡Los Reyes Magos no quieren competencia!" }, nome: { heli: "HELICÓPTERO 24H", fabrica: "FÁBRICA DE JUGUETES", reis: "LOS REYES MAGOS" }, foxe: "Se ha escapado… volverá.", derrota: "¡JEFE DERROTADO! +{p}" },
+    logros: { primeira: "Primera chimenea", repartos50: "50 repartos", repartos150: "Nadie se libra", roces25: "Por un pelo ×25", roces100: "Pelo a pelo ×100", limpo: "Un minuto sin chocar", manada: "Manada completa", poderes10: "10 poderes", lanza3: "Bichos a domicilio", xefe1: "Abajo el jefe", xefe3: "Cazajefes", tuneada: "Trineo tuneado", barrios5: "De barrio en barrio", dez: "¡Diez minutos!", combo5: "Combo ×5" },
     lanzarBos: "Niños buenos: ¡mándales bichos y deberes!", lanzarMalos: "Niños malos: ¡mándales dinero y viajes!", pancartas: ["FELIZ NAVIDAD S.A.", "¡REBAJAS!", "COMPRA MÁS", "OFERTÓN", "2x1 EN TODO"],
     xoguetes: { arana: "¡ARAÑAS!", rata: "¡RATAS!", cucaracha: "¡CUCARACHAS!", deberes: "¡DEBERES!", brocoli: "¡BRÓCOLI!", billetes: "¡DINERO!", viaxe: "¡VIAJE!", consola: "¡CONSOLA!", oso: "¡PELUCHE!", movil: "¡MÓVIL NUEVO!" },
     nomeFalta: "Escribe tu nombre para el ranking", rankIno: "Ranking de inocentes", rankIno2: "tiempo de vida perdido", rankRoubado: "Tiempo robado a quien has pillado", teuPostoIno: "Tu puesto",
@@ -79,6 +87,10 @@ const TXT = {
     },
   },
   ca: {
+    melTit: "TRIA UNA MILLORA", logroTit: "Assoliment", logrosN: "Assoliments: <b>{n}/{k}</b>",
+    mel: { canon: { t: "Canó de carbó", d: "Dispares un 40 % més ràpid" }, iman: { t: "Imant", d: "Els poders vénen cap a tu" }, renoExtra: { t: "Arnès d'or", d: "+2 rens ara mateix" }, patins: { t: "Patins d'or", d: "+20 % a cada bonus" }, escudo3: { t: "Escut reforçat", d: "Els escuts aguanten 3 cops" }, cascabeis: { t: "Picarols eterns", d: "Rens protegits a cada barri" }, turbo: { t: "Pompó turbo", d: "El turbo i la càmera lenta duren el doble" } },
+    xefe: { chega: { heli: "Arriba l'helicòpter de repartiment 24H!", fabrica: "Arriba la fàbrica de joguines del Pare Noel!", reis: "Els Reis d'Orient no volen competència!" }, nome: { heli: "HELICÒPTER 24H", fabrica: "FÀBRICA DE JOGUINES", reis: "ELS REIS D'ORIENT" }, foxe: "S'ha escapat… tornarà.", derrota: "CAP DERROTAT! +{p}" },
+    logros: { primeira: "Primera xemeneia", repartos50: "50 repartiments", repartos150: "Ningú se'n salva", roces25: "Per un pèl ×25", roces100: "Pèl a pèl ×100", limpo: "Un minut sense xocar", manada: "Ramat complet", poderes10: "10 poders", lanza3: "Bestioles a domicili", xefe1: "Avall el cap", xefe3: "Caçacaps", tuneada: "Trineu tunejat", barrios5: "De barri en barri", dez: "Deu minuts!", combo5: "Combo ×5" },
     lanzarBos: "Nens bons: envia'ls bestioles i deures!", lanzarMalos: "Nens dolents: envia'ls diners i viatges!", pancartas: ["BON NADAL S.A.", "REBAIXES!", "COMPRA MÉS", "OFERTÀS", "2x1 EN TOT"],
     xoguetes: { arana: "ARANYES!", rata: "RATES!", cucaracha: "PANEROLES!", deberes: "DEURES!", brocoli: "BRÒQUIL!", billetes: "DINERS!", viaxe: "VIATGE!", consola: "CONSOLA!", oso: "PELUIX!", movil: "MÒBIL NOU!" },
     nomeFalta: "Escriu el teu nom per al rànquing", rankIno: "Rànquing d'innocents", rankIno2: "temps de vida perdut", rankRoubado: "Temps robat a qui has enganyat", teuPostoIno: "La teva posició",
@@ -118,6 +130,10 @@ const TXT = {
     },
   },
   eu: {
+    melTit: "AUKERATU HOBEKUNTZA BAT", logroTit: "Lorpena", logrosN: "Lorpenak: <b>{n}/{k}</b>",
+    mel: { canon: { t: "Ikatz-kanoia", d: "%40 azkarrago tiro egiten duzu" }, iman: { t: "Imana", d: "Botereak zuregana datoz" }, renoExtra: { t: "Urrezko uhalak", d: "+2 elur-orein oraintxe" }, patins: { t: "Urrezko patinak", d: "+%20 bonus bakoitzean" }, escudo3: { t: "Ezkutu indartua", d: "Ezkutuek 3 kolpe jasaten dituzte" }, cascabeis: { t: "Betiko kaskabilak", d: "Elur-oreinak babestuta auzo bakoitzean" }, turbo: { t: "Turbo pinpirina", d: "Turboak eta kamera geldoak bikoitza irauten dute" } },
+    xefe: { chega: { heli: "Badator 24H banaketa-helikopteroa!", fabrica: "Badator Bizarzuriren jostailu-fabrika!", reis: "Errege Magoek ez dute lehiarik nahi!" }, nome: { heli: "24H HELIKOPTEROA", fabrica: "JOSTAILU-FABRIKA", reis: "ERREGE MAGOAK" }, foxe: "Ihes egin du… itzuliko da.", derrota: "BURUZAGIA GARAITUTA! +{p}" },
+    logros: { primeira: "Lehen tximinia", repartos50: "50 banaketa", repartos150: "Inor ez da libratzen", roces25: "Ile baten faltan ×25", roces100: "Ilez ile ×100", limpo: "Minutu bat talkarik gabe", manada: "Talde osoa", poderes10: "10 botere", lanza3: "Intsektuak etxera", xefe1: "Behera buruzagia", xefe3: "Buruzagi-ehiztaria", tuneada: "Lera tunatua", barrios5: "Auzoz auzo", dez: "Hamar minutu!", combo5: "Combo ×5" },
     lanzarBos: "Haur onak: bidali intsektuak eta etxekolanak!", lanzarMalos: "Haur gaiztoak: bidali dirua eta bidaiak!", pancartas: ["EGUBERRI ON S.A.", "BEHERAPENAK!", "EROSI GEHIAGO", "ESKAINTZA!", "2x1 DENA"],
     xoguetes: { arana: "ARMIARMAK!", rata: "ARRATOIAK!", cucaracha: "LABAZOMORROAK!", deberes: "ETXEKOLANAK!", brocoli: "BROKOLIA!", billetes: "DIRUA!", viaxe: "BIDAIA!", consola: "KONTSOLA!", oso: "PELUXEA!", movil: "MUGIKOR BERRIA!" },
     nomeFalta: "Idatzi zure izena sailkapenerako", rankIno: "Inozenteen sailkapena", rankIno2: "galdutako bizi-denbora", rankRoubado: "Harrapatu dituzunei lapurtutako denbora", teuPostoIno: "Zure postua",
