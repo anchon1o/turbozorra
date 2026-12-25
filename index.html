@@ -32,6 +32,7 @@ canvas#cv{position:fixed;inset:0;width:100%;height:100%;display:block}
 .caixa{width:100%;max-width:390px;background:var(--vidro);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:26px;padding:16px 16px 14px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.12)}
 .logo{font-family:Lilita;font-size:clamp(40px,13vw,54px);line-height:.9;letter-spacing:.5px;background:linear-gradient(#fff6d6 10%,#f2c14e 55%,#d9822b);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #7a3a1a) drop-shadow(0 8px 18px rgba(0,0,0,.5))}
 .lema{font-family:Brico;font-weight:800;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#9ff3ff;margin:4px 0 6px}
+.histo{display:flex;align-items:center;gap:8px;text-align:left}#pNoxo{width:62px;flex:none}#pNoxo svg,.monicreque svg{width:100%;height:auto;display:block}
 .hist{font-size:13px;line-height:1.35;opacity:.92;margin:0 4px 6px}.hist b{color:var(--ouro);font-weight:800}
 .convite{font-size:14px;margin:4px 0;color:#fff}.convite b{color:#ff8a9a}
 .etq{font-family:Brico;font-weight:800;font-size:10px;letter-spacing:2px;text-transform:uppercase;opacity:.6;margin:8px 0 4px}
@@ -66,7 +67,7 @@ input{font:inherit;font-weight:800;font-size:17px;width:100%;padding:11px 12px;b
 /* inocentada */
 .inocente{font-family:Lilita;font-size:clamp(40px,13vw,56px);line-height:.92;background:linear-gradient(#ffd0d6,#ff4d63 60%,#b5122e);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 0 #4a0a18);animation:boing .7s cubic-bezier(.3,1.8,.5,1)}
 @keyframes boing{from{transform:scale(.2) rotate(-14deg)}to{transform:none}}
-.monicreque{width:86px;height:110px;margin:-4px auto 2px;display:block;animation:balanza 1.1s ease-in-out infinite alternate;transform-origin:50% 0}
+.monicreque{width:130px;height:126px;margin:-6px auto 0;display:block;animation:balanza 1.1s ease-in-out infinite alternate;transform-origin:50% 0}
 @keyframes balanza{from{transform:rotate(-10deg)}to{transform:rotate(10deg)}}
 .tempo{font-family:Lilita;font-size:36px;color:var(--ouro)}
 #cIno p{margin:4px 0;font-size:14px}#cIno p b{color:var(--ouro)}
@@ -79,6 +80,13 @@ input{font:inherit;font-weight:800;font-size:17px;width:100%;padding:11px 12px;b
 .fila span{flex:1;font-weight:800;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fila small{display:block;font-weight:600;opacity:.6;font-size:10px}
 .fila em{font-style:normal;font-family:Lilita;font-size:15px}
 .rtot{font-size:11px;opacity:.6;text-align:center;margin-top:6px}
+/* botón de lanzar */
+.lanzar{position:fixed;right:14px;bottom:calc(env(safe-area-inset-bottom) + 24%);width:84px;height:84px;border:0;border-radius:50%;z-index:6;display:none;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;
+  background:conic-gradient(#ffd34a var(--p,360deg),rgba(255,255,255,.15) 0);padding:5px;box-shadow:0 8px 24px rgba(0,0,0,.5);animation:latexo2 .8s ease-in-out infinite}
+.lanzar.on{display:flex}.lanzar.bos{background:conic-gradient(#b67bff var(--p,360deg),rgba(255,255,255,.15) 0)}
+.lanzar::before{content:"";position:absolute;inset:5px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#3a2a6a,#160e30)}
+.lanzar canvas{position:relative;width:50px;height:50px;margin-top:-4px}.lanzar span{position:relative;font:15px Lilita;color:#fff;margin-top:-6px;text-shadow:0 2px 0 #000}
+@keyframes latexo2{50%{transform:scale(1.08)}}
 /* intro */
 #cIntro{align-items:flex-end;padding-bottom:calc(env(safe-area-inset-bottom) + 18px)}
 #bSaltar{position:fixed;top:calc(var(--sat) + 12px);right:12px;border:0;border-radius:99px;background:rgba(255,255,255,.14);color:#fff;font:800 13px Brico;padding:8px 14px;cursor:pointer}
@@ -88,10 +96,11 @@ input{font:inherit;font-weight:800;font-size:17px;width:100%;padding:11px 12px;b
 #introTxt.entra{animation:entra .5s cubic-bezier(.2,.9,.3,1)}@keyframes entra{from{opacity:0;transform:translateY(10px)}}
 .introPe{display:flex;align-items:center;gap:12px;margin-top:8px}.introPe .btn{width:auto;flex:1;margin:0;font-size:19px;padding:11px}
 #introPuntos{display:flex;gap:6px}#introPuntos i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.25)}#introPuntos i.on{background:var(--ouro);width:20px;border-radius:5px}
-@media (max-height:640px){.hist{display:none}.logo{font-size:40px}#oPN button canvas{height:42px}}
+@media (max-height:640px){.histo{display:none}.logo{font-size:40px}#oPN button canvas{height:42px}}
 </style></head><body>
 <canvas id="cv"></canvas>
 <div class="toast" id="toast"></div>
+<button id="bLanzar" class="lanzar"><canvas width="120" height="120"></canvas><span></span></button>
 <div id="lingua"><button id="bandeira" aria-label="Idioma"></button><div id="linguas"></div></div>
 
 <!-- portada -->
@@ -99,7 +108,7 @@ input{font:inherit;font-weight:800;font-size:17px;width:100%;padding:11px 12px;b
 <div class="capa on" id="cPortada"><div class="caixa">
   <div class="logo" data-t="nome"></div>
   <div class="lema" data-t="lema"></div>
-  <p class="hist" data-t="historia"></p>
+  <div class="histo"><div id="pNoxo"></div><p class="hist" data-t="historia"></p></div>
   <p class="convite" id="convite"></p>
   <div class="etq" data-t="escolle"></div>
   <div class="opcs" id="oPN"></div>
@@ -131,7 +140,7 @@ input{font:inherit;font-weight:800;font-size:17px;width:100%;padding:11px 12px;b
 
 <!-- inocentada -->
 <div class="capa escura" id="cIno"><div class="caixa">
-  <svg class="monicreque" viewBox="0 0 86 110"><path d="M43 4v10" stroke="#ddd" stroke-width="1.5"/><path d="M43 14c-9 0-14 6-14 13s5 12 9 13l-3 3H16l-2 5 3 4 12-2 2 10-9 20 1 6 5 2 6-6 7-14 7 14 6 6 5-2 1-6-9-20 2-10 12 2 3-4-2-5H51l-3-3c4-1 9-6 9-13s-5-13-14-13z" fill="#fffaf0" stroke="#d8cfc0" stroke-width="1.2" stroke-dasharray="3 2"/><circle cx="38" cy="26" r="2" fill="#2a2436"/><circle cx="48" cy="26" r="2" fill="#2a2436"/><path d="M37 32q6 6 12 0" stroke="#e0313d" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="34" cy="31" r="3" fill="#ffb0b8" opacity=".7"/><circle cx="52" cy="31" r="3" fill="#ffb0b8" opacity=".7"/></svg>
+  <div class="monicreque" id="iNoxo"></div>
   <div class="inocente" data-t="inocente"></div>
   <p data-t="levas"></p><div class="tempo" id="iTempo"></div>
   <p data-t="xogando"></p>
@@ -154,6 +163,7 @@ input{font:inherit;font-weight:800;font-size:17px;width:100%;padding:11px 12px;b
   <button class="btn br" id="bOutra" data-t="outraVez" style="font-size:15px;padding:9px"></button>
 </div></div>
 
+<script src="noxo.js"></script>
 <script src="arte.js"></script>
 <script src="i18n.js"></script>
 <script src="son.js"></script>

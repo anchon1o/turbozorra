@@ -29,40 +29,50 @@ const Son = (() => {
     s.connect(f).connect(g).connect(dest); s.start(t, Math.random()); s.stop(t + dur + .02);
   }
   const cascabel = (t, v) => { ruidoFiltrado(t, .09, v, "highpass", 7000, 1, musGain); ruidoFiltrado(t + .02, .07, v * .6, "bandpass", 9500, 4, musGain); };
-  // ---------- partitura (orixinal) en La menor: 8 compases de 8 corcheas ----------
-  // 0 = silencio, -1 = prolonga a nota anterior
-  const MEL = [
-    76, -1, 74, 72, 71, 72, 74, -1,
-    72, -1, 69, -1, 72, 74, 76, -1,
-    79, -1, 77, 76, 74, 76, 72, -1,
-    71, -1, 74, -1, 79, 77, 74, -1,
-    76, -1, 74, 72, 71, 72, 74, 76,
-    77, -1, 76, 74, 72, -1, 69, -1,
-    68, -1, 71, 74, 76, -1, 74, 71,
-    69, -1, -1, -1, 64, -1, 0, 0,
+  // ---------- cancións orixinais: unha por tipo de barrio ----------
+  // mel: 0 = silencio, -1 = prolonga; acordes por compás; pc = corcheas por compás (8 = 4/4, 6 = 3/4)
+  const CANCIONS = [
+    { nome: "revancha", pc: 8, tempo: 1, mel: [76,-1,74,72,71,72,74,-1, 72,-1,69,-1,72,74,76,-1, 79,-1,77,76,74,76,72,-1, 71,-1,74,-1,79,77,74,-1, 76,-1,74,72,71,72,74,76, 77,-1,76,74,72,-1,69,-1, 68,-1,71,74,76,-1,74,71, 69,-1,-1,-1,64,-1,0,0],
+      ac: [[57,60,64],[53,57,60],[48,52,55],[55,59,62],[57,60,64],[53,57,60],[52,56,59],[52,56,59]], onda: "square", arp: "square" },
+    { nome: "marcha dos ricos", pc: 8, tempo: .92, mel: [74,-1,74,76,78,-1,74,-1, 79,-1,78,76,74,-1,0,0, 76,-1,76,78,79,-1,76,-1, 81,-1,79,78,76,-1,0,0, 74,-1,78,-1,81,-1,78,-1, 83,-1,81,79,78,-1,76,-1, 74,76,78,79,81,-1,73,-1, 74,-1,-1,-1,62,-1,0,0],
+      ac: [[50,54,57],[55,59,62],[57,61,64],[57,61,64],[50,54,57],[55,59,62],[57,61,64],[50,54,57]], onda: "sawtooth", arp: "triangle", marcha: true },
+    { nome: "vals sinistro", pc: 6, tempo: .82, mel: [71,-1,-1,72,71,69, 67,-1,-1,0,66,67, 69,-1,-1,71,69,67, 66,-1,-1,0,0,0, 64,-1,67,-1,71,-1, 72,-1,-1,71,69,67, 66,-1,63,-1,66,-1, 64,-1,-1,-1,0,0],
+      ac: [[52,55,59],[57,60,64],[59,63,66],[59,63,66],[52,55,59],[57,60,64],[59,63,66],[52,55,59]], onda: "triangle", arp: "sine", vals: true },
+    { nome: "swing do porto", pc: 8, tempo: 1.05, swing: true, mel: [65,-1,69,72,74,-1,72,69, 70,-1,-1,69,67,-1,0,0, 67,-1,70,74,77,-1,74,70, 72,-1,-1,70,69,-1,0,0, 65,69,72,69,74,72,69,65, 70,-1,74,-1,72,70,67,-1, 69,-1,67,-1,65,-1,64,-1, 65,-1,-1,-1,0,0,0,0],
+      ac: [[53,57,60,64],[50,53,57,60],[55,58,62,65],[48,52,55,58],[53,57,60,64],[50,53,57,60],[55,58,62,65],[53,57,60,64]], onda: "triangle", arp: "triangle" },
+    { nome: "chiptune do polígono", pc: 8, tempo: 1.2, mel: [79,79,0,79,0,77,79,0, 82,-1,79,-1,77,-1,74,-1, 79,79,0,79,0,77,79,0, 84,-1,82,-1,79,-1,0,0, 77,77,0,77,0,75,77,0, 79,-1,77,-1,75,-1,74,-1, 74,75,77,79,82,-1,81,-1, 79,-1,-1,-1,0,0,0,0],
+      ac: [[55,58,62],[55,58,62],[51,55,58],[53,57,60],[51,55,58],[51,55,58],[50,54,57],[55,58,62]], onda: "square", arp: "square", rapido: true },
+    { nome: "treboada", pc: 8, tempo: .95, mel: [74,-1,75,-1,74,-1,72,-1, 70,-1,72,-1,74,-1,-1,-1, 74,-1,75,-1,77,-1,75,-1, 74,-1,-1,-1,0,0,0,0, 69,-1,70,-1,72,-1,74,-1, 75,-1,74,-1,72,-1,70,-1, 69,-1,70,-1,69,-1,67,-1, 62,-1,-1,-1,0,0,0,0],
+      ac: [[50,53,57],[51,55,58],[50,53,57],[48,51,55],[45,48,52],[51,55,58],[50,53,57],[50,53,57]], onda: "sawtooth", arp: "triangle", trem: true },
   ];
-  const ACORDES = [[57, 60, 64], [53, 57, 60], [48, 52, 55], [55, 59, 62], [57, 60, 64], [53, 57, 60], [52, 56, 59], [52, 56, 59]];
+  let C = CANCIONS[0];
   function programa() {
     if (!tocando || !AC) return;
-    const corchea = 60 / tempo / 2;
+    const corchea = 60 / (tempo * C.tempo) / 2, pc = C.pc, total = pc * 8;
     while (seguinte < AC.currentTime + .25) {
-      const t = seguinte, i = paso % 64, comp = Math.floor(i / 8), ac = ACORDES[comp], b = i % 8;
+      const i = paso % total, comp = Math.floor(i / pc), ac = C.ac[comp], b = i % pc;
+      let t = seguinte; if (C.swing && b % 2) t += corchea * .33;
       // baixo
-      if (b === 0 || b === 4) nota(mf(ac[0] - 12), t, corchea * 1.8, "triangle", .5, musGain, 900);
-      if (b === 6 && intens > .3) nota(mf(ac[2] - 12), t, corchea * .9, "triangle", .35, musGain, 900);
-      // arpexo
-      nota(mf(ac[b % 3] + (b > 3 ? 12 : 0)), t, corchea * .9, "square", .05 + intens * .03, musGain, 1800 + intens * 1500);
+      if (C.vals) { if (b === 0) nota(mf(ac[0] - 12), t, corchea * 1.8, "triangle", .55, musGain, 900); }
+      else if (C.marcha) { if (b % 2 === 0) nota(mf((b % 4 ? ac[2] : ac[0]) - 12), t, corchea * .9, "triangle", .5, musGain, 900); }
+      else if (C.swing) { if (b % 2 === 0) nota(mf([ac[0], ac[2], ac[1] + 12, ac[2]][b / 2 % 4] - 12), t, corchea * 1.6, "triangle", .5, musGain, 800); }
+      else { if (b === 0 || b === 4) nota(mf(ac[0] - 12), t, corchea * 1.8, "triangle", .5, musGain, 900); if (b === 6 && intens > .3) nota(mf(ac[2] - 12), t, corchea * .9, "triangle", .35, musGain, 900); }
+      // acompañamento
+      if (C.vals) { if (b === 2 || b === 4) ac.forEach(n => nota(mf(n), t, corchea * 1.4, C.arp, .045, musGain, 1600)); }
+      else if (C.swing) { if (b === 2 || b === 6) ac.forEach(n => nota(mf(n), t, corchea * .8, C.arp, .04, musGain, 1800)); }
+      else nota(mf(ac[b % ac.length] + (b > 3 ? 12 : 0) + (C.rapido && b % 2 ? 12 : 0)), t, corchea * .9, C.arp, .05 + intens * .03, musGain, 1800 + intens * 1500);
       // melodía (a partir da segunda volta, ou sempre se hai intensidade)
-      const m = MEL[i];
-      if (m > 0 && (Math.floor(paso / 64) % 2 === 1 || intens > .5)) {
-        let d = 1; while (MEL[(i + d) % 64] === -1 && d < 6) d++;
-        nota(mf(m), t, corchea * d * .95, "square", .09, musGain, 2600, .01);
-        nota(mf(m) * 1.004, t, corchea * d * .95, "sawtooth", .03, musGain, 1800, .01);
+      const m = C.mel[i];
+      if (m > 0 && (Math.floor(paso / total) % 2 === 1 || intens > .5)) {
+        let d = 1; while (C.mel[(i + d) % total] === -1 && d < 6) d++;
+        const o = nota(mf(m), t, corchea * d * .95, C.onda, C.onda === "sawtooth" ? .05 : .09, musGain, 2600, .01);
+        if (C.trem) { const lfo = AC.createOscillator(), lg = AC.createGain(); lfo.frequency.value = 7; lg.gain.value = 6; lfo.connect(lg).connect(o.frequency); lfo.start(t); lfo.stop(t + corchea * d); }
+        nota(mf(m) * 1.004, t, corchea * d * .95, "sawtooth", .025, musGain, 1800, .01);
       }
-      // cascabeis
-      cascabel(t, b % 2 ? .05 : .09);
-      // golpe suave no 1 e no 3
-      if (b === 0 || (b === 4 && intens > .4)) { const o = nota(110, t, .18, "sine", .5, musGain, 400); o.frequency.exponentialRampToValueAtTime(45, t + .15); }
+      // cascabeis e percusión
+      if (!C.vals || b % 2 === 0) cascabel(t, b % 2 ? .045 : .085);
+      if (b === 0 || (b === pc / 2 && intens > .4 && !C.vals)) { const o = nota(110, t, .18, "sine", .5, musGain, 400); o.frequency.exponentialRampToValueAtTime(45, t + .15); }
+      if (C.marcha && b % 4 === 2) ruidoFiltrado(t, .08, .18, "bandpass", 1800, 2, musGain);
       seguinte += corchea; paso++;
     }
     setTimeout(programa, 60);
@@ -90,6 +100,7 @@ const Son = (() => {
     init, fx: new Proxy(fx, { get: (o, k) => () => { try { if (AC && !mudo) o[k](); } catch (e) {} } }),
     musica(on) { if (!AC) return; if (on && !tocando) { tocando = true; seguinte = AC.currentTime + .1; programa(); } else if (!on) tocando = false; },
     ritmo(bpm, i) { tempo = bpm; intens = i; },
+    cancion(k) { const n = CANCIONS[k % CANCIONS.length]; if (n !== C) { C = n; paso = 0; } },
     mudo() { return mudo; },
     alterna() { mudo = !mudo; try { localStorage.setItem("tz-mudo", mudo ? "1" : "0"); } catch (e) {} if (mestre) mestre.gain.value = mudo ? 0 : .9; return mudo; },
   };
