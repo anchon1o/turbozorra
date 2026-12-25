@@ -80,6 +80,10 @@ input{font:inherit;font-weight:800;font-size:17px;width:100%;padding:11px 12px;b
 .fila span{flex:1;font-weight:800;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fila small{display:block;font-weight:600;opacity:.6;font-size:10px}
 .fila em{font-style:normal;font-family:Lilita;font-size:15px}
 .rtot{font-size:11px;opacity:.6;text-align:center;margin-top:6px}
+/* récord en vivo (non para o xogo) */
+#recVivo{position:fixed;left:0;right:0;top:32%;text-align:center;z-index:7;pointer-events:none;opacity:0;transform:scale(.4);transition:all .5s cubic-bezier(.3,1.7,.5,1)}
+#recVivo.on{opacity:1;transform:scale(1)}#recVivo .titulo{font-size:48px;filter:drop-shadow(0 4px 0 #7a3a1a) drop-shadow(0 10px 30px rgba(0,0,0,.6))}
+#rendirse{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 10px);text-align:center;font:800 12px Brico;color:rgba(255,255,255,.65);z-index:6;display:none;pointer-events:none}#rendirse.on{display:block}
 /* botón de lanzar */
 .lanzar{position:fixed;right:14px;bottom:calc(env(safe-area-inset-bottom) + 24%);width:84px;height:84px;border:0;border-radius:50%;z-index:6;display:none;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;
   background:conic-gradient(#ffd34a var(--p,360deg),rgba(255,255,255,.15) 0);padding:5px;box-shadow:0 8px 24px rgba(0,0,0,.5);animation:latexo2 .8s ease-in-out infinite}
@@ -100,6 +104,8 @@ input{font:inherit;font-weight:800;font-size:17px;width:100%;padding:11px 12px;b
 </style></head><body>
 <canvas id="cv"></canvas>
 <div class="toast" id="toast"></div>
+<div id="recVivo"><div class="titulo" data-t="novoRecord"></div></div>
+<div id="rendirse" data-t="rendirse"></div>
 <button id="bLanzar" class="lanzar"><canvas width="120" height="120"></canvas><span></span></button>
 <div id="lingua"><button id="bandeira" aria-label="Idioma"></button><div id="linguas"></div></div>
 
@@ -147,6 +153,7 @@ input{font:inherit;font-weight:800;font-size:17px;width:100%;padding:11px 12px;b
   <p id="iAxuda"></p>
   <p id="iFinal" style="font-family:Lilita;font-size:19px;color:#9ff3ff;margin-top:8px"></p>
   <p id="iPeg" style="font-size:15px"></p>
+  <input id="iNomeFin" maxlength="16" data-ph="nomePh" autocomplete="off" style="display:none">
   <button class="btn" id="bVinganza" data-t="vinganzaBtn"></button>
 </div></div>
 

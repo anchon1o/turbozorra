@@ -1,6 +1,8 @@
 // Textos en galego (por defecto), castelán, catalán e euskera
 const TXT = {
   gl: {
+    sigue: "Agora o récord é teu. Segue e amplíao!", senAxuda: "SEN AXUDAS", rendirse: "Levanta o dedo para renderte",
+    confesion: ["Oe… e ti, como te portaches este ano?", "Xa o sei. Ben. Moi ben. Sempre facendo caso.", "Demasiado bo. Demasiado obediente.", "Tan obediente que levas {m} minutos facendo o que che pide un xogo.", "Teño que confesarche algo…", "Este xogo é unha farsa. Só quería roubarche o tempo.", "E agora… sen axudas. A ver canto aguantas."],
     nenosBos: "Barrio de nenos bos", nenosMalos: "Barrio de nenos malos", lanzar: "LANZAR!", ditaBos: ["Sorpresa para os nenos bos!", "Que durmades ben…", "Os bos son os máis aburridos."], ditaMalos: ["Os malos son os meus favoritos.", "Toma, por portarte mal.", "Isto vai molestar a Papá Noel."],
     ti: "Ti",
     xogos: { record: "{n} acaba de bater o récord: {p}", remata: "{n} rematou: {p} (posto {k})", subes: "Posto {k} · superaches a {n}", vivo: "EN DIRECTO", xogando: "xogando", posto: "Posto mundial", adiantas: "Adiantaches a {n}!", adiantante: "{n} adiantoute!", entra: "{n} acaba de entrar", eventos: { fogos: "FOGOS ARTIFICIAIS!", meteoros: "CHUVIA DE ESTRELAS!", bandada: "BANDADA DE GAIVOTAS!" }, des: { repartir: "DESAFÍO: reparte 3 en 20 s", limpo: "DESAFÍO: 20 s sen chocar", poderes: "DESAFÍO: colle 2 poderes en 30 s", ok: "DESAFÍO SUPERADO! +{p}", ko: "Desafío fallado… o seguinte" }, uf: ["UF!", "POR POUCO!", "BUF!"] },
@@ -17,7 +19,7 @@ const TXT = {
     desafio: "<b>{n}</b> desafíache: ninguén bateu o récord mundial. Atréveste?",
     pausa: "PAUSA", pausaTxt: "Pon o dedo na pantalla para seguir", recMundial: "RÉCORD MUNDIAL", enDirecto: "xogando agora",
     novoRecord: "NOVO RÉCORD<br><span>MUNDIAL!</span>", confirma: "Confirma o teu nome para o salón da fama:", gardar: "GARDAR RÉCORD",
-    inocente: "INOCENTE,<br>INOCENTE!", levas: "Levas", xogando: "xogando a un xogo <b>que non se pode perder</b>.",
+    inocente: "INOCENTE,<br>INOCENTE!", levas: "Levas", xogando: "xogando a un xogo <b>que non se podía perder</b>… ata que deixamos de axudarte.",
     axudamos: "Botámosche unha man <b>{n}</b> veces sen que te decatases.", pegoucho: "Pegoucha cortesía de <b>{n}</b>", vinganzaBtn: "AGORA TÓCACHE A TI",
     vinganza: "A TÚA<br><span>VINGANZA</span>", vinganzaTxt: "Pásallo a quen queiras. Cada minuto que perdan suma para ti no ranking.",
     wa: "Enviar por WhatsApp", compartir: "Compartir…", copiar: "Copiar ligazón", copiada: "Copiada!", calado: "Non o contes. Deixa que piquen.",
@@ -35,6 +37,8 @@ const TXT = {
     },
   },
   es: {
+    sigue: "Ahora el récord es tuyo. ¡Sigue y amplíalo!", senAxuda: "SIN AYUDAS", rendirse: "Levanta el dedo para rendirte",
+    confesion: ["Oye… ¿y tú qué tal te has portado este año?", "Ya lo sé. Bien. Muy bien. Siempre haciendo caso.", "Demasiado bueno. Demasiado obediente.", "Tan obediente que llevas {m} minutos haciendo lo que te pide un juego.", "Tengo que confesarte algo…", "Este juego es una farsa. Solo quería robarte el tiempo.", "Y ahora… sin ayudas. A ver cuánto aguantas."],
     nenosBos: "Barrio de niños buenos", nenosMalos: "Barrio de niños malos", lanzar: "¡LANZAR!", ditaBos: ["¡Sorpresa para los niños buenos!", "Que durmáis bien…", "Los buenos son los más aburridos."], ditaMalos: ["Los malos son mis favoritos.", "Toma, por portarte mal.", "Esto va a molestar a Papá Noel."],
     ti: "Tú",
     xogos: { record: "¡{n} acaba de batir el récord: {p}!", remata: "{n} ha terminado: {p} (puesto {k})", subes: "Puesto {k} · has superado a {n}", vivo: "EN DIRECTO", xogando: "jugando", posto: "Puesto mundial", adiantas: "¡Has adelantado a {n}!", adiantante: "¡{n} te ha adelantado!", entra: "{n} acaba de entrar", eventos: { fogos: "¡FUEGOS ARTIFICIALES!", meteoros: "¡LLUVIA DE ESTRELLAS!", bandada: "¡BANDADA DE GAVIOTAS!" }, des: { repartir: "DESAFÍO: reparte 3 en 20 s", limpo: "DESAFÍO: 20 s sin chocar", poderes: "DESAFÍO: coge 2 poderes en 30 s", ok: "¡DESAFÍO SUPERADO! +{p}", ko: "Desafío fallado… al siguiente" }, uf: ["¡UF!", "¡POR POCO!", "¡BUF!"] },
@@ -51,7 +55,7 @@ const TXT = {
     desafio: "<b>{n}</b> te desafía: nadie ha batido el récord mundial. ¿Te atreves?",
     pausa: "PAUSA", pausaTxt: "Pon el dedo en la pantalla para seguir", recMundial: "RÉCORD MUNDIAL", enDirecto: "jugando ahora",
     novoRecord: "¡NUEVO RÉCORD<br><span>MUNDIAL!</span>", confirma: "Confirma tu nombre para el salón de la fama:", gardar: "GUARDAR RÉCORD",
-    inocente: "¡INOCENTE,<br>INOCENTE!", levas: "Llevas", xogando: "jugando a un juego <b>en el que no se puede perder</b>.",
+    inocente: "¡INOCENTE,<br>INOCENTE!", levas: "Llevas", xogando: "jugando a un juego <b>en el que no se podía perder</b>… hasta que dejamos de ayudarte.",
     axudamos: "Te echamos una mano <b>{n}</b> veces sin que te dieras cuenta.", pegoucho: "Inocentada cortesía de <b>{n}</b>", vinganzaBtn: "AHORA TE TOCA A TI",
     vinganza: "TU<br><span>VENGANZA</span>", vinganzaTxt: "Pásaselo a quien quieras. Cada minuto que pierdan suma para ti en el ranking.",
     wa: "Enviar por WhatsApp", compartir: "Compartir…", copiar: "Copiar enlace", copiada: "¡Copiado!", calado: "No lo cuentes. Deja que piquen.",
@@ -69,6 +73,8 @@ const TXT = {
     },
   },
   ca: {
+    sigue: "Ara el rècord és teu. Continua i amplia'l!", senAxuda: "SENSE AJUDES", rendirse: "Aixeca el dit per rendir-te",
+    confesion: ["Escolta… i tu, com t'has portat aquest any?", "Ja ho sé. Bé. Molt bé. Sempre fent cas.", "Massa bo. Massa obedient.", "Tan obedient que portes {m} minuts fent el que et demana un joc.", "T'he de confessar una cosa…", "Aquest joc és una farsa. Només volia robar-te el temps.", "I ara… sense ajudes. A veure quant aguantes."],
     nenosBos: "Barri de nens bons", nenosMalos: "Barri de nens dolents", lanzar: "LLANÇA!", ditaBos: ["Sorpresa per als nens bons!", "Que dormiu bé…", "Els bons són els més avorrits."], ditaMalos: ["Els dolents són els meus preferits.", "Té, per portar-te malament.", "Això molestarà el Pare Noel."],
     ti: "Tu",
     xogos: { record: "{n} acaba de batre el rècord: {p}!", remata: "{n} ha acabat: {p} (posició {k})", subes: "Posició {k} · has superat {n}", vivo: "EN DIRECTE", xogando: "jugant", posto: "Posició mundial", adiantas: "Has avançat {n}!", adiantante: "{n} t'ha avançat!", entra: "{n} acaba d'entrar", eventos: { fogos: "FOCS ARTIFICIALS!", meteoros: "PLUJA D'ESTELS!", bandada: "BANDADA DE GAVINES!" }, des: { repartir: "REPTE: reparteix-ne 3 en 20 s", limpo: "REPTE: 20 s sense xocar", poderes: "REPTE: agafa 2 poders en 30 s", ok: "REPTE SUPERAT! +{p}", ko: "Repte fallat… al següent" }, uf: ["UF!", "PER POC!", "BUF!"] },
@@ -85,7 +91,7 @@ const TXT = {
     desafio: "<b>{n}</b> et desafia: ningú no ha batut el rècord mundial. T'hi atreveixes?",
     pausa: "PAUSA", pausaTxt: "Posa el dit a la pantalla per continuar", recMundial: "RÈCORD MUNDIAL", enDirecto: "jugant ara",
     novoRecord: "NOU RÈCORD<br><span>MUNDIAL!</span>", confirma: "Confirma el teu nom per al saló de la fama:", gardar: "DESAR RÈCORD",
-    inocente: "INNOCENT,<br>INNOCENT!", levas: "Portes", xogando: "jugant a un joc <b>en què no es pot perdre</b>.",
+    inocente: "INNOCENT,<br>INNOCENT!", levas: "Portes", xogando: "jugant a un joc <b>en què no es podia perdre</b>… fins que vam deixar d'ajudar-te.",
     axudamos: "T'hem donat un cop de mà <b>{n}</b> vegades sense que te n'adonessis.", pegoucho: "Llufa cortesia de <b>{n}</b>", vinganzaBtn: "ARA ET TOCA A TU",
     vinganza: "LA TEVA<br><span>VENJANÇA</span>", vinganzaTxt: "Passa-ho a qui vulguis. Cada minut que perdin suma per a tu al rànquing.",
     wa: "Enviar per WhatsApp", compartir: "Compartir…", copiar: "Copiar l'enllaç", copiada: "Copiat!", calado: "No ho expliquis. Deixa que hi caiguin.",
@@ -103,6 +109,8 @@ const TXT = {
     },
   },
   eu: {
+    sigue: "Orain errekorra zurea da. Jarraitu eta handitu!", senAxuda: "LAGUNTZARIK GABE", rendirse: "Altxatu hatza amore emateko",
+    confesion: ["Aizu… eta zu, nola portatu zara aurten?", "Badakit. Ondo. Oso ondo. Beti kasu eginez.", "Onegia. Esanekoegia.", "Hain esaneko, ezen {m} minutu daramatzazun joko batek eskatzen dizuna egiten.", "Zerbait aitortu behar dizut…", "Joko hau farsa bat da. Zure denbora lapurtu besterik ez nuen nahi.", "Eta orain… laguntzarik gabe. Ea zenbat irauten duzun."],
     nenosBos: "Haur onen auzoa", nenosMalos: "Haur gaiztoen auzoa", lanzar: "BOTA!", ditaBos: ["Ezustekoa haur onentzat!", "Ondo lo egin…", "Onak dira aspergarrienak."], ditaMalos: ["Gaiztoak dira nire gogokoenak.", "Tori, gaizki portatzeagatik.", "Honek Bizarzuri haserretuko du."],
     ti: "Zu",
     xogos: { record: "{n}(e)k errekorra hautsi berri du: {p}!", remata: "{n}(e)k amaitu du: {p} ({k}. postua)", subes: "{k}. postua · {n} gainditu duzu", vivo: "ZUZENEAN", xogando: "jokatzen", posto: "Munduko postua", adiantas: "{n} aurreratu duzu!", adiantante: "{n}(e)k aurreratu zaitu!", entra: "{n} sartu berri da", eventos: { fogos: "SU ARTIFIZIALAK!", meteoros: "IZAR EURIA!", bandada: "KAIO SALDOA!" }, des: { repartir: "ERRONKA: banatu 3, 20 s-tan", limpo: "ERRONKA: 20 s talka egin gabe", poderes: "ERRONKA: hartu 2 botere 30 s-tan", ok: "ERRONKA GAINDITUTA! +{p}", ko: "Erronka huts… hurrengoa" }, uf: ["UF!", "IA!", "BUF!"] },
@@ -119,7 +127,7 @@ const TXT = {
     desafio: "<b>{n}</b>(e)k erronka botatzen dizu: inork ez du munduko errekorra hautsi. Ausartzen zara?",
     pausa: "ETENALDIA", pausaTxt: "Jarri hatza pantailan jarraitzeko", recMundial: "MUNDUKO ERREKORRA", enDirecto: "orain jokatzen",
     novoRecord: "MUNDUKO ERREKOR<br><span>BERRIA!</span>", confirma: "Berretsi zure izena ospearen aretorako:", gardar: "ERREKORRA GORDE",
-    inocente: "INOZENTE,<br>INOZENTE!", levas: "Daramazu", xogando: "jokatzen, <b>galdu ezin den</b> joko batean.",
+    inocente: "INOZENTE,<br>INOZENTE!", levas: "Daramazu", xogando: "jokatzen, <b>galdu ezin zen</b> joko batean… lagundu ez genizun arte.",
     axudamos: "<b>{n}</b> aldiz lagundu dizugu, konturatu gabe.", pegoucho: "Ziria: <b>{n}</b>", vinganzaBtn: "ORAIN ZURE TXANDA",
     vinganza: "ZURE<br><span>MENDEKUA</span>", vinganzaTxt: "Bidali nahi duzunari. Galtzen duten minutu bakoitza zuretzat da sailkapenean.",
     wa: "WhatsApp bidez bidali", compartir: "Partekatu…", copiar: "Esteka kopiatu", copiada: "Kopiatuta!", calado: "Ez kontatu. Utzi erortzen.",
