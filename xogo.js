@@ -43,7 +43,7 @@ const cv = $("cv"), cx = cv.getContext("2d");
 let W, H, DPR, SAT = 0;
 function axusta() { DPR = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = W * DPR; cv.height = H * DPR; cx.setTransform(DPR, 0, 0, DPR, 0, 0); SAT = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--sat")) || 0; }
 axusta(); addEventListener("resize", axusta);
-const U = () => Math.min(W, H * .62) / 9.8;
+const U = () => Math.min(W, H * .62) / 11;
 
 // ---------- elección ----------
 let PN = LS.get("tz-pn") || "noel", COR = LS.get("tz-cor") || "#2b1d3e";
@@ -87,7 +87,7 @@ $("cPausa").addEventListener("pointerdown", e => { e.preventDefault(); dedo = tr
 // AVISOS e textos flotantes
 // ============================================================
 let tT = 0;
-function aviso(txt, ms = 1800, cl = "") { const t = $("toast"); t.innerHTML = txt; t.className = "toast on " + cl; clearTimeout(tT); tT = setTimeout(() => t.className = "toast", ms); }
+function aviso(txt, ms = 1800, cl = "", forzar = false) { if (!forzar && S && (S.fase === "confesion" || (S.fase === "record" && cl !== "ouro"))) return; const t = $("toast"); t.innerHTML = txt; t.className = "toast on " + cl; clearTimeout(tT); tT = setTimeout(() => t.className = "toast", ms); }
 function texto(x, y, txt, cor = "#fff", tam = 22) { S.textos.push({ x, y, txt, cor, tam, v: 0 }); }
 function estoupa(x, y, cores, n = 18, forza = 1) { for (let i = 0; i < n; i++) { const a = Math.random() * TAU, v = (60 + Math.random() * 220) * forza; S.parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 40, v: 0, vida: .5 + Math.random() * .6, cor: cores[i % cores.length], r: 2 + Math.random() * 3.5, g: 300 }); } }
 
@@ -95,7 +95,7 @@ function estoupa(x, y, cores, n = 18, forza = 1) { for (let i = 0; i < n; i++) {
 // XERACIÓN: obstáculos, poderes e casas
 // ============================================================
 const RAIO = { gaivota: .55, foguete: .45, dron: .55, globo: .62, estrela: .38, morcego: .42, papaventos: .45, paraugas: .45, avioneta: .45, farol: .35, bolsa: .38, ovni: .5, bolaNeve: .22 };
-const PANCARTAS = ["FELIZ NADAL S.A.", "REBAIXAS!", "COMPRA MÁIS", "OFERTÓN", "2x1 EN TODO"];
+const pancartas = () => T("pancartas");
 function escolle(pesos) { const tot = Object.values(pesos).reduce((a, b) => a + b, 0); let r = Math.random() * tot; for (const [k, v] of Object.entries(pesos)) { if ((r -= v) < 0) return k; } return Object.keys(pesos)[0]; }
 function creaObs(vel) {
   const s = U(), m = MUNDOS[S.mundo], tipo = escolle(m.obs);
@@ -110,11 +110,11 @@ function creaObs(vel) {
   // nunca un muro: deixa sempre un oco vertical
   for (const o of S.obs) if (o.x > W - s * 2 && Math.abs(o.y - y) < s * 1.3) y = (y + s * 2.6 - min) % (max - min) + min;
   const o = { tipo, x: W + s * 1.5, y, by: y, f: Math.random() * 6, vx: 1, r: RAIO[tipo] * s, dmin: 1e9, pasou: false };
-  if (tipo === "bolaNeve") { o.x = W * (.35 + Math.random() * .6); o.y = o.by = H * .82; o.vx = .45; o.vy = -H * (.95 + Math.random() * .35); o.lanzada = true; }
+  if (tipo === "bolaNeve") { o.x = W * (.55 + Math.random() * .4); o.y = o.by = H * .86; o.vx = .5; o.vy = -H * (.62 + Math.random() * .22); o.espera = .9; o.lanzada = true; }
   if (tipo === "morcego") o.vx = 1.15;
   if (tipo === "papaventos") { o.vx = .7; o.cor = ["#e0313d", "#2f7fd6", "#f2c14e", "#8a3fc0"][Math.floor(Math.random() * 4)]; }
   if (tipo === "paraugas") { o.vx = 1.2; o.cor = ["#2f9e6a", "#c42a52", "#2f6fe0", "#1a1a22"][Math.floor(Math.random() * 4)]; }
-  if (tipo === "avioneta") { o.vx = .55; o.txt = PANCARTAS[Math.floor(Math.random() * PANCARTAS.length)]; }
+  if (tipo === "avioneta") { o.vx = .55; const pc = pancartas(); o.txt = pc[Math.floor(Math.random() * pc.length)]; }
   if (tipo === "farol") o.vx = .6;
   if (tipo === "bolsa") o.vx = .9;
   if (tipo === "ovni") o.vx = .7;
@@ -188,7 +188,7 @@ function actualiza(dt) {
   Son.ritmo(120 + 34 * (1 - Math.exp(-t / 240)) * (S.lento > 0 ? .7 : 1), Math.min(1, t / 180));
   // mundo (barrio) cada 150 s
   const mi = Math.floor(t / (PROBA ? 12 : 100)) % MUNDOS.length;
-  if (mi !== S.mundo) { S.mundo = mi; aviso('<small>' + T(MUNDOS[mi].nenos === "bos" ? "nenosBos" : "nenosMalos") + '</small>' + T("mundos." + MUNDOS[mi].id), 2800, "grande"); Son.cancion(MUNDOS[mi].son); Son.fx.aviso(); const fr = T("frases." + MUNDOS[mi].id); if (S.fase === "xogo") setTimeout(() => di(fr), 2400); ultDita = S.t; }
+  if (mi !== S.mundo && (S.fase === "xogo" || S.fase === "sen")) { S.mundo = mi; aviso('<small>' + T(MUNDOS[mi].nenos === "bos" ? "nenosBos" : "nenosMalos") + '</small>' + T("mundos." + MUNDOS[mi].id), 2800, "grande"); Son.cancion(MUNDOS[mi].son); Son.fx.aviso(); const fr = T("frases." + MUNDOS[mi].id); if (S.fase === "xogo") setTimeout(() => di(fr), 2400); ultDita = S.t; }
   // movemento do xogador (suavizado independente dos fps)
   S.ty = Math.max(H * .1, Math.min(H * .7, S.ty));
   S.y += (S.ty - S.y) * (1 - Math.exp(-14 * dt));
@@ -210,7 +210,7 @@ function actualiza(dt) {
     else if (o.tipo === "dron") o.y = o.by + Math.sin(o.f * .6) * s * .5;
     else if (o.tipo === "globo") o.y = o.by - (W - o.x) * .05;
     else if (o.tipo === "estrela") o.y += vel * o.vy * gdt;
-    else if (o.tipo === "bolaNeve") { o.y += o.vy * gdt; o.vy += H * 1.05 * gdt; }
+    else if (o.tipo === "bolaNeve") { if (o.espera > 0) { o.espera -= gdt; o.x += vel * o.vx * gdt; continue; } o.y += o.vy * gdt; o.vy += H * .8 * gdt; }
     else if (o.tipo === "morcego") o.y = o.by + Math.sin(o.f * 2.6) * s * .5 + Math.sin(o.f * 7.3) * s * .15;
     else if (o.tipo === "papaventos") o.y = o.by + Math.sin(o.f * .8) * s * .45;
     else if (o.tipo === "paraugas") o.y = o.by + Math.sin(o.f * 1.5) * s * .3;
@@ -289,15 +289,15 @@ function actualiza(dt) {
   for (const b of S.subidas) if (!b.feito && t >= b.t) { b.feito = true; S.ranking.push({ nome: b.nome, pts: b.pts }); S.rec = b.pts; S.recNome = b.nome; aviso("⚡ " + T("xogos.record", { n: esc(b.nome), p: fmt(b.pts) }), 3000, "rival"); Son.fx.rival(); }
   if (S.fase === "xogo" && t >= FIN - 3 && S.pts >= S.rec) baterRecord(t);
   if (S.fase !== "xogo") { S.rec = Math.max(S.rec, Math.floor(S.pts)); S.recNome = (LS.get("tz-nome") || T("ti")); }
-  if (S.fase === "record" && t - S.tFase > (PROBA ? 5 : 14)) { S.fase = "confesion"; S.tFase = t; S.confI = 0; S.proxConf = t; if (!PROBA) LS.set("tz-feito", "1"); if (MEU && CHAVE) rpc("tz_tempo", { p_id: MEU, p_chave: CHAVE, p_seg: Math.floor(t), p_fin: true, p_apart: S.axudas }); }
+  if (S.fase === "record" && t - S.tFase > (PROBA ? 5 : 14)) { S.fase = "confesion"; S.tFase = t; S.confI = 0; S.proxConf = t + 1; S.evento = null; S.desafio = null; S.boton = null; $("bLanzar").classList.remove("on"); $("toast").className = "toast"; S.bocadillo = null; if (!PROBA) LS.set("tz-feito", "1"); if (MEU && CHAVE) rpc("tz_tempo", { p_id: MEU, p_chave: CHAVE, p_seg: Math.floor(t), p_fin: true, p_apart: S.axudas }); }
   if (S.fase === "confesion" && t >= S.proxConf) {
     const L7 = T("confesion");
-    if (S.confI < L7.length) { di(L7[S.confI].replace(/\{m\}/g, Math.max(1, Math.floor(t / 60)))); ultDita = t; if (S.confI === L7.length - 1) setTimeout(() => Son.fx.risaMala(), 600); S.confI++; S.proxConf = t + 4.3; }
-    else { S.fase = "sen"; S.tFase = t; $("rendirse").classList.add("on"); }
+    if (S.confI < L7.length) { confesa(L7[S.confI].replace(/\{m\}/g, Math.max(1, Math.floor(t / 60)))); ultDita = t; if (S.confI === L7.length - 1) setTimeout(() => Son.fx.risaMala(), 600); S.confI++; S.proxConf = t + 4.3; }
+    else { S.fase = "sen"; S.tFase = t; $("rendirse").classList.add("on"); $("confesion").classList.remove("on"); }
   }
   // ánimos falsos
-  if (t - (S.ultVinganza || 0) > 50 + Math.random() * 15 && t - ultDita > 8 && !S.bocadillo) { S.ultVinganza = t; ultDita = t; const v = T("vinganzas"); di(v[Math.floor(Math.random() * v.length)]); }
-  if (t - S.ultAnimo > 38 + Math.random() * 20) { S.ultAnimo = t; const a = T("ev.animos"); aviso(a[Math.floor(Math.random() * a.length)].replace("{k}", 180 + Math.floor(Math.random() * 700)), 1700); }
+  if (S.fase === "xogo" && t - (S.ultVinganza || 0) > 50 + Math.random() * 15 && t - ultDita > 8 && !S.bocadillo) { S.ultVinganza = t; ultDita = t; const v = T("vinganzas"); di(v[Math.floor(Math.random() * v.length)]); }
+  if (S.fase !== "confesion" && t - S.ultAnimo > 38 + Math.random() * 20) { S.ultAnimo = t; const a = T("ev.animos"); aviso(a[Math.floor(Math.random() * a.length)].replace("{k}", 180 + Math.floor(Math.random() * 700)), 1700); }
   // gardar tempo cada 20 s (conta aínda que o deixe a medias)
   if (MEU && CHAVE && t - S.ultEnvio > 20) { S.ultEnvio = t; rpc("tz_tempo", { p_id: MEU, p_chave: CHAVE, p_seg: Math.floor(t), p_fin: false, p_apart: S.axudas }); }
 }
@@ -361,7 +361,7 @@ function painelVivo(t, s) {
 // ============================================================
 function eventos(dt, gdt, t, s, eq, vel) {
   // foguetes fugaces inofensivos (pasan tan rápido que parece que os esquivas)
-  S.seguinteFugaz -= dt;
+  if (S.fase === "xogo") S.seguinteFugaz -= dt;
   if (S.seguinteFugaz <= 0) { lanzaFugaz(s, eq); S.seguinteFugaz = S.evento && S.evento.tipo === "fogos" ? .7 + Math.random() * .5 : 14 + Math.random() * 10; }
   for (const f of S.fugaces) {
     f.x -= W * 2.6 * dt; f.y += f.vy * dt;
@@ -388,7 +388,7 @@ function eventos(dt, gdt, t, s, eq, vel) {
   }
   // seguinte evento
   S.seguinteEvento -= dt;
-  if (S.seguinteEvento <= 0 && t > 25) {
+  if (S.seguinteEvento <= 0 && t > 25 && S.fase === "xogo") {
     S.seguinteEvento = 45 + Math.random() * 25;
     const tipo = escolle({ fogos: 3, meteoros: 2, bandada: 1.5, desafio: 3.5 });
     if (tipo === "desafio") novoDesafio(t);
@@ -431,10 +431,10 @@ function debuxaFugaces(t, s) {
 function botonLanzar(dt, t, s, eq) {
   if (!S.boton) {
     S.seguinteBoton -= dt;
-    if (S.seguinteBoton <= 0 && !S.fin) {
+    if (S.seguinteBoton <= 0 && !S.fin && S.fase === "xogo") {
       const bos = MUNDOS[S.mundo].nenos === "bos"; S.boton = { fin: t + 7, ini: t, bos };
       const b = $("bLanzar"); b.classList.add("on"); b.classList.toggle("bos", bos); b.querySelector("span").textContent = T("lanzar");
-      const g = b.querySelector("canvas").getContext("2d"); g.setTransform(2, 0, 0, 2, 0, 0); g.clearRect(0, 0, 60, 60); xoguete(g, 30, 32, 38, bos ? "payaso" : "oso", 0, 0);
+      const g = b.querySelector("canvas").getContext("2d"); g.setTransform(2, 0, 0, 2, 0, 0); g.clearRect(0, 0, 60, 60); xoguete(g, 30, 32, 38, bos ? "arana" : "billetes", 0, 0); aviso(T(bos ? "lanzarBos" : "lanzarMalos"), 2200, bos ? "rival" : "bo");
       Son.fx.aviso();
     }
   } else if (t > S.boton.fin) { S.boton = null; $("bLanzar").classList.remove("on"); S.seguinteBoton = 20 + Math.random() * 10; }
@@ -445,8 +445,9 @@ function botonLanzar(dt, t, s, eq) {
     l.x = l.x0 + (g.chx - l.x0) * l.k; l.y = l.y0 + (g.boca - l.y0) * l.k - Math.sin(l.k * Math.PI) * s * 2.2;
     if (l.k >= 1 && !l.feito) {
       l.feito = true; const p = Math.max(10, Math.round(180 * kBonus() / 10) * 10); S.pts += p;
-      if (l.bos) { estoupa(g.chx, g.boca, ["#5b2a86", "#2a1a3a", "#8fb04a"], 18); texto(g.chx, g.boca - s, "AAAAH! +" + p, "#c9a0ff", 22); l.c.fume = "#6a3a8a"; }
-      else { estoupa(g.chx, g.boca, ["#ffd34a", "#ff5a6e", "#6ee7ff", "#7dff9a"], 22); texto(g.chx, g.boca - s, "YUPIII! +" + p, "#ffd34a", 22); l.c.entregada = true; }
+      const etq = T("xoguetes." + l.tipo);
+      if (l.bos) { estoupa(g.chx, g.boca, ["#5b2a86", "#2a1a3a", "#8fb04a"], 18); texto(g.chx, g.boca - s, etq + " +" + p, "#c9a0ff", 20); l.c.fume = "#6a3a8a"; }
+      else { estoupa(g.chx, g.boca, ["#ffd34a", "#ff5a6e", "#6ee7ff", "#7dff9a"], 22); texto(g.chx, g.boca - s, etq + " +" + p, "#ffd34a", 20); l.c.entregada = true; }
     }
   }
   S.lanzados = S.lanzados.filter(l => !l.feito);
@@ -457,7 +458,8 @@ function lanza() {
   soltouEn = soltouEn ? performance.now() : 0; ultMov = performance.now();
   const alvos = S.casas.filter(c => { const bx = c.wx - S.worldX; return bx > eq.x + s && bx < W * .95; }).slice(0, 6);
   const lista = b.bos ? XOGUETES_CHUNGOS : XOGUETES_BOS;
-  alvos.forEach((c, i) => setTimeout(() => { if (!S) return; S.lanzados.push({ c, x0: eq.x, y0: S.y - s * .3, x: eq.x, y: S.y, k: 0, tipo: lista[i % lista.length], rot: Math.random() * 6, bos: b.bos }); Son.fx.disparo(); }, i * 90));
+  const ini = Math.floor(Math.random() * lista.length);
+  alvos.forEach((c, i) => setTimeout(() => { if (!S) return; S.lanzados.push({ c, x0: eq.x, y0: S.y - s * .3, x: eq.x, y: S.y, k: 0, tipo: lista[(ini + i) % lista.length], rot: Math.random() * 6, bos: b.bos }); Son.fx.disparo(); }, i * 90));
   setTimeout(() => b.bos ? Son.fx.risaMala() : Son.fx.renoVolve(), 700);
   const fr = T(b.bos ? "ditaBos" : "ditaMalos"); di(fr[Math.floor(Math.random() * fr.length)]); ultDita = S.t;
 }
@@ -545,7 +547,7 @@ function debuxa(dt) {
     else if (o.tipo === "farol") farol(cx, o.x, o.y, s * 1.05, t + o.f);
     else if (o.tipo === "bolsa") bolsa(cx, o.x, o.y, s * 1.05, t + o.f);
     else if (o.tipo === "ovni") ovni(cx, o.x, o.y, s * 1.05, t);
-    else if (o.tipo === "bolaNeve") bolaNeve(cx, o.x, o.y, s * 1.1, t);
+    else if (o.tipo === "bolaNeve") { if (o.espera > 0) { cx.save(); cx.globalAlpha = .5 + .5 * Math.sin(t * 20); cx.font = "22px Lilita"; cx.textAlign = "center"; cx.fillStyle = "#ffd34a"; cx.fillText("!", o.x, H * .8); cx.restore(); } else bolaNeve(cx, o.x, o.y, s * 1.1, t); }
   }
   debuxaFugaces(t, s);
   for (const l of S.lanzados) xoguete(cx, l.x, l.y, s * .55, l.tipo, l.rot + l.k * 6, t);
@@ -741,7 +743,7 @@ function arranca() {
 // bocadillo de Papá Noel
 let ultDita = -99;
 function di(txt) { if (S) S.bocadillo = { txt, v: 0 }; }
-function dita(tipo, p = .35) { if (!S || S.t - ultDita < 9 || Math.random() > p) return; ultDita = S.t; const a = T("dita." + tipo); di(a[Math.floor(Math.random() * a.length)]); }
+function dita(tipo, p = .35) { if (!S || S.fase === "confesion" || S.t - ultDita < 9 || Math.random() > p) return; ultDita = S.t; const a = T("dita." + tipo); di(a[Math.floor(Math.random() * a.length)]); }
 function bocadillo(t, s) {
   const b = S.bocadillo; if (!b) return; b.v += 1 / 60; if (b.v > 3.6) { S.bocadillo = null; return; }
   const al = Math.min(1, b.v / .2, (3.6 - b.v) / .3), eq = posEquipo();
@@ -757,8 +759,13 @@ function bocadillo(t, s) {
   cx.fillStyle = "#231c3a"; cx.textAlign = "left"; cx.textBaseline = "top"; lin.forEach((l, k) => cx.fillText(l, x + 11, y + 8 + k * 17));
   cx.restore();
 }
+function confesa(txt) {
+  const c = $("confesion"); c.classList.remove("on"); void c.offsetWidth;
+  c.querySelector("p").textContent = txt; c.classList.add("on");
+}
 function baterRecord(t) {
   S.fase = "record"; S.tFase = t; S.ritmoBase = RF * 1.12 / FIN; S.rec = Math.floor(S.pts);
+  clearTimeout(tT); $("toast").className = "toast"; S.bocadillo = null; S.evento = null; S.desafio = null; S.boton = null; $("bLanzar").classList.remove("on");
   Son.fx.fanfarria(); S.trauma = .3; S.combo = 0;
   for (let i = 0; i < 8; i++) setTimeout(() => { if (S) { estoupa(W * (.2 + Math.random() * .6), H * (.15 + Math.random() * .3), ["#ffd34a", "#ff5a6e", "#9ff3ff", "#fff"], 26, 1.5); Son.fx.boom(); } }, i * 260);
   $("recVivo").classList.add("on"); setTimeout(() => $("recVivo").classList.remove("on"), 3200);
@@ -767,7 +774,7 @@ function baterRecord(t) {
 // remata de verdade: perdeu (xa sen axudas) ou rendeuse
 function remata(motivo) {
   if (!S || S.fin) return;
-  S.fin = true; $("bLanzar").classList.remove("on"); $("rendirse").classList.remove("on");
+  S.fin = true; $("bLanzar").classList.remove("on"); $("rendirse").classList.remove("on"); $("confesion").classList.remove("on");
   Son.musica(false); Son.fx.golpe(); setTimeout(() => Son.fx.risa(), 500);
   const eq = posEquipo(); estoupa(eq.x, S.y, ["#5b2a86", "#2a1a3a", "#fff"], 30, 1.3); S.trauma = .8;
   if (!PROBA) { LS.set("tz-feito", "1"); LS.set("tz-seg", String(Math.floor(S.t))); }
@@ -832,7 +839,7 @@ function pintaRank() {
 // ============================================================
 function iniciaPortada() {
   montaBandeiras();
-  $("pNoxo").innerHTML = retratoNoel(true); $("iNoxo").innerHTML = retratoNoel(true);
+  $("pNoxo").innerHTML = retratoNoel(true); $("iNoxo").innerHTML = retratoNoel(true); $("cRet").innerHTML = retratoNoel(true);
   // personaxes en miniatura
   $("oPN").innerHTML = Object.keys(PERSONAXES).filter(k => k !== "noelBo").map(k => `<button data-v="${k}" aria-pressed="${k === PN}"><canvas width="140" height="100"></canvas><span></span></button>`).join("");
   $("oCor").innerHTML = CORES.map(c => `<button data-v="${c}" aria-pressed="${c === COR}" style="background:${c}"></button>`).join("");

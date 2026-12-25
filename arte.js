@@ -723,13 +723,13 @@ function mundo(id, ceo, base) {
   b.id = id; b.ceo = ceo; return b;
 }
 const MUNDOS = [
-  mundo("centro", ["#0b0c2a", "#1d2463", "#3a3a86", "#6b5aa6"], { rico: .5, arq: ["galega"], nenos: "bos", son: 0, obs: { gaivota: 3, foguete: 1, dron: 1, globo: 1, estrela: 1, papaventos: 1, bolaNeve: 1.5 } }),
+  mundo("centro", ["#0b0c2a", "#1d2463", "#3a3a86", "#6b5aa6"], { rico: .5, arq: ["galega"], nenos: "bos", son: 0, obs: { gaivota: 3, foguete: 1, dron: 1, globo: 1, estrela: 1, papaventos: 1, bolaNeve: 1 } }),
   mundo("luxo", ["#0d0a24", "#2a1b55", "#5a3577", "#b06a8a"], { rico: .85, arq: ["chale"], nenos: "malos", son: 1, lonxe: "#3a2a6a", medio: "#26194d", tellaMedio: "#3a2457", preto: "#1d1438", ricoFach: "#342258", obs: { dron: 3, foguete: 3, globo: 2, avioneta: 1.5, estrela: 1 } }),
-  mundo("obreiro", ["#090d1e", "#18284a", "#2c4466", "#4f6f8a"], { rico: .15, arq: ["bloque"], nenos: "bos", son: 3, lonxe: "#22365a", medio: "#182846", tellaMedio: "#223252", preto: "#111a30", tella: "#4a2e3a", obs: { gaivota: 2, bolsa: 2.5, bolaNeve: 2, papaventos: 1, foguete: 1 } }),
+  mundo("obreiro", ["#090d1e", "#18284a", "#2c4466", "#4f6f8a"], { rico: .15, arq: ["bloque"], nenos: "bos", son: 3, lonxe: "#22365a", medio: "#182846", tellaMedio: "#223252", preto: "#111a30", tella: "#4a2e3a", obs: { gaivota: 2, bolsa: 2.5, bolaNeve: 1.2, papaventos: 1, foguete: 1 } }),
   mundo("porto", ["#05141e", "#0d3448", "#16566a", "#3d8a8f"], { rico: .4, arq: ["porto"], nenos: "malos", son: 3, torre: true, lonxe: "#123d52", medio: "#0e2e40", tellaMedio: "#163848", preto: "#0b1e2b", obs: { gaivota: 6, papaventos: 2, paraugas: 1, avioneta: 1 } }),
   mundo("colinas", ["#120a26", "#3a1f4d", "#7a3f5a", "#e08a6a"], { rico: .75, arq: ["chale", "galega"], nenos: "malos", son: 2, lonxe: "#4a2a5a", medio: "#331e47", tellaMedio: "#46284f", preto: "#1f1430", obs: { globo: 3, papaventos: 2, farol: 2, dron: 1, foguete: 1 } }),
   mundo("poligono", ["#0a0a12", "#1b1d2e", "#34364a", "#5a5466"], { rico: .2, arq: ["nave"], nenos: "bos", son: 4, lonxe: "#2a2c3e", medio: "#1d1f2e", tellaMedio: "#2a2c3a", preto: "#14151f", tella: "#3e3440", obs: { dron: 5, bolsa: 3, gaivota: 1, foguete: 1 } }),
-  mundo("neve", ["#1a2346", "#3a4f86", "#7a90c8", "#c8d4f0"], { rico: .55, arq: ["alpina"], nenos: "bos", son: 2, lonxe: "#5a6aa0", medio: "#3e4c80", tellaMedio: "#56649a", neveMedio: "#e8eeff", preto: "#283462", obs: { bolaNeve: 4, gaivota: 1, farol: 1, estrela: 1, papaventos: 1 } }),
+  mundo("neve", ["#1a2346", "#3a4f86", "#7a90c8", "#c8d4f0"], { rico: .55, arq: ["alpina"], nenos: "bos", son: 2, lonxe: "#5a6aa0", medio: "#3e4c80", tellaMedio: "#56649a", neveMedio: "#e8eeff", preto: "#283462", obs: { bolaNeve: 2, gaivota: 2, farol: 1, estrela: 1, papaventos: 1 } }),
   mundo("treboada", ["#030306", "#111120", "#1e1e33", "#2b2b40"], { rico: .4, arq: ["galega", "bloque"], nenos: "malos", son: 5, raios: true, lonxe: "#1a1a2c", medio: "#121220", tellaMedio: "#1c1c2c", preto: "#0b0b14", obs: { morcego: 4, paraugas: 3, bolsa: 1, estrela: 1 } }),
   mundo("aurora", ["#020d14", "#06303a", "#0c4a44", "#1a6a54"], { rico: .5, arq: ["alpina", "porto"], nenos: "bos", son: 2, aurora: true, lonxe: "#0d3a3a", medio: "#09292c", tellaMedio: "#0f3236", preto: "#061a1e", obs: { ovni: 2, estrela: 3, farol: 2, morcego: 1 } }),
   mundo("magnates", ["#0c0614", "#2c0f2a", "#5a1a3a", "#a03a4a"], { rico: .95, arq: ["torre"], nenos: "malos", son: 1, lonxe: "#3a1a3a", medio: "#2a1028", tellaMedio: "#3a1a34", preto: "#1a0a18", ricoFach: "#3a1830", obs: { avioneta: 2, dron: 3, foguete: 3, globo: 1, ovni: 1 } }),
@@ -802,6 +802,42 @@ function xoguete(cx, x, y, s, tipo, rot = 0, t = 0) {
     elipse(cx, 0, -s * .5, s * .2, s * .19); cx.fillStyle = "#f6f0e2"; cx.fill(); contorno(cx, 2);
     cx.fillStyle = "#1a1016"; elipse(cx, -s * .07, -s * .52, s * .05, s * .06); cx.fill(); elipse(cx, s * .07, -s * .52, s * .05, s * .06); cx.fill();
     cx.fillRect(-s * .06, -s * .4, s * .02, s * .05); cx.fillRect(-s * .01, -s * .4, s * .02, s * .05); cx.fillRect(s * .04, -s * .4, s * .02, s * .05);
+  } else if (tipo === "rata") {
+    cx.strokeStyle = "#c98a8a"; cx.lineWidth = s * .04; cx.beginPath(); cx.moveTo(-s * .28, s * .05); cx.quadraticCurveTo(-s * .5, s * .2, -s * .45, -s * .1); cx.stroke();
+    elipse(cx, 0, s * .05, s * .3, s * .17); cx.fillStyle = grad(cx, 0, -s * .1, 0, s * .2, [[0, "#8a8a9a"], [1, "#4a4a5a"]]); cx.fill();
+    elipse(cx, s * .3, -s * .02, s * .14, s * .1, -.3); cx.fill();
+    cx.fillStyle = "#e0a0a8"; elipse(cx, s * .22, -s * .13, s * .07, s * .07); cx.fill(); elipse(cx, s * .43, -s * .02, s * .025, s * .025); cx.fill();
+    cx.fillStyle = "#ff3a4a"; elipse(cx, s * .33, -s * .05, s * .022, s * .022); cx.fill();
+    cx.fillStyle = "#fff"; cx.fillRect(s * .38, s * .04, s * .02, s * .04); cx.fillRect(s * .41, s * .04, s * .02, s * .04);
+  } else if (tipo === "cucaracha") {
+    cx.strokeStyle = "#3a1a0e"; cx.lineWidth = s * .03;
+    for (let k = 0; k < 3; k++) [-1, 1].forEach(d => { cx.beginPath(); cx.moveTo(-s * .1 + k * s * .1, 0); cx.lineTo(-s * .15 + k * s * .12 + Math.sin(t * 20 + k) * s * .03, d * s * .25); cx.stroke(); });
+    cx.beginPath(); cx.moveTo(s * .25, -s * .03); cx.quadraticCurveTo(s * .45, -s * .2, s * .55, -s * .3); cx.moveTo(s * .25, s * .03); cx.quadraticCurveTo(s * .45, s * .2, s * .55, s * .3); cx.stroke();
+    elipse(cx, 0, 0, s * .28, s * .16); cx.fillStyle = grad(cx, 0, -s * .16, 0, s * .16, [[0, "#a0582a"], [1, "#4a200e"]]); cx.fill();
+    cx.strokeStyle = "rgba(0,0,0,.4)"; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(-s * .28, 0); cx.lineTo(s * .2, 0); cx.stroke();
+    cx.fillStyle = "rgba(255,255,255,.35)"; elipse(cx, -s * .05, -s * .08, s * .12, s * .03); cx.fill();
+  } else if (tipo === "deberes") { // pila de libros e un exame suspenso
+    [["#c42a3c", 0], ["#2f6fe0", -1], ["#2f9e6a", -2]].forEach(([c, k]) => { cx.fillStyle = c; cx.fillRect(-s * .32, s * .15 + k * s * .13, s * .64, s * .12); cx.fillStyle = "#f6f0e2"; cx.fillRect(s * .26, s * .17 + k * s * .13, s * .05, s * .08); });
+    cx.save(); cx.rotate(-.15); cx.fillStyle = "#fffdf4"; cx.fillRect(-s * .25, -s * .5, s * .45, s * .36);
+    cx.strokeStyle = "rgba(80,100,160,.4)"; cx.lineWidth = 1; for (let k = 0; k < 4; k++) { cx.beginPath(); cx.moveTo(-s * .2, -s * .42 + k * s * .07); cx.lineTo(s * .02, -s * .42 + k * s * .07); cx.stroke(); }
+    cx.fillStyle = "#e0313d"; cx.font = `${s * .26}px Lilita`; cx.textAlign = "center"; cx.textBaseline = "middle"; cx.fillText("0", s * .11, -s * .32); cx.restore();
+  } else if (tipo === "brocoli") {
+    cx.fillStyle = "#8fb04a"; cx.fillRect(-s * .07, 0, s * .14, s * .35);
+    [[-.18, -.1, .17], [.18, -.1, .17], [0, -.22, .2], [-.08, -.02, .14], [.1, -.02, .14]].forEach(([a, b, r]) => { elipse(cx, s * a, s * b, s * r, s * r); cx.fillStyle = grad(cx, s * a, s * (b - r), s * a, s * (b + r), [[0, "#5ac05a"], [1, "#2a7a3a"]]); cx.fill(); });
+    cx.fillStyle = "rgba(255,255,255,.25)"; elipse(cx, -s * .05, -s * .3, s * .06, s * .04); cx.fill();
+  } else if (tipo === "billetes") {
+    [2, 1, 0].forEach(k => { cx.save(); cx.rotate((k - 1) * .25); cx.fillStyle = k ? "#5aa06a" : "#7cc08a"; cx.fillRect(-s * .38, -s * .18, s * .76, s * .36); cx.strokeStyle = "#2a6a3a"; cx.lineWidth = 1.5; cx.strokeRect(-s * .33, -s * .13, s * .66, s * .26); cx.restore(); });
+    elipse(cx, 0, 0, s * .1, s * .1); cx.fillStyle = "#2a6a3a"; cx.fill(); cx.fillStyle = "#e8f8e0"; cx.font = `${s * .16}px Lilita`; cx.textAlign = "center"; cx.textBaseline = "middle"; cx.fillText("€", 0, s * .01);
+  } else if (tipo === "viaxe") { // billete de avión con palmeira
+    cx.fillStyle = "#fff6e0"; cx.beginPath(); cx.roundRect(-s * .4, -s * .2, s * .8, s * .4, s * .05); cx.fill();
+    cx.fillStyle = "#2f7fd6"; cx.fillRect(-s * .4, -s * .2, s * .8, s * .1);
+    cx.strokeStyle = "rgba(0,0,0,.2)"; cx.setLineDash([3, 3]); cx.beginPath(); cx.moveTo(s * .15, -s * .1); cx.lineTo(s * .15, s * .2); cx.stroke(); cx.setLineDash([]);
+    cx.fillStyle = "#6a4a2a"; cx.fillRect(-s * .26, -s * .02, s * .03, s * .18); cx.fillStyle = "#3fb46b"; [-1, 0, 1].forEach(k => { elipse(cx, -s * .245 + k * s * .07, -s * .03, s * .07, s * .025, k * .5); cx.fill(); });
+    cx.fillStyle = "#2f7fd6"; cx.beginPath(); cx.moveTo(s * .2, s * .05); cx.lineTo(s * .34, 0); cx.lineTo(s * .2, -s * .02); cx.lineTo(s * .24, s * .02); cx.fill();
+  } else if (tipo === "movil") {
+    cx.fillStyle = "#1a1a26"; cx.beginPath(); cx.roundRect(-s * .17, -s * .32, s * .34, s * .64, s * .06); cx.fill();
+    cx.fillStyle = grad(cx, 0, -s * .28, 0, s * .28, [[0, "#b67bff"], [1, "#5ad0ff"]]); cx.beginPath(); cx.roundRect(-s * .14, -s * .28, s * .28, s * .56, s * .04); cx.fill();
+    cx.fillStyle = "rgba(255,255,255,.35)"; cx.beginPath(); cx.moveTo(-s * .14, -s * .28); cx.lineTo(s * .05, -s * .28); cx.lineTo(-s * .14, s * .05); cx.fill();
   } else if (tipo === "oso") { // peluche
     cx.fillStyle = "#c98a4a"; [-1, 1].forEach(k => { elipse(cx, k * s * .22, -s * .28, s * .11, s * .11); cx.fill(); });
     elipse(cx, 0, s * .18, s * .26, s * .24); cx.fill(); elipse(cx, 0, -s * .1, s * .26, s * .24); cx.fillStyle = grad(cx, 0, -s * .3, 0, s * .1, [[0, "#e0a868"], [1, "#b07438"]]); cx.fill();
@@ -826,7 +862,7 @@ function xoguete(cx, x, y, s, tipo, rot = 0, t = 0) {
   }
   cx.restore();
 }
-const XOGUETES_CHUNGOS = ["payaso", "boneca", "arana", "caixa"], XOGUETES_BOS = ["oso", "balon", "consola", "foguetito"];
+const XOGUETES_CHUNGOS = ["arana", "rata", "cucaracha", "deberes", "brocoli"], XOGUETES_BOS = ["billetes", "viaxe", "consola", "oso", "movil"];
 
 // ============================================================
 // MÁIS OBSTÁCULOS

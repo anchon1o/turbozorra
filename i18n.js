@@ -1,6 +1,8 @@
 // Textos en galego (por defecto), castelán, catalán e euskera
 const TXT = {
   gl: {
+    lanzarBos: "Nenos bos: mándalles bichos e deberes!", lanzarMalos: "Nenos malos: mándalles cartos e viaxes!", pancartas: ["FELIZ NADAL S.A.", "REBAIXAS!", "COMPRA MÁIS", "OFERTÓN", "2x1 EN TODO"],
+    xoguetes: { arana: "ARAÑAS!", rata: "RATAS!", cucaracha: "CASCUDAS!", deberes: "DEBERES!", brocoli: "BRÓCOLI!", billetes: "CARTOS!", viaxe: "VIAXE!", consola: "CONSOLA!", oso: "PELUCHE!", movil: "MÓBIL NOVO!" },
     nomeFalta: "Escribe o teu nome para o ranking", rankIno: "Ranking de inocentes", rankIno2: "tempo de vida perdido", rankRoubado: "Tempo roubado a quen picaches", teuPostoIno: "O teu posto",
     sigue: "Agora o récord é teu. Segue e amplíao!", senAxuda: "SEN AXUDAS", rendirse: "Levanta o dedo para parar",
     confesion: ["Oe… e ti, que tal te portaches este ano?", "Xa o sei. Sempre facendo caso.", "Sempre tan obediente…", "Isto parece que se che dá ben, eh?", "Sabes que levas {m} minutos aquí?", "{m} minutos facendo o que che pide un xogo.", "Teño que confesarche algo…", "Este xogo é unha farsa. Só quería roubarche o tempo."],
@@ -38,6 +40,8 @@ const TXT = {
     },
   },
   es: {
+    lanzarBos: "Niños buenos: ¡mándales bichos y deberes!", lanzarMalos: "Niños malos: ¡mándales dinero y viajes!", pancartas: ["FELIZ NAVIDAD S.A.", "¡REBAJAS!", "COMPRA MÁS", "OFERTÓN", "2x1 EN TODO"],
+    xoguetes: { arana: "¡ARAÑAS!", rata: "¡RATAS!", cucaracha: "¡CUCARACHAS!", deberes: "¡DEBERES!", brocoli: "¡BRÓCOLI!", billetes: "¡DINERO!", viaxe: "¡VIAJE!", consola: "¡CONSOLA!", oso: "¡PELUCHE!", movil: "¡MÓVIL NUEVO!" },
     nomeFalta: "Escribe tu nombre para el ranking", rankIno: "Ranking de inocentes", rankIno2: "tiempo de vida perdido", rankRoubado: "Tiempo robado a quien has pillado", teuPostoIno: "Tu puesto",
     sigue: "Ahora el récord es tuyo. ¡Sigue y amplíalo!", senAxuda: "SIN AYUDAS", rendirse: "Levanta el dedo para parar",
     confesion: ["Oye… ¿y tú qué tal te has portado este año?", "Ya lo sé. Siempre haciendo caso.", "Siempre tan obediente…", "Parece que esto se te da bien, ¿eh?", "¿Sabes que llevas {m} minutos aquí?", "{m} minutos haciendo lo que te pide un juego.", "Tengo que confesarte algo…", "Este juego es una farsa. Solo quería robarte el tiempo."],
@@ -75,6 +79,8 @@ const TXT = {
     },
   },
   ca: {
+    lanzarBos: "Nens bons: envia'ls bestioles i deures!", lanzarMalos: "Nens dolents: envia'ls diners i viatges!", pancartas: ["BON NADAL S.A.", "REBAIXES!", "COMPRA MÉS", "OFERTÀS", "2x1 EN TOT"],
+    xoguetes: { arana: "ARANYES!", rata: "RATES!", cucaracha: "PANEROLES!", deberes: "DEURES!", brocoli: "BRÒQUIL!", billetes: "DINERS!", viaxe: "VIATGE!", consola: "CONSOLA!", oso: "PELUIX!", movil: "MÒBIL NOU!" },
     nomeFalta: "Escriu el teu nom per al rànquing", rankIno: "Rànquing d'innocents", rankIno2: "temps de vida perdut", rankRoubado: "Temps robat a qui has enganyat", teuPostoIno: "La teva posició",
     sigue: "Ara el rècord és teu. Continua i amplia'l!", senAxuda: "SENSE AJUDES", rendirse: "Aixeca el dit per parar",
     confesion: ["Escolta… i tu, com t'has portat aquest any?", "Ja ho sé. Sempre fent cas.", "Sempre tan obedient…", "Sembla que això se't dona bé, eh?", "Saps que portes {m} minuts aquí?", "{m} minuts fent el que et demana un joc.", "T'he de confessar una cosa…", "Aquest joc és una farsa. Només volia robar-te el temps."],
@@ -112,6 +118,8 @@ const TXT = {
     },
   },
   eu: {
+    lanzarBos: "Haur onak: bidali intsektuak eta etxekolanak!", lanzarMalos: "Haur gaiztoak: bidali dirua eta bidaiak!", pancartas: ["EGUBERRI ON S.A.", "BEHERAPENAK!", "EROSI GEHIAGO", "ESKAINTZA!", "2x1 DENA"],
+    xoguetes: { arana: "ARMIARMAK!", rata: "ARRATOIAK!", cucaracha: "LABAZOMORROAK!", deberes: "ETXEKOLANAK!", brocoli: "BROKOLIA!", billetes: "DIRUA!", viaxe: "BIDAIA!", consola: "KONTSOLA!", oso: "PELUXEA!", movil: "MUGIKOR BERRIA!" },
     nomeFalta: "Idatzi zure izena sailkapenerako", rankIno: "Inozenteen sailkapena", rankIno2: "galdutako bizi-denbora", rankRoubado: "Harrapatu dituzunei lapurtutako denbora", teuPostoIno: "Zure postua",
     sigue: "Orain errekorra zurea da. Jarraitu eta handitu!", senAxuda: "LAGUNTZARIK GABE", rendirse: "Altxatu hatza gelditzeko",
     confesion: ["Aizu… eta zu, nola portatu zara aurten?", "Badakit. Beti kasu eginez.", "Beti hain esaneko…", "Hau ondo ematen zaizula dirudi, ezta?", "Badakizu {m} minutu daramatzazula hemen?", "{m} minutu joko batek eskatzen dizuna egiten.", "Zerbait aitortu behar dizut…", "Joko hau farsa bat da. Zure denbora lapurtu besterik ez nuen nahi."],
